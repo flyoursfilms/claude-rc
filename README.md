@@ -1,1 +1,44 @@
 # claude-rc
+
+Vídeos e artes da página **O Baiano Cristão**, feitos por código.
+
+| Pasta | O que tem |
+|---|---|
+| `piloto-brasas/` | "As duas fogueiras de Pedro": roteiro, tempos das palavras, mixagem (`audio/mix.py`) e arte do perfil |
+| `piloto-brasas/video/` | Versão vertical (1080×1920) nos estilos A (luz de brasa), B (desenho animado) e C (miniatura 3D) |
+| `piloto-brasas/video-h/` | Versão horizontal (1920×1080) dos mesmos três estilos |
+| `baiano-cristao-reel/`, `baiano-cristao-reel-2/` | Primeiros Reels em Remotion |
+| `reel-v1/` a `reel-v6/` | Lote de 6 Reels em Remotion |
+| `skill-build/` | Skill `baiano-cristao-reel` (formato aprovado); `skill-test/` é o teste dela |
+| `entrega*/` | Capas, legendas e artes de perfil prontas |
+| `marca/` | Logo original |
+
+## Renderizar o piloto
+
+Precisa de Node 22, ffmpeg e Playwright com Chromium.
+
+```bash
+cd piloto-brasas/video && npm install
+```
+
+```bash
+cd piloto-brasas/video-h && ln -sfn ../video/node_modules node_modules
+```
+
+```bash
+node render.mjs sheet A "1,20,40" previa.jpg 3 0.3
+```
+
+```bash
+node render.mjs video A out/A.mp4
+```
+
+Rode um render por vez em cada pasta: todos gravam o mesmo `bundle.js`.
+
+## Reels em Remotion
+
+`npm install` e depois `npx remotion studio` dentro da pasta.
+
+## O que não está aqui
+
+Vídeos prontos, áudios (narração e efeitos), fotos tiradas dos vídeos e a análise dos vídeos de referência. Sem os áudios, as imagens renderizam, mas a mixagem e os Reels em Remotion não.

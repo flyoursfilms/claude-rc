@@ -1,0 +1,28 @@
+# Pacotes instalados e arquivos gerados
+node_modules
+dist
+out
+.work
+bundle.js
+__pycache__
+*.whl
+*.zip
+*.log
+.DS_Store
+piloto-brasas/previa-perfil.png
+
+# Segredos
+.env
+.env.*
+*.pem
+*.key
+
+# Vídeos renderizados (grandes; saem de novo pelo código)
+*.mp4
+
+# Não publicados sem autorização: voz, fotos de pessoas, quadros de vídeos de
+# terceiros e efeitos sonoros de licença não confirmada
+*.wav
+*.mp3
+reel-v*/public/photos/*.jpg
+analise-6-reels/

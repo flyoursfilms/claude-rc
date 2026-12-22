@@ -1,5 +1,5 @@
 // Perfil (1080x1080) e capa do YouTube (2560x1440, faixa segura x 507-2053, y 508-932) nos três estilos.
-import * as A from './styleA.js'; import * as B from './styleB.js'; import * as C from './styleC.js';
+import * as A from './styleA.js'; import * as B from './styleB.js'; import * as C from './styleC.js'; import * as K from './cruz.js';
 import { canvas, POSE, mix, rgba, hash } from './core.js';
 const img = (u) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = u; }); let ob, cr;
 const logo = (g, x, y, s, col, col2 = col) => { [[ob, 0, col], [cr, 1, col2]].forEach(([i, n, c]) => { const k = s / 4, w = i.width * k, h = i.height * k, q = canvas(i.width, i.height), z = q.getContext('2d'); z.drawImage(i, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = c; z.fillRect(0, 0, i.width, i.height); g.drawImage(q, x, y + n * s * 146 - h, w, h); }); };
@@ -24,4 +24,5 @@ const L = {
       C.cam.position.set(0, 1.35, 8.7); C.cam.lookAt(0, 0.47, 0); }); g.drawImage(c, 0, 0, 2560, 1440); const v = g.createRadialGradient(1280, 740, 700, 1280, 740, 1600); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(8,8,2,.5)'); g.fillStyle = v; g.fillRect(0, 0, 2560, 1440); tag(g, 586, 908, 31, '#f8efd9', '600 %px "Bricolage"', 1.6); },
   perfil: (g) => { const c = L.C.gl(1080, 1080, (e) => { const mo = new C.THREE.Mesh(new C.THREE.TorusGeometry(0.058, 0.0085, 8, 20, Math.PI * 0.8), new C.THREE.MeshStandardMaterial({ color: '#4a1d10' })); mo.rotation.set(0.3, 0, Math.PI * 1.1); mo.position.set(0, -0.062, 0.252); e.h.userData.hd.add(mo); C.pose(e.h, { x: 0, z: 0, ry: 0.12, fL: 0.1, fR: 0.1 }, T, 2); e.f.position.set(0.62, 0, -0.55); e.f.scale.setScalar(1.3); C.burn(e.f, T, 1, 0.9, 3); C.cam.position.set(-0.05, 1.1, 2.15); C.cam.lookAt(0, 0.93, 0); }); g.drawImage(c, 0, 0, 1080, 1080); } },
 };
-window.arte = async (k, what) => { await Promise.all([...document.fonts].map((f) => f.load())); ob ??= await img('logo-ob.png'); cr ??= await img('logo-cr.png'); await { A, B, C }[k].init(); const [w, h] = what === 'banner' ? [2560, 1440] : [1080, 1080]; const c = canvas(w, h), g = c.getContext('2d'); L[k][what](g); return c.toDataURL('image/png'); };
+L.K = K.arte(logo, tag);
+window.arte = async (k, what) => { await Promise.all([...document.fonts].map((f) => f.load())); ob ??= await img('logo-ob.png'); cr ??= await img('logo-cr.png'); await { A, B, C, K: A }[k].init(); const [w, h] = K.TAM[what]; const c = canvas(w, h), g = c.getContext('2d'); L[k][what](g); return c.toDataURL('image/png'); };

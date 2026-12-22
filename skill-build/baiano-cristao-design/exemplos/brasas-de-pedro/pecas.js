@@ -1,10 +1,10 @@
-// Carrossel "As brasas de Pedro": copy tirada da narração aprovada do vídeo. O cenário é um só, cortado em 8 páginas.
-import { panorama, muro, rede, fig, acabamento, apoio, desfoque, glow, sombra, lua, embers, peixe, pao, ovelha, boat, breathe, PZ, JESUS, PEDRO, EX, MOD, C, hash, rgba, bloco, titulo, corpo, ref, cta, grego, rotulo, rodape } from 'brasa';
+// Carrossel "As brasas de Pedro": copy tirada da narração aprovada do vídeo. O cenário é um só, cortado em 9 páginas. A última é o convite para o guia.
+import { panorama, muro, rede, fig, acabamento, apoio, desfoque, glow, sombra, lua, embers, peixe, pao, ovelha, boat, breathe, PZ, JESUS, PEDRO, EX, MOD, C, hash, rgba, bloco, titulo, corpo, ref, grego, oferta, cenaGuia, rotulo, rodape } from 'brasa';
 
-const N = 8, P = panorama({
-  dia: [0.95, 0, 0, 0.62, 0.6, 0.85, 0.95, 1], // a capa é a manhã; a página 2 volta para a noite; depois amanhece até o fim
-  costa: [930, 935, 1420, 1010, 940, 930, 930, 930], // na página 3 só tem mar
-  sol: [[760, 790, 1], [3 * 1080 + 330, 800, 0.8], [7 * 1080 + 640, 770, 1]],
+const N = 9, P = panorama({
+  dia: [0.95, 0, 0, 0.62, 0.6, 0.85, 0.95, 1, 1], // a capa é a manhã; a página 2 volta para a noite; depois amanhece até o fim
+  costa: [930, 935, 1420, 1010, 940, 930, 930, 930, 930], // na página 3 só tem mar
+  sol: [[760, 790, 1], [3 * 1080 + 330, 800, 0.8], [7 * 1080 + 640, 770, 1], [8 * 1080 + 800, 796, 0.45]],
 });
 const T = 4.3; // instante congelado do fogo
 const pagina = (i, frente, html, o = {}) => ({
@@ -60,5 +60,12 @@ export default [
 
   pagina(7, (g) => {
     fig(g, 330, 1165, 5.4, { ...PZ.sit, tilt: -0.1 }, MOD, fogo(600, { dark: 0.45 })); embers(g, 610, FY, 1.15, 1, T); pao(g, 780, FY + 30, 1.1);
-  }, bloco(titulo('- Talvez você também tenha\n- uma noite que queria apagar.\nJesus ainda\n*te chama pra perto.*', 98) + cta('Manda pra quem acha que não dá mais')), { bokeh: [[1040, 1040, 50]] }),
+  }, bloco(titulo('- Talvez você também tenha\n- uma noite que queria apagar.\nJesus conhece\nessa noite. E ainda\n*te chama pra perto.*', 94)), { bokeh: [[1040, 1040, 50]] }),
+
+  pagina(8, (g) => cenaGuia(g, T), oferta({
+    ponte: 'Pedro não mudou numa manhã só.\nEle caminhou com Jesus.',
+    virada: 'Seu recomeço tem\n*passo a passo.*',
+    texto: 'O e-book “O Guia Para se tornar uma Pessoa Melhor”: 7 capítulos, exercícios práticos e um plano de 4 semanas.',
+    botao: 'Investir na minha caminhada', tam: 100,
+  }), { apoio: 0.7 }),
 ];

@@ -8,3 +8,4 @@ export * from './palco.js';
 // Pessoa de hoje com calça terrosa: a original puxa para o azul, que a paleta não aceita
 import { MOD as M } from './kit.js'; export const MOD = { ...M, pants: '#33291b' };
 export * from './texto.js';
+export * from './oferta.js';

@@ -22,7 +22,7 @@ Olhe cada PNG como quem vê pela primeira vez no celular. Nota 0 (falha), 1 (ace
 11. A tensão sobe e se resolve em Jesus, não em conselho?
 12. O texto bíblico está certo, com referência e dentro do contexto?
 13. Quem acha que não dá mais se vê aqui sem se sentir acusado?
-14. Existe uma ação só, clara, no fim?
+14. Existe uma ação só, no último slide? O convite continua o assunto, diz que é e-book e não promete resultado?
 15. A pessoa salvaria ou mandaria para alguém?
 
 **Série** (carrossel)

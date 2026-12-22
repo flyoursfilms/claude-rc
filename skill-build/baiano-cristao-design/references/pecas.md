@@ -13,6 +13,9 @@ Os cenários prontos do vídeo (`noite`, `tarde`, `court`, `beach`...) têm 1080
 ## Texto (`texto.js`)
 `bloco(html, { al: 'centro', pos: 'base', y })` · `titulo('- leve\nforte\n*destaque*', px)` · `corpo` · `ref` · `cta` · `grego(palavra, tradução)` · `rotulo(x, y, forte, fraco)` · `lista([[título, texto, referência, y]], x)` · `coluna(x, yBase, largura, texto)` · `rodape({ i, n, arrasta })` ou `rodape({ dir: '@obaianocristao' })`.
 
+## Convite do último slide (`oferta.js`)
+`cenaGuia(g)` · `oferta({ ponte, virada, tam, texto, botao, onde })`, `onde` = "Link na bio" · `livro(g, x, y, s)` livro aberto aceso.
+
 ## Convenções
 `g` é o canvas, `t` o instante do fogo (nas peças paradas, fixo em 4.3). `k`, `i`, `a` vão de 0 a 1.
 

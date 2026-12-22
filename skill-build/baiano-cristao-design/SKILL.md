@@ -22,7 +22,7 @@ Se mandou só um tema, escreva a copy e **mostre antes de desenhar**. Vídeo já
 
 | Pedido | Formato | Modelo |
 |---|---|---|
-| História, estudo, várias ideias | carrossel de 5 a 8 páginas | `exemplos/brasas-de-pedro/pecas.js` |
+| História, estudo, várias ideias | carrossel de 6 a 9 páginas, a última é o convite | `exemplos/brasas-de-pedro/pecas.js` |
 | Versículo | post escuro com cena | `versiculo` |
 | Frase com virada | post claro com janela em arco | `frase-clara`, `frase-clara-2` |
 | Leitura, passos, lista (3 itens) | post claro com 3 janelas | `lista-clara` |
@@ -31,7 +31,8 @@ Se mandou só um tema, escreva a copy e **mostre antes de desenhar**. Vídeo já
 
 Os modelos de post e story estão em `motor/modelos.js`.
 
-**Carrossel:** capa com tensão que só se resolve deslizando → a dor ou o erro → a virada → o detalhe que quase ninguém vê (palavra original, comparação) → a aplicação → uma ação só no fim ("Manda pra quem...").
+**Carrossel:** capa com tensão que só se resolve deslizando → a dor ou o erro → a virada → o detalhe que quase ninguém vê (palavra original, comparação) → a aplicação na vida de quem lê, sem botão → **o convite para o guia (e-book do usuário), em todo carrossel**.
+O último slide é obrigatório e segue `references/oferta.md`: leia antes de escrever a copy, porque a ponte nasce do assunto. Post e story não levam oferta, a menos que o usuário peça.
 
 ## 2. Ideia
 Antes do código, escreva para o usuário em 2 ou 3 linhas: a **emoção** da peça, a **palavra da virada** (vai em limão) e a **cena** que diz isso sem texto.

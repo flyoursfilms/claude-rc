@@ -56,3 +56,7 @@ footer{position:absolute;left:80px;right:80px;bottom:64px;height:44px;display:fl
 .dir{margin:0;font-weight:600;font-size:29px;color:var(--ref)}
 .prog i{width:13px;height:13px;border-radius:50%;background:rgba(246,239,220,.24)}
 .prog i.on{background:var(--quente);box-shadow:0 0 14px 3px rgba(255,122,31,.85)}
+
+/* último slide: plano de 4 semanas do guia */
+.acao{display:flex;align-items:center;gap:28px;margin-top:34px}.acao p.cta,.acao p.ref{margin:0}.acao p.ref{color:var(--creme);font-size:34px}
+.semanas .rotulo b{font-size:31px}.semanas .rotulo span{color:var(--creme)}

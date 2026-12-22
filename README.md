@@ -9,7 +9,8 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `piloto-brasas/video-h/` | Versão horizontal (1920×1080) dos mesmos três estilos |
 | `baiano-cristao-reel/`, `baiano-cristao-reel-2/` | Primeiros Reels em Remotion |
 | `reel-v1/` a `reel-v6/` | Lote de 6 Reels em Remotion |
-| `skill-build/` | Skill `baiano-cristao-reel` (formato aprovado); `skill-test/` é o teste dela |
+| `skill-build/` | Skills `baiano-cristao-reel` (edita vídeo ou áudio enviado; `skill-test/` é o teste dela) e `baiano-cristao-luz-de-brasa` (cria e valida vídeo do zero no estilo A) |
+| `torre-de-babel/`, `entrega-torre-de-babel/` | Vídeo vertical da Torre de Babel no estilo A: código, trilha, capa e legenda |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
 

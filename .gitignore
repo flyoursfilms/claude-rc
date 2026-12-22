@@ -3,7 +3,7 @@ node_modules
 dist
 out
 .work
-bundle.js
+bundle*.js
 __pycache__
 *.whl
 *.zip

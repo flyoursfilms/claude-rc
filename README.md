@@ -11,6 +11,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `reel-v1/` a `reel-v6/` | Lote de 6 Reels em Remotion |
 | `skill-build/` | Skills `baiano-cristao-reel` (edita vídeo ou áudio enviado; `skill-test/` é o teste dela) e `baiano-cristao-luz-de-brasa` (cria e valida vídeo do zero no estilo A) |
 | `skill-build/baiano-cristao-design/`, `entrega-design/` | Skill de design (carrossel, post, card e story no estilo A) e as primeiras peças prontas. `node motor/render.mjs pecas.js saida/` desenha e confere |
+| `carrossel-nao-e-so-cansaco/` | Carrossel com cenas em 3D feitas por código, sem IA de imagem. Slides e legenda em `pronto/`; `LEIA-ME.md` mostra como mudar o texto ou uma cena |
 | `torre-de-babel/`, `entrega-torre-de-babel/` | Vídeo vertical da Torre de Babel no estilo A: código, trilha, capa e legenda |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |

@@ -9,7 +9,8 @@
 
 <section class="s" id="s2"><img data-ceu="2">
 <div class="t" data-x="84" data-y="110" data-w="912">Aí você pensa</div><div class="t" data-x="84" data-y="262" data-f="150" id="que">que Deus</div>
-<img data-cena="2"><div class="p" style="left:84px;top:1166px;width:912px">O povo no deserto perguntou a mesma coisa: <b>“Está o SENHOR no meio de nós ou não?”</b> <span style="font-size:27px">Êxodo 17:7</span></div>
+<img data-cena="2"><div class="sombra" style="left:10px;top:1106px;width:1060px;height:240px;background:radial-gradient(closest-side,rgba(58,22,2,.62),rgba(58,22,2,.46) 60%,transparent)"></div>
+<div class="p" style="left:84px;top:1166px;width:912px">O povo no deserto perguntou a mesma coisa: <b>“Está o SENHOR no meio de nós ou não?”</b> <span style="font-size:27px">Êxodo 17:7</span></div>
 <div class="marca">O BAIANO CRISTÃO</div><div class="grao"></div></section>
 
 <section class="s" id="s3"><img data-ceu="3">
@@ -26,8 +27,9 @@
 <div class="clarao" style="left:294px;top:560px;width:1000px;height:1000px;background:radial-gradient(closest-side,rgba(255,120,30,.40),rgba(255,90,20,.14) 45%,transparent)"></div>
 <div class="clarao" style="left:394px;top:-260px;width:800px;height:1700px;background:radial-gradient(closest-side,rgba(255,110,30,.34),rgba(255,90,20,.10) 50%,transparent)"></div>
 <img class="fogo" id="fogo" src="">
-<div class="sombra" style="left:30px;top:1090px;width:1020px;height:230px;background:radial-gradient(closest-side,rgba(24,7,0,.72),rgba(24,7,0,.5) 55%,transparent)"></div>
-<div class="p" style="left:84px;top:1158px;width:912px;font-size:32px">“Nunca se apartou do povo a coluna de nuvem durante o dia, nem a coluna de fogo durante a noite.” <span style="font-size:27px">Êxodo 13:22</span></div>
+<div class="clarao" style="left:574px;top:1072px;width:440px;height:116px;background:radial-gradient(closest-side,rgba(255,176,64,.95),rgba(255,120,28,.55) 50%,transparent)"></div>
+<div class="sombra" style="left:20px;top:1136px;width:1040px;height:210px;background:radial-gradient(closest-side,rgba(24,7,0,.72),rgba(24,7,0,.5) 55%,transparent)"></div>
+<div class="p" style="left:84px;top:1174px;width:912px;font-size:32px">“Nunca se apartou do povo a coluna de nuvem durante o dia, nem a coluna de fogo durante a noite.” <span style="font-size:27px">Êxodo 13:22</span></div>
 <div class="marca">O BAIANO CRISTÃO</div><div class="grao"></div></section>
 
 <section class="s" id="s5"><img data-ceu="5">
@@ -35,7 +37,7 @@
 <img data-cena="5"><div class="p d" style="left:84px;top:1206px;width:912px">Vinha do céu, todo dia, e dava pra aquele dia. <span style="font-size:27px">Êxodo 16:4</span></div>
 <div class="marca d">O BAIANO CRISTÃO</div><div class="grao"></div></section>
 
-<section class="s" id="s6"><img data-ceu="6">
+<section class="s" id="s6"><img data-ceu="6"><div class="sombra" style="left:20px;top:60px;width:1000px;height:460px;background:radial-gradient(closest-side,rgba(14,58,112,.55),rgba(14,58,112,.34) 55%,transparent)"></div>
 <div class="t" data-x="84" data-y="110" data-f="140">Nunca pro</div><div class="t" data-x="84" data-y="252" data-f="140">mês inteiro.</div><div class="t d" data-x="236" data-y="548" data-f="112">Só pra</div>
 <img data-cena="6"><div class="p d" style="left:690px;top:880px;width:340px">Por isso Jesus<br>ensinou a pedir<br><b>“o pão nosso<br>de cada dia”</b>.<span class="ref">Mateus 6:11</span></div>
 <div class="marca d">O BAIANO CRISTÃO</div><div class="grao"></div></section>
@@ -51,7 +53,7 @@
 const q = new URLSearchParams(location.search), C = q.get('cenas') || 'imagens', U = q.get('ceus') || 'imagens';
 document.querySelectorAll('[data-cena]').forEach((i) => { i.src = `${C}/cena${i.dataset.cena}.webp`; });
 document.querySelectorAll('[data-ceu]').forEach((i) => { i.src = `${U}/ceu${i.dataset.ceu}.webp`; });
-const f = document.querySelector('#fogo'); f.src = `${C}/fogo.webp`; f.style.cssText = 'left:518px;top:-48px;width:551px;height:1218px;filter:brightness(1.12) contrast(1.06);-webkit-mask:linear-gradient(transparent 2%,#000 16%,#000 96%,transparent)';
+const f = document.querySelector('#fogo'); f.src = `${C}/fogo.webp`; f.style.cssText = 'left:518px;top:-48px;width:551px;height:1218px;filter:brightness(1.12) contrast(1.06);-webkit-mask:linear-gradient(#000 93%,transparent 99.5%)';
 window.pronto = (async () => {
   await Promise.all(['600', '800', '900'].map((p) => document.fonts.load(`${p} 40px IT`, 'ÃÉçê')));
   for (const e of document.querySelectorAll('.t')) {

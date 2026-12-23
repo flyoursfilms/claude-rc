@@ -12,6 +12,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `skill-build/` | Skills `baiano-cristao-reel` (edita vídeo ou áudio enviado; `skill-test/` é o teste dela) e `baiano-cristao-luz-de-brasa` (cria e valida vídeo do zero no estilo A) |
 | `torre-de-babel/`, `entrega-torre-de-babel/` | Vídeo vertical da Torre de Babel no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/01-sete-dias/`, `entrega-sete-dias/` | Série Gênesis, vídeo 1 (Os 7 dias da criação) no estilo A: código, trilha, capa e legenda |
+| `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
 
@@ -36,6 +37,22 @@ node render.mjs video A out/A.mp4
 ```
 
 Rode um render por vez em cada pasta: todos gravam o mesmo `bundle.js`.
+
+## Renderizar o teste de 5 formatos
+
+O número escolhe o formato (1 a 5); a narração é sempre a mesma. Usa os pacotes de `piloto-brasas/video`.
+
+```bash
+cd teste-instagram && ln -sfn ../piloto-brasas/video/node_modules node_modules && mkdir -p out
+```
+
+```bash
+python3 audio/trilhas.py 3 audio/narracao.mp3 out/trilha-3.wav
+```
+
+```bash
+FORMATO=3 ./render.sh out/3-desenho-animado.mp4 out/trilha-3.wav
+```
 
 ## Reels em Remotion
 

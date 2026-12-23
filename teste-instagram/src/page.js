@@ -1,0 +1,12 @@
+import { W, H, canvas } from './base.js';
+import f1 from './f1.js';
+import f2 from './f2.js';
+import f3 from './f3.js';
+import f4 from './f4.js';
+import f5 from './f5.js';
+const F = { 1: f1, 2: f2, 3: f3, 4: f4, 5: f5 }; let video;
+window.boot = async (k) => { video = F[k]; await Promise.all([...document.fonts].map((f) => f.load())); await video.init(); window.g = document.getElementById('c').getContext('2d', { willReadFrequently: false }); return { dur: video.dur }; };
+window.sheet = (ts, cols, sc) => { const o = canvas(cols * W * sc, Math.ceil(ts.length / cols) * H * sc), q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; ts.forEach((t, i) => { video.draw(g, t); q.drawImage(g.canvas, (i % cols) * W * sc, Math.floor(i / cols) * H * sc, W * sc, H * sc); q.fillStyle = '#f0f'; q.font = '20px sans-serif'; q.fillText(t.toFixed(2), (i % cols) * W * sc + 8, Math.floor(i / cols) * H * sc + 24); }); return o.toDataURL('image/jpeg', 0.9); };
+window.frame = (t, q = 0.95) => { video.draw(g, t); return g.canvas.toDataURL('image/jpeg', q); };
+window.capa = (n) => { video.capas[n](g); return g.canvas.toDataURL('image/png'); };
+window.info = () => ({ dur: video.dur, fim: video.fimFalas, falas: video.PHR.map((p) => ({ t0: p.t0, t1: p.t1, ref: p.ref, texto: p.words.map((w) => w.w).join(' '), destaques: p.words.filter((w) => w.hi).length })), blocos: video.BLOCOS.map((b) => ({ t0: b.t0, n: b.words.length, texto: b.words.map((w) => w.w).join(' ') })), cenas: video.cenas.map((c) => c.t) });

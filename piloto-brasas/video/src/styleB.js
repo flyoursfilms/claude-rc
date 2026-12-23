@@ -99,4 +99,4 @@ export const draw = (g, t) => {
   const out = i ? inv(t, t0, t0 + 0.2) : 1; if (out < 1) { g.fillStyle = [C.lime, C.or, C.cream][i % 3]; g.beginPath(); const x = lerp(-300, W + 500, out); g.moveTo(x, -10); g.lineTo(W + 700, -10); g.lineTo(W + 700, H + 10); g.lineTo(x - 260, H + 10); g.fill(); g.strokeStyle = K; g.lineWidth = 12; g.stroke(); }
   caption(g, t); const r = refs.find((q) => t > q.t0 + 0.25 && t < q.t1 - 0.05); if (r && !(t > 45 && t < 49)) tag(g, r.ref, W / 2, 262, inv(t, r.t0 + 0.25, r.t0 + 0.5), 0, C.cream, K, 42);
 };
-export { char, hero, jesus, pedro, fire, fish, bread, sheep, boatB, rays, sky, hill, water, sandB };
+export { char, hero, jesus, pedro, fire, fish, bread, sheep, boatB, rays, sky, hill, water, sandB, starB, tag, bubble, xmark, heart, sh, el, poly };

@@ -108,13 +108,12 @@ bash SKILL_DIR/scripts/render_cover.sh <projeto>
 **Abra `out/capa-reels.png`**: confirme que nada quebra de linha nem encosta nas bordas, e olhe a prévia 4:5 (é como aparece no grid do perfil).
 
 ### 8. Legenda
-Siga `references/legenda-modelo.md` (gancho, desenvolvimento, versículo com referência certa, pergunta, CTAs, hashtags).
+Siga `references/legenda-modelo.md` (no máximo 2 frases: introdução do vídeo e uma chamada de engajamento, sem hashtags).
 Salve em `<projeto>/out/legenda-reels.txt`.
 
 ### 9. Entregar
 Envie ao usuário (SendUserFile, `display: "render"` quando fizer sentido): o mp4, a capa e a prévia do grid. Cole a legenda na resposta.
-Termine com: o que foi feito em 3-5 linhas, **os trechos de transcrição de que você não tem certeza**, o @ do perfil que você assumiu
-na legenda (peça confirmação) e o caminho dos arquivos. Ofereça só ajustes concretos (trocar uma ilustração, mudar o gancho da capa, outra proporção).
+Termine com: o que foi feito em 3-5 linhas, **os trechos de transcrição de que você não tem certeza** e o caminho dos arquivos. Ofereça só ajustes concretos (trocar uma ilustração, mudar o gancho da capa, outra proporção).
 
 ## Problemas conhecidos
 - **Chromium**: em ambientes em nuvem o Remotion usa `/opt/pw-browsers/chromium` (os scripts já detectam). Não rode `playwright install`.

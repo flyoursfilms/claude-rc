@@ -76,7 +76,7 @@ Achou um defeito depois do render? Não refaça tudo: `node render.mjs video out
 Só entregue com **APROVADO**. Um ⚠️ pode ficar se você olhou e tem motivo; um ❌ não.
 
 ### 9. Entregar
-Três arquivos: vídeo, capa e `legenda.txt` (modelo em `references/legenda-modelo.md`). Diga o que o usuário precisa ouvir ou conferir (palavras em dúvida, versículo)
+Três arquivos: vídeo, capa e `legenda.txt` (no máximo 2 frases: introdução e chamada de engajamento; modelo em `references/legenda-modelo.md`). Diga o que o usuário precisa ouvir ou conferir (palavras em dúvida, versículo)
 e termine com uma pergunta curta.
 
 ## O que não muda sem o usuário pedir

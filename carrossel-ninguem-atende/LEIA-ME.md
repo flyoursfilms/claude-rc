@@ -13,7 +13,7 @@
 | 7 | Deus não desligou. 28 DIAS pra voltar a falar com Ele: o e-book como passo a passo | fim |
 
 ## Pastas
-- `pronto/`: os 7 PNG para postar, a faixa inteira e a legenda.
+- `pronto/`: os 7 PNG para postar, a faixa inteira (`faixa-inteira.jpg`) e a legenda.
 - `carrossel.html` e `carrossel.css`: os textos. Dá para trocar qualquer frase aqui.
 - `imagens/`: céu e cena 3D de cada slide, já costurados.
 - `cenas/`: o código das cenas em 3D.

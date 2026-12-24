@@ -1,6 +1,7 @@
 """Objetos dos slides, modelados por código. Unidade: metro. Todos nascem com a base em z=0."""
 import math
 import os
+import tempfile
 import bmesh
 import bpy
 import numpy as np
@@ -8,7 +9,7 @@ from mathutils import Matrix, Vector
 from mundo import No, cor, fbm, malha, material, saida
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(AQUI, 'cache')
+CACHE = os.path.join(tempfile.gettempdir(), 'baiano3d-cache')
 TERRA = '#b5522b'  # terracota: o acento quente que se repete em todos os slides
 
 

@@ -36,3 +36,6 @@ Manda pra alguém que tá construindo alguma coisa. 🧱
 
 #TorreDeBabel #Genesis #EstudoBiblico #PalavraDeDeus #OBaianoCristao
 ```
+
+## Carrossel com e-book
+Exemplo completo: `exemplos/floresta-voce-se-escondeu/legenda.txt`. Muda em relação aos vídeos: conta a história em 3 itens curtos com referência; convida para o e-book (28 dias, um passo por dia, link na bio); traz uma linha de cuidado ("fala com alguém de confiança e procura ajuda profissional também"); fecha com uma pergunta fácil de responder e o "Manda pra alguém".

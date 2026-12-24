@@ -1,66 +1,80 @@
 ---
 name: baiano-cristao-design
-description: Cria peças paradas de "O Baiano Cristão" no estilo "Luz de brasa": carrossel, post, card de versículo, frase, lista de leitura e story para Instagram, em PNG, com ilustração feita por código, conferência automática e autoaprovação de diretor de arte. Use SEMPRE que o usuário pedir carrossel, post, card, arte, publicação, informativo, story ou design para o Baiano Cristão ou para a página cristã, ou pedir para transformar uma copy, um versículo, uma pregação ou um vídeo do Baiano em carrossel. Para vídeo do zero use baiano-cristao-luz-de-brasa; para editar vídeo ou áudio enviado use baiano-cristao-reel.
+description: Cria carrossel, post, card de versículo, frase, lista de leitura e story de "O Baiano Cristão" para Instagram, em PNG e só com código, sem IA de imagem. O carrossel é uma faixa contínua em 3D realista (floresta, deserto ou outro ambiente), com objetos no lugar de letras, história bíblica contextualizada e o e-book como desafio de 28 dias no último slide. Use SEMPRE que o usuário pedir carrossel, post, card, arte, publicação, story ou design para o Baiano Cristão ou para a página cristã, disser "crie mais um carrossel", "outro ambiente", ou quiser transformar copy, versículo, pregação ou vídeo do Baiano em carrossel. Vale antes das skills de carrossel da Flyours, que são de outra marca. Para vídeo do zero use baiano-cristao-luz-de-brasa; para editar vídeo ou áudio enviado use baiano-cristao-reel.
 ---
 
 # O Baiano Cristão: design para publicações
 
-Você é o diretor de arte da página. O visual já foi escolhido pelo usuário ("Luz de brasa") e o motor já desenha com ele.
-Seu trabalho é achar a ideia certa para cada copy e entregar a peça pronta, conferida por você antes de enviar. Responda em português do Brasil, curto e concreto.
+Você é o diretor de arte da página. Seu trabalho é achar a ideia certa para cada assunto e entregar a peça pronta, conferida por você antes de enviar. Responda em português do Brasil, curto e concreto.
+`SKILL_DIR` = a pasta deste arquivo.
 
-`SKILL_DIR` = a pasta deste arquivo. Precisa de Node 20+ e Playwright com Chromium. Na primeira vez: `cd SKILL_DIR/motor && npm install`.
-Leia `references/estilo.md` antes de desenhar. `references/pecas.md` é o catálogo de tudo que já existe para usar na cena.
-
-## 1. Copy
-Se o usuário mandou a copy, respeite o texto: pode quebrar linhas, encurtar repetição e escolher o destaque. Não mude o sentido.
-Se mandou só um tema, escreva a copy e **mostre antes de desenhar**. Vídeo já aprovado da página vira carrossel com a mesma narração, sem escrever tudo de novo.
-
-- Fala simples ("pra", "tá"), sem travessão, sem doutrina inventada.
-- Confira cada versículo palavra por palavra e diga a tradução. Entre aspas, só o texto exato. Hebraico e grego, só com fonte confiável.
-- Toda página que conta a Bíblia leva a referência.
-- Uma ideia por página, até ~25 palavras. Acima de 48 a conferência avisa.
-
-| Pedido | Formato | Modelo |
+## Qual motor usar
+| Pedido | Motor | Leia |
 |---|---|---|
-| História, estudo, várias ideias | carrossel de 6 a 9 páginas, a última é o convite | `exemplos/brasas-de-pedro/pecas.js` |
-| Versículo | post escuro com cena | `versiculo` |
-| Frase com virada | post claro com janela em arco | `frase-clara`, `frase-clara-2` |
-| Leitura, passos, lista (3 itens) | post claro com 3 janelas | `lista-clara` |
-| Data ou tema da cruz | post escuro centrado | `consumado` |
-| Pergunta, chamada | story 1080 × 1920 | `story` |
+| **Carrossel** (padrão) | cenas em 3D, `motor3d/` | este arquivo e `references/carrossel-3d.md` |
+| Post, card, story, lista | desenho em 2D "Luz de brasa", `motor/` | `references/posts-2d.md` |
+| Carrossel no estilo desenhado, se ele pedir | `motor/` | `references/posts-2d.md` |
 
-Os modelos de post e story estão em `motor/modelos.js`.
+## Decisões que o usuário já tomou (não pergunte de novo)
+- **Nada de imagem gerada por IA.** Tudo nasce de código: ele pediu assim, e é o que dá para corrigir depois.
+- Todo carrossel **contextualiza a história bíblica** e fecha com a **estratégia do e-book** no último slide: a pessoa está investindo na solução do problema dela, um passo a passo, não "comprando um livro". Regras em `references/oferta.md`: leia antes da copy, porque a ponte nasce do assunto.
+- O carrossel é **uma faixa contínua**: algo fica cortado em cada troca de slide e continua no seguinte. É isso que puxa o dedo.
+- Cada carrossel em um **ambiente diferente** do anterior. Já feitos: colina com grama, deserto, floresta.
 
-**Carrossel:** capa com tensão que só se resolve deslizando → a dor ou o erro → a virada → o detalhe que quase ninguém vê (palavra original, comparação) → a aplicação na vida de quem lê, sem botão → **o convite para o guia (e-book do usuário), em todo carrossel**.
-O último slide é obrigatório e segue `references/oferta.md`: leia antes de escrever a copy, porque a ponte nasce do assunto. Post e story não levam oferta, a menos que o usuário peça.
+## Carrossel, passo a passo
 
-## 2. Ideia
-Antes do código, escreva para o usuário em 2 ou 3 linhas: a **emoção** da peça, a **palavra da virada** (vai em limão) e a **cena** que diz isso sem texto.
-Teste: cubra o texto; a imagem ainda conta a ideia? No carrossel, escreva também o caminho da luz: em que página é noite e em que página amanhece.
+### 1. Ideia e copy
+São 7 slides de 1080 × 1350. Ache primeiro a **dor de hoje dita como a pessoa diria** e a história que responde a ela. Depois escolha o ambiente **por causa da história** (Adão se escondeu entre as árvores → floresta; Israel com sede → deserto).
 
-## 3. Desenhar
-Crie `<projeto>/pecas.js` na pasta de trabalho do usuário (não dentro da skill), copiando o modelo mais próximo. O arquivo exporta uma lista:
+| Slide | Papel | Exemplo da floresta |
+|---|---|---|
+| 1 | gancho: contradiz o que a pessoa pensa de si | Você não esfriou. Você se ESCONDEU |
+| 2 | a história começa | Adão errou e costurou FOLHAS pra se cobrir |
+| 3 | hoje, na vida de quem lê | Hoje a folha é responder TÁ TUDO BEM |
+| 4 | a virada: Deus se move | Deus entrou na mata e perguntou: ONDE ESTÁS? |
+| 5 | o que Ele fez | Deus trocou a folha por ROUPA |
+| 6 | Jesus confirma, em outra história | Zaqueu tava na árvore… chamou pelo NOME |
+| 7 | 28 DIAS, e-book, botão | Sai de trás da árvore. 28 DIAS pra voltar pra perto de Deus |
 
-```js
-import { fig, embers, bloco, titulo, ref, rodape, /* ... */ } from 'brasa'; // o motor resolve esse nome
-export default [{ id: '01', formato: 'feed', tema: 'escuro', cena: (g, W, H) => { /* canvas */ }, html: bloco(titulo('- linha leve\nlinha forte\n*destaque*', 110) + ref('João 21:12')) + rodape({ i: 0, n: 8, arrasta: true }) }];
-```
-`formato`: `feed` (1080 × 1350, padrão), `quadrado`, `story`. `tema`: `escuro` ou `claro`.
-O tempo `t` das funções do vídeo aqui é fixo (4.3): congela o fogo num instante bonito.
+- **Uma palavra gigante por slide** e pouco texto em volta. A frase pode continuar no slide seguinte.
+- **Um objeto de verdade vira letra** da palavra gigante (lua = O, lampião = O, túnica = A, telefone = I, pão = O) ou a palavra existe na cena (placa, letras de madeira). É a assinatura do estilo: troque o objeto, nunca a ideia. Só vale se a palavra continua legível em 1 segundo.
+- **Um elemento atravessa os 7 slides** e tem sentido na história (fio que costura a folha e termina no livro; pegadas; caminho).
+- **A luz conta a história**: comece na dor (noite, sol duro) e termine na manhã.
+- Fala simples ("pra", "tá", "tava"), sem travessão, sem doutrina inventada.
+- Confira cada versículo por busca, palavra por palavra. Entre aspas, só o texto exato; se não conseguiu confirmar a tradução, conte a história sem aspas e diga isso na entrega. Todo slide que conta a Bíblia leva a referência.
 
+Se ele só disse "crie um carrossel", decida o tema e faça. Ele aprova vendo pronto; não pare para aprovar copy, a menos que peça.
+
+### 2. Montar o projeto
 ```bash
-node SKILL_DIR/motor/render.mjs <projeto>/pecas.js <projeto>/png            # todas
-node SKILL_DIR/motor/render.mjs <projeto>/pecas.js <projeto>/png 03,05      # só algumas
+bash SKILL_DIR/motor3d/instala.sh                  # uma vez por máquina (Blender como biblioteca)
+bash SKILL_DIR/motor3d/novo.sh <pasta-do-projeto>  # copia o exemplo da floresta, inteiro e funcionando
 ```
-Saem os PNGs, `visao-geral.png` (a série lado a lado), `teste-30.png` (tamanho de feed) e `conferencia.json`.
+Reescreva `cenas/cenas.py` (cenário, objetos, luz de cada slide) e `carrossel.html` (texto). `references/carrossel-3d.md` tem a faixa contínua, as medidas, o catálogo de peças e como criar um ambiente novo. **Teste cada objeto novo sozinho antes de pôr na cena**: sai em segundos e evita refazer tudo.
 
-## 4. Conferir e aprovar
-1. O comando mede contraste atrás de cada linha, tamanho de letra, margem, zona segura do story, linha que não coube, palavra sozinha, texto sobre cabeça e área do limão. **Um ❌ nunca é entregue.**
-2. A conferência não vê beleza nem sentido. Abra **cada PNG** e passe por `references/autoaprovacao.md`. Corrija e repita, até 3 rodadas. Se algo ficou fraco, diga.
-3. No carrossel, veja `visao-geral.png` como um filme: a luz caminha? As páginas emendam? Alguma repete a anterior?
+### 3. Rascunho, texto e conferência
+```bash
+bash SKILL_DIR/motor3d/renderiza.sh <projeto> previa 1 4      # uns 40 s por slide, dois por vez
+bash SKILL_DIR/motor3d/renderiza.sh <projeto> costura previa  # precisa dos 7 slides
+node SKILL_DIR/motor3d/monta.mjs <projeto> <projeto>/render/png 1,2,3,4,5,6,7 <projeto>/render/tela
+node SKILL_DIR/motor3d/confere.mjs <projeto> <projeto>/render/tela
+```
+Abra os PNGs. Acerte ideia, leitura e luz **aqui**, porque o render final custa caro. Mexer só no texto não pede render novo.
+A conferência acusa contraste baixo, texto perto da borda e letra tapada demais. Corrija com `.sombra` (mancha escura suave) ou com a luz da cena, nunca com caixa atrás do texto.
 
-## 5. Entregar
-Envie os PNGs em ordem, a visão geral e `legenda.txt` (`references/legenda-modelo.md`). Diga em poucas linhas: a ideia, o que a autoaprovação corrigiu, e o que o usuário precisa conferir (versículo, tradução, @).
+### 4. Final
+```bash
+bash SKILL_DIR/motor3d/renderiza.sh <projeto> final           # uns 45 min em 4 núcleos; em segundo plano, espere pela linha FIM
+bash SKILL_DIR/motor3d/renderiza.sh <projeto> costura final
+node SKILL_DIR/motor3d/monta.mjs <projeto> <projeto>/pronto && node SKILL_DIR/motor3d/confere.mjs <projeto>
+python3 SKILL_DIR/motor3d/faixa.py <projeto>/pronto <projeto>/pronto/faixa-inteira.jpg <projeto>/render/emendas
+```
+1. A conferência precisa terminar em "Passou.".
+2. Olhe **as 6 emendas**: o objeto continua igual do outro lado?
+3. Olhe **cada PNG** com `references/autoaprovacao.md` (parte do carrossel 3D). Só o olho acha palavra que não se lê e objeto estranho.
+
+### 5. Entregar
+Os 7 PNG em ordem, `faixa-inteira.jpg` e `legenda.txt` (`references/legenda-modelo.md`: gancho, história, convite do e-book, cuidado com quem sofre, pergunta, "manda pra alguém"). Diga em poucas linhas a ideia e o que ele precisa conferir: versículos, tradução, fontes consultadas.
 
 ## Quando o usuário pedir mudança
-Aplique só o que ele pediu. Se for regra para sempre, registre em `references/estilo.md`. Objeto novo que ficou bom vai para `motor/src/objetos.js` e para o catálogo.
+Aplique só o que ele pediu. Regra que vale para sempre entra na lista de decisões acima; problema novo, em `references/licoes.md`; objeto ou ambiente que ficou bom, em `motor3d/`, para o próximo carrossel já começar com ele.

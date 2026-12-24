@@ -1,4 +1,4 @@
-# Estilo das peças: regras e motivos
+# Estilo do motor 2D (posts, cards, stories): regras e motivos
 
 Junta duas skills: o visual de `baiano-cristao-luz-de-brasa` e o método de `design-viral` (hierarquia, virada, profundidade, autoaprovação).
 **Quando as duas discordam, vale a marca.** As decisões estão no fim.

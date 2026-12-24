@@ -1,6 +1,7 @@
 """Costura os slides numa faixa só e corta de volta.
 uso: python costura.py pasta-dos-renders pasta-de-saida [luzes.json] [escala]
 Lê cena1.png, cena1-m.png... Perto de cada divisa a luz de um slide se funde na do outro, então o objeto cortado continua igual do outro lado.
+Se houver ceu.webp na pasta (firmamento.py), ele sai cortado em ceuN.webp.
 Sai: cenaN.webp (o cenário), frenteN.webp (só o que passa na frente do texto) e raiosN.webp (feixes de luz, para somar por cima).
 luzes.json: [{"u": 1.4, "y": 420, "cor": "#bfe6ff", "forca": .6, "alcance": 1.4, "corte": .25}, ...] = de onde saem os feixes."""
 import json
@@ -75,17 +76,24 @@ def feixes(faixa, luzes):
 
 if __name__ == '__main__':
     pasta, sai = sys.argv[1:3]
-    N = sum(os.path.exists(os.path.join(pasta, f'cena{k}.png')) for k in range(1, 21))
+    N = max([k for k in range(1, 21) if os.path.exists(os.path.join(pasta, f'cena{k}.png'))], default=0)
+    falta = [f'cena{k}{s}.png' for k in range(1, N + 1) for s in ('', '-m') if not os.path.exists(os.path.join(pasta, f'cena{k}{s}.png'))]
+    if not N or falta:
+        sys.exit('Falta renderizar: ' + (', '.join(falta) or 'todos os slides'))
     os.makedirs(sai, exist_ok=True)
     f, m = costura(pasta, N)
     luzes = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else []
     r = Image.fromarray((feixes(f, luzes) * 255 + .5).astype('uint8')).resize((L * N, A), Image.BICUBIC) if luzes else None
-    c = Image.fromarray((f[..., :3] * 255 + .5).astype('uint8'))
+    ceu = os.path.join(pasta, 'ceu.webp')
+    ceu = Image.open(ceu).convert('RGB').resize((L * N, A), Image.LANCZOS) if os.path.exists(ceu) else None
+    c = Image.fromarray(((f if f[..., 3].min() < .99 else f[..., :3]) * 255 + .5).astype('uint8'))   # com céu à parte, o fundo fica transparente
     fr = Image.fromarray((np.concatenate([f[..., :3], m[..., None]], -1) * 255 + .5).astype('uint8'))
     for k in range(N):
         cx = (k * L, 0, k * L + L, A)
         c.crop(cx).save(os.path.join(sai, f'cena{k + 1}.webp'), quality=92, method=4)
         fr.crop(cx).save(os.path.join(sai, f'frente{k + 1}.webp'), quality=92, method=4)
+        if ceu:
+            ceu.crop(cx).save(os.path.join(sai, f'ceu{k + 1}.webp'), quality=93, method=4)
         if r:
             r.crop(cx).save(os.path.join(sai, f'raios{k + 1}.webp'), quality=88, method=4)
     print('COSTURADO', N, 'slides')

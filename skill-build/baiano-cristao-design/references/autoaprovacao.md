@@ -31,3 +31,13 @@ Olhe cada PNG como quem vê pela primeira vez no celular. Nota 0 (falha), 1 (ace
 17. Páginas vizinhas têm cenas diferentes?
 
 Registre na resposta só o que falhou e o que foi corrigido em cada rodada.
+
+# Carrossel 3D
+O fogo não é a única luz aqui: no item 6, vale a luz do ambiente do slide. Olhe também:
+
+18. A palavra gigante se lê em 1 segundo, mesmo com o objeto no lugar da letra?
+19. O objeto parece o que é para quem não sabe a ideia?
+20. As 6 emendas: objeto, chão e cor continuam? Tem algo puxando o dedo na borda direita?
+21. O elemento que atravessa a faixa aparece em todos os slides e termina no livro?
+22. Alguma árvore, corda ou sombra passa por cima de texto pequeno?
+23. No último slide, a capa do e-book está nítida e o texto diz que é e-book?

@@ -1,13 +1,14 @@
 """Catálogo de peças prontas: telefone, letras de pedra ou madeira, sandálias, pão trançado, folhinha, antena, tenda, maná.
 Tudo de frente para -Y, com a base em z = 0. As fontes ficam em ../motor/fonts."""
 import os
+import tempfile
 import panorama as pan
 from panorama import *  # noqa: F401,F403
 from objetos import caixa, livro, m_madeira, m_pintado, m_tecido, pedra, placa, torno, tubo  # noqa: F401
 from scipy.interpolate import CubicSpline, PchipInterpolator
 from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CACHE = os.path.join(AQUI, 'cache')
+CACHE = os.path.join(tempfile.gettempdir(), 'baiano3d-cache')
 FONTES = os.path.join(AQUI, '..', 'motor', 'fonts')
 LIMAO = '#c4f000'      # no 3D; a cor exata da marca entra depois do render (cenas.tinge)
 

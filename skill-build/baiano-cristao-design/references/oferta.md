@@ -1,6 +1,12 @@
 # Último slide: o convite para o guia
 
 Pedido do usuário: **todo carrossel contextualiza a história e termina com o convite para o e-book dele**. A pessoa não deve sentir "estão me vendendo um livro", e sim "isto é um passo para resolver o que eu estou vivendo".
+
+## No carrossel 3D (padrão)
+Frase que resolve a história ("Sai de trás da árvore.") + **28 DIAS** gigante em limão + "pra..." com a solução da dor ("pra voltar pra perto de Deus, um passo por dia.") + o livro em 3D dentro da cena + "**Comece pelo dia 1.** E-book com reflexão, exercício e desafio, e um plano de 4 semanas." + botão "LINK NA BIO".
+Os 28 dias são as 4 semanas do plano do guia. "Pra" aponta o caminho; não escreva que em 28 dias a pessoa estará curada ou mudada.
+
+## No estilo desenhado (motor 2D)
 Use `cenaGuia(g)` na cena e `oferta({ ponte, virada, texto, botao })` no texto. A cena é sempre a mesma: a pessoa lendo perto do fogo e quatro brasas crescendo, as 4 semanas do plano.
 
 ## O produto (o que pode ser dito)

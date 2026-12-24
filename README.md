@@ -12,6 +12,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `skill-build/` | Skills `baiano-cristao-reel` (edita vídeo ou áudio enviado; `skill-test/` é o teste dela) e `baiano-cristao-luz-de-brasa` (cria e valida vídeo do zero no estilo A) |
 | `torre-de-babel/`, `entrega-torre-de-babel/` | Vídeo vertical da Torre de Babel no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/01-sete-dias/`, `entrega-sete-dias/` | Série Gênesis, vídeo 1 (Os 7 dias da criação) no estilo A: código, trilha, capa e legenda |
+| `serie-genesis/02-adao-e-eva/`, `entrega-adao-e-eva/` | Série Gênesis, vídeo 2 (O pecado de Adão e Eva) no estilo A. Os desenhos novos estão em `video/src/eden.js`; o motor vem do vídeo 1 |
 | `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
@@ -52,6 +53,22 @@ python3 audio/trilhas.py 3 audio/narracao.mp3 out/trilha-3.wav
 
 ```bash
 FORMATO=3 ./render.sh out/3-desenho-animado.mp4 out/trilha-3.wav
+```
+
+## Renderizar a série Gênesis
+
+Cada vídeo tem `video/render.sh`. Do vídeo 2 em diante, os pacotes e o motor vêm de `01-sete-dias/video`.
+
+```bash
+cd serie-genesis/01-sete-dias/video && npm install
+```
+
+```bash
+cd serie-genesis/02-adao-e-eva/video && ln -sfn ../../01-sete-dias/video/node_modules node_modules
+```
+
+```bash
+(cd audio && python3 mix.py som.json ../../audio/narracao-adao-e-eva.mp3 mix.wav) && ./render.sh out/adao-e-eva-9x16.mp4 audio/mix.wav
 ```
 
 ## Reels em Remotion

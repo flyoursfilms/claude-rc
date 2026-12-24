@@ -1,11 +1,10 @@
-"""Os 7 slides. uso: python cenas.py slide saida.png [escala] [amostras] [qualidade]
+"""Os 7 slides. quem chama é renderiza.sh (ele põe motor3d no caminho do Python).
 Sai a cena (saida.png) e a máscara (saida-m.png): vermelho = verde-limão da marca, verde = o que passa na frente do texto."""
 import os
 import sys
 import time
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from coisas import *  # noqa: E402,F401,F403
-AQUI = os.path.dirname(os.path.abspath(__file__))
+from pecas_mata import *  # noqa: F401,F403
+CAPA = os.path.join(os.path.dirname(pecas3d.__file__), '..', 'motor', 'marca', 'capa-guia.jpg')   # capa do e-book
 
 # ---------- ar e luz de cada slide: noite -> amanhecer ----------
 AR = {
@@ -153,7 +152,7 @@ def toco():
     topo = copia(dado('topo', np.stack([np.concatenate(B)[:, 0], -np.concatenate(B)[:, 2], np.concatenate(B)[:, 1]], -1) * .5, grade_f(200, 5), c), Matrix.Rotation(-math.pi / 2, 4, 'X') @ Matrix.Scale(2, 4), 'topo')
     marca([corpo, topo], 2)
     poe([corpo, topo], pix(7, 330), r, z=alt_pix(1062, r))
-    poe(marca(livro(os.path.join(AQUI, 'capa-guia.jpg'), tam_pix(470, r), .64, .17), 2), pix(7, 322), r + .05, 0, 11, 0, -4, z=alt_pix(1060, r))
+    poe(marca(livro(CAPA, tam_pix(470, r), .64, .17), 2), pix(7, 322), r + .05, 0, 11, 0, -4, z=alt_pix(1060, r))
     for i, (x, y, h) in enumerate(((86, 1066, .22), (128, 1072, .15), (560, 1064, .17))):
         solto(marca(cogumelo(h, '#c8552a', i), 2), 7, x, y, 8.75)
 

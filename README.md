@@ -13,6 +13,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `torre-de-babel/`, `entrega-torre-de-babel/` | Vídeo vertical da Torre de Babel no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/01-sete-dias/`, `entrega-sete-dias/` | Série Gênesis, vídeo 1 (Os 7 dias da criação) no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/02-adao-e-eva/`, `entrega-adao-e-eva/` | Série Gênesis, vídeo 2 (O pecado de Adão e Eva) no estilo A. Os desenhos novos estão em `video/src/eden.js`; o motor vem do vídeo 1 |
+| `serie-genesis/03-caim-e-abel/`, `entrega-caim-e-abel/` | Bíblia sem Arrodeio, episódio 3 (Caim e Abel) no estilo A. Peças novas em `video/src/campo.js`: selo da série e cartões que mostram as capas e cenas dos episódios já postados; motor e desenhos vêm dos vídeos 1 e 2 |
 | `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
@@ -57,7 +58,7 @@ FORMATO=3 ./render.sh out/3-desenho-animado.mp4 out/trilha-3.wav
 
 ## Renderizar a série Gênesis
 
-Cada vídeo tem `video/render.sh`. Do vídeo 2 em diante, os pacotes e o motor vêm de `01-sete-dias/video`.
+Cada vídeo tem `video/render.sh`. Do vídeo 2 em diante, os pacotes e o motor vêm de `01-sete-dias/video`. O vídeo 3 também usa os desenhos do vídeo 2.
 
 ```bash
 cd serie-genesis/01-sete-dias/video && npm install

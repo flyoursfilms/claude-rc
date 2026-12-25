@@ -42,4 +42,4 @@ e('gota',[67.6,67.95,68.3,68.65],.35,f=170); sino(68.95,[72,76],.8); e('gota',[6
 e('subida',69.95,.8,ate=70.58); e('batida',70.62,1,f=44); sino(70.64,[72,77,81,84],1.2); e('brilho',70.7,.8,d=1.2); sino(72.15,[76,81],.8); sino(72.62,[72,77,84],1.1); e('brilho',72.65,.6,d=.7)
 e('passagem',74.0,.7,d=.6); sino(73.85,[69,72],.7); e('batida',75.06,1,f=48); sino(75.08,[72,76,79,84],1.2); e('brilho',75.1,.6,d=.6)
 e('passagem',76.6,1.3,d=.9); sino(77.02,[76,81],.8); e('gota',[77.05,77.12,77.19,77.26],.35,f=520); e('carimbo',77.72,.7); sino(78.0,[72,77,81,84],1.2); e('brilho',78.02,.7,d=.8); e('estalo',78.75,.6)
-json.dump(dict(dur=D, compasso=C, musica=musica, volume_musica=[[0,1],[78.5,1],[79.1,1.3],[D,1.3]], ambiente=amb, efeitos=E), open('som.json','w'), indent=1)
+json.dump(dict(dur=D, compasso=C, musica=musica, volume_musica=[[0,1],[78.5,1],[79.1,1.3],[D,1.3]], ambiente=amb, efeitos=E, faixa=dict(arquivo='../../banco-musicas/03-tempestade.m4a', inicio=0)), open('som.json','w'), indent=1)

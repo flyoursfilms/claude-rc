@@ -1478,5 +1478,9 @@
    "t": 86.85,
    "g": 0.6
   }
- ]
+ ],
+ "faixa": {
+  "arquivo": "../../banco-musicas/02-jardim.m4a",
+  "inicio": 0
+ }
 }

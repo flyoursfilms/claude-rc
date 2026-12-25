@@ -56,6 +56,12 @@ mus.x += np.array([cama, np.roll(cama, 331)]) * .055
 ir = ruido((2 * int(1.7 * SR))).reshape(2, -1) * np.exp(-np.arange(int(1.7 * SR)) / SR * 3.6); ir = np.array([lp(q, 3200) for q in ir]); ir /= np.sqrt((ir ** 2).sum(1))[:, None]
 mus.x = np.array([mus.x[k] + .32 * conv(mus.x[k], ir[k]) for k in (0, 1)])
 
+# música do banco no lugar do violão: "faixa": {"arquivo": caminho, "inicio": segundos}
+F = cfg.get('faixa')
+if F:
+    r = sp.run(['ffmpeg', '-v', 'error', '-ss', str(F.get('inicio', 0)), '-i', F['arquivo'], '-af', 'highpass=f=60,equalizer=f=2500:t=q:w=1:g=-3,acompressor=threshold=-24dB:ratio=2:attack=30:release=400', '-ac', '2', '-ar', str(SR), '-t', str(D), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    q = np.frombuffer(r, np.float32).astype(float).reshape(-1, 2).T; assert q.shape[1] >= N - SR, 'faixa curta demais'; mus.x = np.zeros((2, N)); mus.x[:, :q.shape[1]] = q[:, :N]
+
 # ---------- ambiência
 fx = Canal(); A = cfg.get('ambiente', {})
 fogo = env(A.get('fogo')); br = bp(ruido(N), 120, 900) * fogo * .024; fx.x += np.array([br, np.roll(br, 900)])

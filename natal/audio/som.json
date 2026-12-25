@@ -1727,5 +1727,9 @@
    "t": 78.75,
    "g": 0.6
   }
- ]
+ ],
+ "faixa": {
+  "arquivo": "../../banco-musicas/03-tempestade.m4a",
+  "inicio": 0
+ }
 }

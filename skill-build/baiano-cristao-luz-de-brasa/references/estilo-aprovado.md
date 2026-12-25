@@ -22,7 +22,7 @@ O fogo é a luz da cena e o fio da história. Tudo é escuro e quieto em volta; 
 - **O primeiro quadro já tem o gancho escrito e a cena completa**: é a miniatura e o que segura o dedo.
 
 ## Área segura
-Ação principal entre y 480 e 1600. Os 20% de baixo e a faixa da direita ficam atrás dos botões do app. A capa precisa funcionar no corte 3:4 do perfil (y 240 a 1680).
+Ação principal entre y 480 e 1600. Os 20% de baixo e a faixa da direita ficam atrás dos botões do app. A capa é um arquivo 9:16 (1080×1920), mas título, selo e desenho principal ficam no miolo 4:5 (y 285 a 1635), que é o que aparece na grade do Instagram (pedido do dono da página).
 
 ## Movimento
 - Câmera sempre viva, devagar; cortes secos só quando a cena muda de assunto (`cortes`).

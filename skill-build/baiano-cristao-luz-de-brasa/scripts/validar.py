@@ -46,7 +46,7 @@ if a.projeto:
 
 if a.capa:
     print('— Capa'); q = json.loads(run('ffprobe', '-v', 'error', '-show_streams', '-of', 'json', a.capa).stdout)['streams'][0]; ok((q['width'], q['height']) == (1080, 1920), 'Capa 1080×1920', f"{q['width']}×{q['height']}")
-    c = np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', a.capa, '-vf', 'scale=108:192:flags=area', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).reshape(192, 108, 3).astype(float); lm = (c[..., 1] > 165) & (c[..., 1] - c[..., 2] > 110) & (c[..., 0] < c[..., 1] * 1.02); ys, xs = np.where(lm[:90]); ok(len(ys) > 40, 'Palavra forte em verde-limão'); ok(len(ys) > 0 and ys.min() > 24 and xs.min() > 5 and xs.max() < 102, 'Título inteiro no corte 3:4 do perfil')
+    c = np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-i', a.capa, '-vf', 'scale=108:192:flags=area', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout, np.uint8).reshape(192, 108, 3).astype(float); lm = (c[..., 1] > 165) & (c[..., 1] - c[..., 2] > 110) & (c[..., 0] < c[..., 1] * 1.02); ys, xs = np.where(lm[:90]); ok(len(ys) > 40, 'Palavra forte em verde-limão'); ok(len(ys) > 0 and ys.min() > 29 and xs.min() > 5 and xs.max() < 102, 'Título inteiro no corte 4:5 da grade')
 
 if a.folha:
     N = 40; sp.run(['ffmpeg', '-v', 'error', '-y', '-i', a.video, '-vf', f'fps={N / D:.5f},scale=216:384,tile=10x4', '-frames:v', '1', '-q:v', '3', a.folha]); print(f'\nFolha de quadros: {a.folha}')

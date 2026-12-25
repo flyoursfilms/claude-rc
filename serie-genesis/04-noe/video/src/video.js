@@ -181,10 +181,11 @@ const s19 = (g, t) => {
 };
 
 const T0 = 78.95, TF = 79.1, DUR = 82.6;
+// capa: arquivo 9:16, mas título, selo e desenho ficam no miolo 4:5 (y de 285 a 1635), que é o que aparece na grade
 // capa: a arca na tempestade, a porta entreaberta e a luz de cima. mural = 1: sem selo, para o cartão
 export const capa = (g, mural = 0) => {
   const t = 3.2; g.save(); if (mural) g.translate(0, -75); tempestade(g, t, 0.35); raio(g, 540, -80, 1600, 180, 760, 0.9); poeArca(g, 540, 1560, 1.08, t, { abre: 0.55, k: 0.9, ly: 600 }); mar(g, t, 1520, 1); K.chuva(g, t, 0.3, 100); po(g, t, 540, 120, 480, 500, 1300, 1);
-  g.restore(); g.save(); g.translate(0, mural ? 42 : 112); tituloCapa(g, ['Quem fechou', 'a porta', '*da arca?']); g.restore(); if (!mural) K.selo(g, 4, 540, 296, { s: 1.12 });
+  g.restore(); g.save(); g.translate(0, mural ? 42 : 200); tituloCapa(g, ['Quem fechou', 'a porta', '*da arca?']); g.restore(); if (!mural) K.selo(g, 4, 540, 390, { s: 1.12 });
 };
 
 // [início, desenho, fusão, câmera: [segundos depois do início, zoom, centro x, centro y]]

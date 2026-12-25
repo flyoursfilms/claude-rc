@@ -26,3 +26,6 @@ piloto-brasas/previa-perfil.png
 *.mp3
 reel-v*/public/photos/*.jpg
 analise-6-reels/
+
+# Banco de músicas: áudio de terceiros, não publicar
+banco-musicas/*.m4a

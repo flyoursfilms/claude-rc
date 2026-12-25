@@ -14,6 +14,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `serie-genesis/01-sete-dias/`, `entrega-sete-dias/` | Série Gênesis, vídeo 1 (Os 7 dias da criação) no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/02-adao-e-eva/`, `entrega-adao-e-eva/` | Série Gênesis, vídeo 2 (O pecado de Adão e Eva) no estilo A. Os desenhos novos estão em `video/src/eden.js`; o motor vem do vídeo 1 |
 | `serie-genesis/03-caim-e-abel/`, `entrega-caim-e-abel/` | Bíblia sem Arrodeio, episódio 3 (Caim e Abel) no estilo A. Peças novas em `video/src/campo.js`: selo da série e cartões que mostram as capas e cenas dos episódios já postados; motor e desenhos vêm dos vídeos 1 e 2 |
+| `natal/`, `entrega-natal/` | "Por que 25 de dezembro?" (Natal), vídeo avulso no estilo A. Peças novas em `video/src/natal.js`: folhinha, manjedoura, presépio, templo romano, moeda do Sol Invicto, roda dos meses, anjo; sons em `audio/gera_som.py` |
 | `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |

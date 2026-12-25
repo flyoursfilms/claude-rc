@@ -1,0 +1,667 @@
+[
+ {
+  "text": "Prova",
+  "start": 0.206,
+  "end": 0.32
+ },
+ {
+  "text": "da",
+  "start": 0.4,
+  "end": 0.48
+ },
+ {
+  "text": "Bíblia.",
+  "start": 0.64,
+  "end": 1.16
+ },
+ {
+  "text": "Será",
+  "start": 1.28,
+  "end": 1.48
+ },
+ {
+  "text": "que",
+  "start": 1.52,
+  "end": 1.6
+ },
+ {
+  "text": "tu",
+  "start": 1.64,
+  "end": 1.68
+ },
+ {
+  "text": "acerta",
+  "start": 1.76,
+  "end": 2.0
+ },
+ {
+  "text": "as",
+  "start": 2.08,
+  "end": 2.16
+ },
+ {
+  "text": "dez?",
+  "start": 2.36,
+  "end": 2.72
+ },
+ {
+  "text": "Valendo.",
+  "start": 2.88,
+  "end": 3.52
+ },
+ {
+  "text": "Primeira:",
+  "start": 3.68,
+  "end": 4.28
+ },
+ {
+  "text": "quem",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "text": "construiu",
+  "start": 4.72,
+  "end": 5.2
+ },
+ {
+  "text": "a",
+  "start": 5.24,
+  "end": 5.28
+ },
+ {
+  "text": "arca?",
+  "start": 5.36,
+  "end": 5.88
+ },
+ {
+  "text": "Noé.",
+  "start": 8.88,
+  "end": 9.44
+ },
+ {
+  "text": "Segunda:",
+  "start": 9.6,
+  "end": 10.2
+ },
+ {
+  "text": "quem",
+  "start": 10.32,
+  "end": 10.48
+ },
+ {
+  "text": "derrubou",
+  "start": 10.56,
+  "end": 10.96
+ },
+ {
+  "text": "o",
+  "start": 10.987,
+  "end": 11.013
+ },
+ {
+  "text": "gigante",
+  "start": 11.04,
+  "end": 11.36
+ },
+ {
+  "text": "Golias?",
+  "start": 11.44,
+  "end": 12.12
+ },
+ {
+  "text": "Davi.",
+  "start": 15.04,
+  "end": 15.6
+ },
+ {
+  "text": "Terceira:",
+  "start": 15.76,
+  "end": 16.4
+ },
+ {
+  "text": "quem",
+  "start": 16.56,
+  "end": 16.72
+ },
+ {
+  "text": "foi",
+  "start": 16.8,
+  "end": 16.92
+ },
+ {
+  "text": "engolido",
+  "start": 16.96,
+  "end": 17.44
+ },
+ {
+  "text": "por",
+  "start": 17.52,
+  "end": 17.6
+ },
+ {
+  "text": "um",
+  "start": 17.64,
+  "end": 17.68
+ },
+ {
+  "text": "grande",
+  "start": 17.76,
+  "end": 18.08
+ },
+ {
+  "text": "peixe?",
+  "start": 18.16,
+  "end": 18.72
+ },
+ {
+  "text": "Jonas.",
+  "start": 21.68,
+  "end": 22.32
+ },
+ {
+  "text": "Como",
+  "start": 22.48,
+  "end": 22.64
+ },
+ {
+  "text": "tu",
+  "start": 22.72,
+  "end": 22.8
+ },
+ {
+  "text": "tá",
+  "start": 22.88,
+  "end": 22.96
+ },
+ {
+  "text": "indo?",
+  "start": 23.08,
+  "end": 23.44
+ },
+ {
+  "text": "Fala",
+  "start": 23.493,
+  "end": 23.6
+ },
+ {
+  "text": "aqui",
+  "start": 23.64,
+  "end": 23.76
+ },
+ {
+  "text": "nos",
+  "start": 23.8,
+  "end": 23.84
+ },
+ {
+  "text": "comentários.",
+  "start": 23.92,
+  "end": 24.72
+ },
+ {
+  "text": "Quarta:",
+  "start": 24.88,
+  "end": 25.52
+ },
+ {
+  "text": "em",
+  "start": 25.6,
+  "end": 25.68
+ },
+ {
+  "text": "que",
+  "start": 25.76,
+  "end": 25.84
+ },
+ {
+  "text": "cidade",
+  "start": 25.92,
+  "end": 26.4
+ },
+ {
+  "text": "Jesus",
+  "start": 26.48,
+  "end": 26.8
+ },
+ {
+  "text": "nasceu?",
+  "start": 26.92,
+  "end": 27.44
+ },
+ {
+  "text": "Belém.",
+  "start": 30.4,
+  "end": 30.96
+ },
+ {
+  "text": "Quinta:",
+  "start": 31.12,
+  "end": 31.76
+ },
+ {
+  "text": "qual",
+  "start": 31.84,
+  "end": 31.92
+ },
+ {
+  "text": "foi",
+  "start": 32.0,
+  "end": 32.16
+ },
+ {
+  "text": "o",
+  "start": 32.24,
+  "end": 32.32
+ },
+ {
+  "text": "primeiro",
+  "start": 32.48,
+  "end": 32.72
+ },
+ {
+  "text": "sinal",
+  "start": 32.8,
+  "end": 33.12
+ },
+ {
+  "text": "de",
+  "start": 33.16,
+  "end": 33.2
+ },
+ {
+  "text": "Jesus?",
+  "start": 33.28,
+  "end": 33.92
+ },
+ {
+  "text": "Água",
+  "start": 36.88,
+  "end": 37.12
+ },
+ {
+  "text": "em",
+  "start": 37.2,
+  "end": 37.28
+ },
+ {
+  "text": "vinho.",
+  "start": 37.36,
+  "end": 37.92
+ },
+ {
+  "text": "Sexta:",
+  "start": 37.96,
+  "end": 38.64
+ },
+ {
+  "text": "quem",
+  "start": 38.68,
+  "end": 38.8
+ },
+ {
+  "text": "negou",
+  "start": 38.88,
+  "end": 39.2
+ },
+ {
+  "text": "Jesus",
+  "start": 39.28,
+  "end": 39.68
+ },
+ {
+  "text": "três",
+  "start": 39.76,
+  "end": 40.0
+ },
+ {
+  "text": "vezes?",
+  "start": 40.08,
+  "end": 40.68
+ },
+ {
+  "text": "Pedro.",
+  "start": 43.6,
+  "end": 44.16
+ },
+ {
+  "text": "Marca",
+  "start": 44.32,
+  "end": 44.64
+ },
+ {
+  "text": "quem",
+  "start": 44.68,
+  "end": 44.8
+ },
+ {
+  "text": "acha",
+  "start": 44.88,
+  "end": 45.04
+ },
+ {
+  "text": "que",
+  "start": 45.12,
+  "end": 45.2
+ },
+ {
+  "text": "sabe",
+  "start": 45.28,
+  "end": 45.44
+ },
+ {
+  "text": "mais",
+  "start": 45.52,
+  "end": 45.68
+ },
+ {
+  "text": "que",
+  "start": 45.76,
+  "end": 45.84
+ },
+ {
+  "text": "tu.",
+  "start": 45.92,
+  "end": 46.28
+ },
+ {
+  "text": "Sétima:",
+  "start": 46.48,
+  "end": 47.2
+ },
+ {
+  "text": "há",
+  "start": 47.24,
+  "end": 47.36
+ },
+ {
+  "text": "quantos",
+  "start": 47.44,
+  "end": 47.84
+ },
+ {
+  "text": "dias",
+  "start": 47.88,
+  "end": 48.16
+ },
+ {
+  "text": "Lázaro",
+  "start": 48.24,
+  "end": 48.64
+ },
+ {
+  "text": "tava",
+  "start": 48.693,
+  "end": 48.8
+ },
+ {
+  "text": "na",
+  "start": 48.88,
+  "end": 48.96
+ },
+ {
+  "text": "sepultura?",
+  "start": 49.08,
+  "end": 49.76
+ },
+ {
+  "text": "Quatro.",
+  "start": 52.72,
+  "end": 53.36
+ },
+ {
+  "text": "Oitava:",
+  "start": 53.4,
+  "end": 54.16
+ },
+ {
+  "text": "quem",
+  "start": 54.2,
+  "end": 54.32
+ },
+ {
+  "text": "subiu",
+  "start": 54.4,
+  "end": 54.72
+ },
+ {
+  "text": "ao",
+  "start": 54.8,
+  "end": 54.88
+ },
+ {
+  "text": "céu",
+  "start": 54.96,
+  "end": 55.12
+ },
+ {
+  "text": "num",
+  "start": 55.2,
+  "end": 55.28
+ },
+ {
+  "text": "redemoinho?",
+  "start": 55.4,
+  "end": 56.12
+ },
+ {
+  "text": "Elias.",
+  "start": 59.04,
+  "end": 59.76
+ },
+ {
+  "text": "Nona:",
+  "start": 59.92,
+  "end": 60.48
+ },
+ {
+  "text": "com",
+  "start": 60.52,
+  "end": 60.56
+ },
+ {
+  "text": "quantos",
+  "start": 60.72,
+  "end": 61.12
+ },
+ {
+  "text": "homens",
+  "start": 61.24,
+  "end": 61.52
+ },
+ {
+  "text": "Gideão",
+  "start": 61.56,
+  "end": 61.92
+ },
+ {
+  "text": "venceu",
+  "start": 62.0,
+  "end": 62.373
+ },
+ {
+  "text": "os",
+  "start": 62.427,
+  "end": 62.48
+ },
+ {
+  "text": "midianitas?",
+  "start": 62.56,
+  "end": 63.28
+ },
+ {
+  "text": "Trezentos.",
+  "start": 66.24,
+  "end": 67.16
+ },
+ {
+  "text": "A",
+  "start": 67.344,
+  "end": 67.36
+ },
+ {
+  "text": "última",
+  "start": 67.44,
+  "end": 67.84
+ },
+ {
+  "text": "é",
+  "start": 67.92,
+  "end": 68.0
+ },
+ {
+  "text": "pra",
+  "start": 68.04,
+  "end": 68.08
+ },
+ {
+  "text": "quem",
+  "start": 68.16,
+  "end": 68.32
+ },
+ {
+  "text": "lê",
+  "start": 68.4,
+  "end": 68.48
+ },
+ {
+  "text": "a",
+  "start": 68.52,
+  "end": 68.56
+ },
+ {
+  "text": "Bíblia",
+  "start": 68.64,
+  "end": 68.88
+ },
+ {
+  "text": "de",
+  "start": 68.96,
+  "end": 69.04
+ },
+ {
+  "text": "verdade.",
+  "start": 69.12,
+  "end": 69.84
+ },
+ {
+  "text": "Quantos",
+  "start": 70.0,
+  "end": 70.4
+ },
+ {
+  "text": "anos",
+  "start": 70.48,
+  "end": 70.72
+ },
+ {
+  "text": "viveu",
+  "start": 70.8,
+  "end": 71.04
+ },
+ {
+  "text": "Matusalém?",
+  "start": 71.08,
+  "end": 71.82
+ },
+ {
+  "text": "Novecentos",
+  "start": 74.76,
+  "end": 75.36
+ },
+ {
+  "text": "e",
+  "start": 75.44,
+  "end": 75.52
+ },
+ {
+  "text": "sessenta",
+  "start": 75.6,
+  "end": 75.84
+ },
+ {
+  "text": "e",
+  "start": 75.92,
+  "end": 76.0
+ },
+ {
+  "text": "nove.",
+  "start": 76.04,
+  "end": 76.56
+ },
+ {
+  "text": "E",
+  "start": 76.62,
+  "end": 76.63
+ },
+ {
+  "text": "aí,",
+  "start": 76.64,
+  "end": 77.04
+ },
+ {
+  "text": "quantas",
+  "start": 77.12,
+  "end": 77.36
+ },
+ {
+  "text": "tu",
+  "start": 77.4,
+  "end": 77.44
+ },
+ {
+  "text": "acertou?",
+  "start": 77.52,
+  "end": 78.24
+ },
+ {
+  "text": "Se",
+  "start": 78.28,
+  "end": 78.32
+ },
+ {
+  "text": "foram",
+  "start": 78.4,
+  "end": 78.64
+ },
+ {
+  "text": "as",
+  "start": 78.72,
+  "end": 78.8
+ },
+ {
+  "text": "dez,",
+  "start": 78.88,
+  "end": 79.36
+ },
+ {
+  "text": "pode",
+  "start": 79.4,
+  "end": 79.68
+ },
+ {
+  "text": "dar",
+  "start": 79.76,
+  "end": 79.84
+ },
+ {
+  "text": "aula",
+  "start": 79.92,
+  "end": 80.08
+ },
+ {
+  "text": "na",
+  "start": 80.12,
+  "end": 80.16
+ },
+ {
+  "text": "escola",
+  "start": 80.24,
+  "end": 80.48
+ },
+ {
+  "text": "dominical.",
+  "start": 80.56,
+  "end": 81.36
+ }
+]

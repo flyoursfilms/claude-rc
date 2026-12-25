@@ -1,5 +1,6 @@
 // Peças do vídeo de Natal: folhinha, manjedoura, estrela, Belém, templo romano, moeda do Sol Invicto, roda dos meses, anjo de luz
-import { W, H, clamp, lerp, inv, smooth, outC, io, back, seg, hash, noise, flick, mix, rgba, C, TAU, glow, lit, vgrad, chama, fig, breathe, PZ } from './base.js';
+import { W, H, clamp, lerp, inv, smooth, outC, io, back, seg, hash, noise, flick, mix, rgba, C, TAU, glow, lit as litBase, vgrad, chama, fig, breathe, PZ } from './base.js';
+const lit = (g, x, y, w, h, ...r) => { if (w >= 1 && h >= 1) litBase(g, x, y, w, h, ...r); }; // peça nascendo com tamanho zero não desenha
 
 export const txt = (g, s, x, y, z, cor = C.cream, { peso = 900, al = 'center', a = 1, sombra = 18, base = 'middle' } = {}) => { if (a <= 0) return; g.save(); g.globalAlpha *= clamp(a); g.font = `${peso} ${z}px "Inter Tight"`; g.textAlign = al; g.textBaseline = base; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = sombra; g.fillStyle = cor; g.fillText(s, x, y); g.restore(); };
 

@@ -41,7 +41,7 @@ const feixeLenha = (g, x, y, s, rot = 0) => { g.save(); g.translate(x, y); g.rot
 const selo = (g, x, y, p = 1, txt = 'BLOCO 2 · EP. 1') => placa(g, txt, x, y, p, { z: 52, rot: 0 });
 
 const JESUS = { robe: '#e6dcc4', mantle: '#8a3d22', skin: '#96623e', hair: '#3a2415', beard: 1, long: 1, belt: '#6b4a2e' };
-const rapaz = (g, x, y, s, p, L) => fig(g, x, y, s, p, ISAQUE, L);
+const rapaz = (g, x, y, s, p, L) => s > 0.05 && fig(g, x, y, s, p, ISAQUE, L);
 const coracao = (g, x, y, s) => { if (s <= 0) return; g.save(); g.translate(x, y); g.scale(s, s); glow(g, 0, 0, 260, '#ffc46b', 0.5); g.fillStyle = '#ffb45a'; g.beginPath(); g.moveTo(0, 110); g.bezierCurveTo(-170, 6, -144, -130, -62, -124); g.bezierCurveTo(-26, -120, -6, -96, 0, -72); g.bezierCurveTo(6, -96, 26, -120, 62, -124); g.bezierCurveTo(144, -130, 170, 6, 0, 110); g.fill(); g.restore(); };
 const cruz = (g, x, y, s, rot = 0, cor = '#6a4222') => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.fillStyle = cor; g.strokeStyle = 'rgba(255,214,150,.6)'; g.lineWidth = 3; [[-16, -260, 32, 400], [-110, -190, 220, 30]].forEach((r) => { g.beginPath(); g.roundRect(...r, 5); g.fill(); g.stroke(); }); g.restore(); };
 const monte = (g, topo = '#4a4a26') => { const f = g.createLinearGradient(0, 950, 0, 1900); f.addColorStop(0, topo); f.addColorStop(1, '#0e1008'); g.fillStyle = f; g.beginPath(); g.moveTo(-300, 1830); g.quadraticCurveTo(320, 1560, 800, 1080); g.quadraticCurveTo(900, 1000, 1400, 1010); g.lineTo(1400, 2900); g.lineTo(-300, 2900); g.fill(); };

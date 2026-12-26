@@ -128,7 +128,7 @@ def obra4():
     obj(bloco(4, 2), A @ Matrix.Translation((0, -P * 2.75, 3.15 * HB)), '#f2b21d')
     boneco(B, '#e8752a', cabelo='#7a4a22', pele='#c98650', bracos=(120, 30))
     boneco(C, '#a8452e', bracos=(35, 145), barba=True)
-    obj(bloco(3, 2), C @ Matrix.Translation((P * 1.98, -P * 1.0, 6.9 * HB)), '#e2442f')
+    obj(bloco(3, 2), C @ Matrix.Translation((P * 2.7, -P * 1.35, 5.85 * HB)), '#e2442f')
     espalha(pix(4, 40), 12.0, 14, VIVAS, .6, 9)
     espalha(pix(4, 1075), 11.0, 9, VIVAS, .45, 10)
     for i, c in enumerate(('#f2b21d', '#e2442f', '#2f7fd6')):

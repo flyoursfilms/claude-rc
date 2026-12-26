@@ -1,0 +1,817 @@
+[
+ {
+  "text": "Prova",
+  "start": 0.0,
+  "end": 0.336
+ },
+ {
+  "text": "da",
+  "start": 0.336,
+  "end": 0.467
+ },
+ {
+  "text": "Bíblia,",
+  "start": 0.467,
+  "end": 0.86
+ },
+ {
+  "text": "parte",
+  "start": 1.084,
+  "end": 1.234
+ },
+ {
+  "text": "dois.",
+  "start": 1.234,
+  "end": 1.589
+ },
+ {
+  "text": "Tu",
+  "start": 1.589,
+  "end": 2.243
+ },
+ {
+  "text": "passa",
+  "start": 2.243,
+  "end": 2.486
+ },
+ {
+  "text": "dos",
+  "start": 2.486,
+  "end": 2.692
+ },
+ {
+  "text": "três",
+  "start": 2.692,
+  "end": 2.879
+ },
+ {
+  "text": "níveis?",
+  "start": 2.879,
+  "end": 3.196
+ },
+ {
+  "text": "Valendo.",
+  "start": 3.664,
+  "end": 4.112
+ },
+ {
+  "text": "Nível",
+  "start": 4.112,
+  "end": 4.804
+ },
+ {
+  "text": "fácil.",
+  "start": 4.804,
+  "end": 5.252
+ },
+ {
+  "text": "Primeira:",
+  "start": 5.252,
+  "end": 6.15
+ },
+ {
+  "text": "quem",
+  "start": 6.15,
+  "end": 6.673
+ },
+ {
+  "text": "foi",
+  "start": 6.673,
+  "end": 6.953
+ },
+ {
+  "text": "o",
+  "start": 6.953,
+  "end": 7.047
+ },
+ {
+  "text": "primeiro",
+  "start": 7.047,
+  "end": 7.346
+ },
+ {
+  "text": "homem?",
+  "start": 7.346,
+  "end": 7.738
+ },
+ {
+  "text": "Adão.",
+  "start": 10.587,
+  "end": 10.923
+ },
+ {
+  "text": "Segunda:",
+  "start": 10.923,
+  "end": 11.764
+ },
+ {
+  "text": "quem",
+  "start": 11.764,
+  "end": 12.288
+ },
+ {
+  "text": "estendeu",
+  "start": 12.288,
+  "end": 12.68
+ },
+ {
+  "text": "a",
+  "start": 12.68,
+  "end": 12.849
+ },
+ {
+  "text": "mão",
+  "start": 12.849,
+  "end": 13.036
+ },
+ {
+  "text": "sobre",
+  "start": 13.036,
+  "end": 13.279
+ },
+ {
+  "text": "o",
+  "start": 13.279,
+  "end": 13.391
+ },
+ {
+  "text": "mar,",
+  "start": 13.391,
+  "end": 13.615
+ },
+ {
+  "text": "e",
+  "start": 13.615,
+  "end": 13.877
+ },
+ {
+  "text": "o",
+  "start": 13.877,
+  "end": 13.989
+ },
+ {
+  "text": "mar",
+  "start": 13.989,
+  "end": 14.12
+ },
+ {
+  "text": "se",
+  "start": 14.12,
+  "end": 14.269
+ },
+ {
+  "text": "abriu?",
+  "start": 14.269,
+  "end": 14.774
+ },
+ {
+  "text": "Moisés.",
+  "start": 17.323,
+  "end": 17.679
+ },
+ {
+  "text": "Terceira:",
+  "start": 17.679,
+  "end": 18.819
+ },
+ {
+  "text": "quem",
+  "start": 18.819,
+  "end": 19.23
+ },
+ {
+  "text": "foi",
+  "start": 19.23,
+  "end": 19.417
+ },
+ {
+  "text": "jogado",
+  "start": 19.417,
+  "end": 19.847
+ },
+ {
+  "text": "na",
+  "start": 19.847,
+  "end": 20.015
+ },
+ {
+  "text": "cova",
+  "start": 20.015,
+  "end": 20.333
+ },
+ {
+  "text": "dos",
+  "start": 20.333,
+  "end": 20.501
+ },
+ {
+  "text": "leões?",
+  "start": 20.501,
+  "end": 20.8
+ },
+ {
+  "text": "Daniel.",
+  "start": 23.723,
+  "end": 24.004
+ },
+ {
+  "text": "Nível",
+  "start": 24.004,
+  "end": 24.882
+ },
+ {
+  "text": "intermediário.",
+  "start": 24.882,
+  "end": 25.892
+ },
+ {
+  "text": "Quarta:",
+  "start": 25.892,
+  "end": 26.527
+ },
+ {
+  "text": "por",
+  "start": 26.527,
+  "end": 27.013
+ },
+ {
+  "text": "quantas",
+  "start": 27.013,
+  "end": 27.368
+ },
+ {
+  "text": "moedas",
+  "start": 27.368,
+  "end": 27.836
+ },
+ {
+  "text": "José",
+  "start": 27.836,
+  "end": 28.228
+ },
+ {
+  "text": "foi",
+  "start": 28.228,
+  "end": 28.471
+ },
+ {
+  "text": "vendido?",
+  "start": 28.471,
+  "end": 28.994
+ },
+ {
+  "text": "Vinte.",
+  "start": 31.75,
+  "end": 32.179
+ },
+ {
+  "text": "Quinta:",
+  "start": 32.179,
+  "end": 32.908
+ },
+ {
+  "text": "quantos",
+  "start": 32.908,
+  "end": 33.637
+ },
+ {
+  "text": "pães",
+  "start": 33.637,
+  "end": 34.067
+ },
+ {
+  "text": "o",
+  "start": 34.067,
+  "end": 34.161
+ },
+ {
+  "text": "rapaz",
+  "start": 34.161,
+  "end": 34.441
+ },
+ {
+  "text": "tinha,",
+  "start": 34.441,
+  "end": 34.815
+ },
+ {
+  "text": "na",
+  "start": 34.815,
+  "end": 35.021
+ },
+ {
+  "text": "multiplicação?",
+  "start": 35.021,
+  "end": 35.712
+ },
+ {
+  "text": "Cinco.",
+  "start": 38.617,
+  "end": 39.084
+ },
+ {
+  "text": "Sexta:",
+  "start": 39.084,
+  "end": 39.869
+ },
+ {
+  "text": "que",
+  "start": 39.869,
+  "end": 40.206
+ },
+ {
+  "text": "animal",
+  "start": 40.206,
+  "end": 40.617
+ },
+ {
+  "text": "falou",
+  "start": 40.617,
+  "end": 40.935
+ },
+ {
+  "text": "com",
+  "start": 40.935,
+  "end": 41.103
+ },
+ {
+  "text": "Balaão?",
+  "start": 41.103,
+  "end": 41.607
+ },
+ {
+  "text": "Uma",
+  "start": 44.325,
+  "end": 44.512
+ },
+ {
+  "text": "jumenta.",
+  "start": 44.512,
+  "end": 45.092
+ },
+ {
+  "text": "Como",
+  "start": 45.092,
+  "end": 45.503
+ },
+ {
+  "text": "tu",
+  "start": 45.503,
+  "end": 45.652
+ },
+ {
+  "text": "tá",
+  "start": 45.652,
+  "end": 45.802
+ },
+ {
+  "text": "indo?",
+  "start": 45.802,
+  "end": 46.026
+ },
+ {
+  "text": "Fala",
+  "start": 46.344,
+  "end": 46.475
+ },
+ {
+  "text": "aqui",
+  "start": 46.475,
+  "end": 46.624
+ },
+ {
+  "text": "nos",
+  "start": 46.624,
+  "end": 46.718
+ },
+ {
+  "text": "comentários.",
+  "start": 46.718,
+  "end": 47.185
+ },
+ {
+  "text": "Sétima:",
+  "start": 47.185,
+  "end": 48.12
+ },
+ {
+  "text": "Judas",
+  "start": 48.12,
+  "end": 48.68
+ },
+ {
+  "text": "traiu",
+  "start": 48.68,
+  "end": 49.11
+ },
+ {
+  "text": "Jesus",
+  "start": 49.11,
+  "end": 49.447
+ },
+ {
+  "text": "por",
+  "start": 49.447,
+  "end": 49.802
+ },
+ {
+  "text": "quantas",
+  "start": 49.802,
+  "end": 50.213
+ },
+ {
+  "text": "moedas?",
+  "start": 50.213,
+  "end": 50.774
+ },
+ {
+  "text": "Trinta.",
+  "start": 53.398,
+  "end": 53.847
+ },
+ {
+  "text": "Nível",
+  "start": 53.847,
+  "end": 54.576
+ },
+ {
+  "text": "difícil.",
+  "start": 54.576,
+  "end": 55.024
+ },
+ {
+  "text": "Oitava:",
+  "start": 55.024,
+  "end": 56.015
+ },
+ {
+  "text": "como",
+  "start": 56.015,
+  "end": 56.482
+ },
+ {
+  "text": "se",
+  "start": 56.482,
+  "end": 56.65
+ },
+ {
+  "text": "chamava",
+  "start": 56.65,
+  "end": 57.155
+ },
+ {
+  "text": "o",
+  "start": 57.155,
+  "end": 57.323
+ },
+ {
+  "text": "sogro",
+  "start": 57.323,
+  "end": 57.66
+ },
+ {
+  "text": "de",
+  "start": 57.66,
+  "end": 57.809
+ },
+ {
+  "text": "Moisés?",
+  "start": 57.809,
+  "end": 58.164
+ },
+ {
+  "text": "Jetro.",
+  "start": 61.107,
+  "end": 61.574
+ },
+ {
+  "text": "Nona:",
+  "start": 61.574,
+  "end": 62.172
+ },
+ {
+  "text": "quem",
+  "start": 62.172,
+  "end": 62.621
+ },
+ {
+  "text": "deu",
+  "start": 62.621,
+  "end": 62.845
+ },
+ {
+  "text": "pão",
+  "start": 62.845,
+  "end": 63.181
+ },
+ {
+  "text": "e",
+  "start": 63.181,
+  "end": 63.35
+ },
+ {
+  "text": "vinho",
+  "start": 63.35,
+  "end": 63.555
+ },
+ {
+  "text": "a",
+  "start": 63.555,
+  "end": 63.723
+ },
+ {
+  "text": "Abraão?",
+  "start": 63.723,
+  "end": 64.191
+ },
+ {
+  "text": "Melquisedeque.",
+  "start": 66.983,
+  "end": 67.656
+ },
+ {
+  "text": "A",
+  "start": 67.656,
+  "end": 68.086
+ },
+ {
+  "text": "última",
+  "start": 68.086,
+  "end": 68.404
+ },
+ {
+  "text": "pega",
+  "start": 68.404,
+  "end": 68.721
+ },
+ {
+  "text": "muita",
+  "start": 68.721,
+  "end": 69.114
+ },
+ {
+  "text": "gente:",
+  "start": 69.114,
+  "end": 69.619
+ },
+ {
+  "text": "quem",
+  "start": 69.619,
+  "end": 70.049
+ },
+ {
+  "text": "cortou",
+  "start": 70.049,
+  "end": 70.497
+ },
+ {
+  "text": "o",
+  "start": 70.497,
+  "end": 70.609
+ },
+ {
+  "text": "cabelo",
+  "start": 70.609,
+  "end": 70.964
+ },
+ {
+  "text": "de",
+  "start": 70.964,
+  "end": 71.133
+ },
+ {
+  "text": "Sansão?",
+  "start": 71.133,
+  "end": 71.619
+ },
+ {
+  "text": "Não",
+  "start": 74.355,
+  "end": 74.523
+ },
+ {
+  "text": "foi",
+  "start": 74.523,
+  "end": 74.748
+ },
+ {
+  "text": "Dalila.",
+  "start": 74.748,
+  "end": 75.178
+ },
+ {
+  "text": "Foi",
+  "start": 75.178,
+  "end": 75.589
+ },
+ {
+  "text": "um",
+  "start": 75.589,
+  "end": 75.776
+ },
+ {
+  "text": "homem",
+  "start": 75.776,
+  "end": 76.019
+ },
+ {
+  "text": "que",
+  "start": 76.019,
+  "end": 76.206
+ },
+ {
+  "text": "ela",
+  "start": 76.206,
+  "end": 76.318
+ },
+ {
+  "text": "chamou.",
+  "start": 76.318,
+  "end": 76.729
+ },
+ {
+  "text": "E",
+  "start": 76.729,
+  "end": 77.084
+ },
+ {
+  "text": "aí,",
+  "start": 77.084,
+  "end": 77.271
+ },
+ {
+  "text": "passou",
+  "start": 77.57,
+  "end": 77.776
+ },
+ {
+  "text": "dos",
+  "start": 77.776,
+  "end": 77.907
+ },
+ {
+  "text": "três?",
+  "start": 77.907,
+  "end": 78.093
+ },
+ {
+  "text": "Manda",
+  "start": 78.093,
+  "end": 78.766
+ },
+ {
+  "text": "pra",
+  "start": 78.766,
+  "end": 78.916
+ },
+ {
+  "text": "quem",
+  "start": 78.916,
+  "end": 79.103
+ },
+ {
+  "text": "acha",
+  "start": 79.103,
+  "end": 79.271
+ },
+ {
+  "text": "que",
+  "start": 79.271,
+  "end": 79.439
+ },
+ {
+  "text": "sabe",
+  "start": 79.439,
+  "end": 79.645
+ },
+ {
+  "text": "mais",
+  "start": 79.645,
+  "end": 79.925
+ },
+ {
+  "text": "que",
+  "start": 79.925,
+  "end": 80.075
+ },
+ {
+  "text": "tu.",
+  "start": 80.075,
+  "end": 80.262
+ },
+ {
+  "text": "E",
+  "start": 80.262,
+  "end": 80.579
+ },
+ {
+  "text": "se",
+  "start": 80.579,
+  "end": 80.673
+ },
+ {
+  "text": "quer",
+  "start": 80.673,
+  "end": 80.841
+ },
+ {
+  "text": "viver",
+  "start": 80.841,
+  "end": 81.065
+ },
+ {
+  "text": "o",
+  "start": 81.065,
+  "end": 81.196
+ },
+ {
+  "text": "que",
+  "start": 81.196,
+  "end": 81.308
+ },
+ {
+  "text": "lê,",
+  "start": 81.308,
+  "end": 81.514
+ },
+ {
+  "text": "tem",
+  "start": 81.514,
+  "end": 81.794
+ },
+ {
+  "text": "um",
+  "start": 81.794,
+  "end": 81.925
+ },
+ {
+  "text": "guia",
+  "start": 81.925,
+  "end": 82.15
+ },
+ {
+  "text": "na",
+  "start": 82.15,
+  "end": 82.308
+ },
+ {
+  "text": "bio,",
+  "start": 82.308,
+  "end": 82.467
+ },
+ {
+  "text": "com",
+  "start": 82.467,
+  "end": 82.766
+ },
+ {
+  "text": "oração",
+  "start": 82.766,
+  "end": 83.234
+ },
+ {
+  "text": "e",
+  "start": 83.234,
+  "end": 83.402
+ },
+ {
+  "text": "exercício.",
+  "start": 83.402,
+  "end": 84.019
+ },
+ {
+  "text": "Vai",
+  "start": 84.019,
+  "end": 84.318
+ },
+ {
+  "text": "lá",
+  "start": 84.318,
+  "end": 84.467
+ },
+ {
+  "text": "se",
+  "start": 84.467,
+  "end": 84.617
+ },
+ {
+  "text": "fizer",
+  "start": 84.617,
+  "end": 84.841
+ },
+ {
+  "text": "sentido",
+  "start": 84.841,
+  "end": 85.14
+ },
+ {
+  "text": "pra",
+  "start": 85.14,
+  "end": 85.364
+ },
+ {
+  "text": "ti.",
+  "start": 85.364,
+  "end": 85.533
+ }
+]

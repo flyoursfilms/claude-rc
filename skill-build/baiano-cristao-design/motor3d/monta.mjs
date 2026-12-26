@@ -2,7 +2,7 @@
 import fs from 'fs'; import http from 'http'; import path from 'path'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require('playwright'); } catch { /* segue */ } try { return require('../motor/node_modules/playwright'); } catch { return require('/opt/node22/lib/node_modules/playwright'); } })();
-const [, , projeto, saida, quais = '1,2,3,4,5,6,7', cenas] = process.argv; const aqui = path.resolve(projeto);
+const [, , projeto, saida, pedidos, cenas] = process.argv; const aqui = path.resolve(projeto);
 const tipo = { '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2', '.webp': 'image/webp' };
 const base = { '/cenas-x/': cenas };
 const srv = http.createServer((q, r) => {
@@ -17,5 +17,6 @@ const n = await chromium.launch(); const p = await n.newPage({ viewport: { width
 p.on('pageerror', (e) => console.error('ERRO', e.message));
 await p.goto(`http://127.0.0.1:${srv.address().port}/carrossel.html?cenas=${cenas ? 'cenas-x' : 'imagens'}`);
 await p.evaluate(() => window.pronto);
-for (const k of quais.split(',')) await p.locator(`#s${k}`).screenshot({ path: path.join(saida, `0${k}.png`) });
+const quais = pedidos || (await p.locator('section').evaluateAll((l) => l.map((s) => s.id.slice(1)).join(',')));
+for (const k of quais.split(',')) await p.locator(`#s${k}`).screenshot({ path: path.join(saida, `${String(k).padStart(2, '0')}.png`) });
 await n.close(); srv.close();

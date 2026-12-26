@@ -15,7 +15,8 @@ await new Promise((r) => { srv.once('listening', r); });
 const n = await chromium.launch(); const p = await n.newPage({ viewport: { width: 1080, height: 1350 } });
 await p.goto(`http://127.0.0.1:${srv.address().port}/carrossel.html?cenas=cenas-x`); await p.evaluate(() => window.pronto);
 const TXT = '.t,.p,.marca,.botao'; let ruins = 0;
-for (let k = 1; k <= 7; k += 1) {
+const N = await p.locator('section').count();
+for (let k = 1; k <= N; k += 1) {
   const s = p.locator(`#s${k}`);
   await p.addStyleTag({ content: `.nu :is(${TXT}){visibility:hidden}` }); await p.evaluate((i) => document.querySelector(`#s${i}`).classList.add('nu'), k);
   const nu = (await s.screenshot()).toString('base64'); await p.evaluate((i) => document.querySelector(`#s${i}`).classList.remove('nu'), k);

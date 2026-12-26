@@ -12,7 +12,7 @@ if [ "$M" = costura ]; then
   exec "$PY" "$AQUI/costura.py" "$P/render/$1" "$O" "${L[@]}"
 fi
 A=(.3 8 .4); [ "$M" = final ] && A=(1 20 1)
-D=$P/render/$M; mkdir -p "$D"; [ $# -gt 0 ] || set -- 1 2 3 4 5 6 7
+D=$P/render/$M; mkdir -p "$D"; [ $# -gt 0 ] || set -- $(seq 1 "$(grep -c '<section' "$P/carrossel.html")")
 um() { nice -n 10 "$PY" "$P/cenas/cenas.py" "$1" "$D/cena$1.png" "${A[@]}" > "$D/cena$1.log" 2>&1 && grep PRONTO "$D/cena$1.log" || { echo "ERRO no slide $1:"; grep -E 'Error|line ' "$D/cena$1.log" | tail -5; }; }
 for k in "$@"; do um "$k" & while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 1; done; done; wait   # dois por vez: mais que isso só briga por processador
 echo FIM

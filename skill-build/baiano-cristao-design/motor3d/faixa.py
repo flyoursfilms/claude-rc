@@ -4,7 +4,7 @@ import glob
 import os
 import sys
 from PIL import Image
-im = [Image.open(a).convert('RGB') for a in sorted(glob.glob(os.path.join(sys.argv[1], '0?.png')))]
+im = [Image.open(a).convert('RGB') for a in sorted(glob.glob(os.path.join(sys.argv[1], '[0-9][0-9].png')))]
 f = Image.new('RGB', (1080 * len(im), 1350))
 for i, a in enumerate(im):
     f.paste(a, (1080 * i, 0))

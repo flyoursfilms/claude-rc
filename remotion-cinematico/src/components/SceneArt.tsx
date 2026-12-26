@@ -1,7 +1,7 @@
 import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Art } from '../scenes';
 import { CREAM, FONT, INK, LIME } from '../theme';
-import { Altar, Baby, Cradle, Elder, House, Idol, Tent, Woman, Wood } from './Silhouettes';
+import { Altar, Baby, Cradle, Elder, House, Idol, Tent, Woman, Wood, Youth } from './Silhouettes';
 
 const FLOOR = 1610;
 
@@ -101,8 +101,8 @@ export const SceneArt = ({ art }: { art: Art }) => {
         <path d="M-60 1920 Q420 1620 860 1100 L1140 1150 L1140 1920 Z" fill="#171a0c" />
         <Altar x={880} y={1110} s={0.8} />
         <g transform={`translate(${walk(240, 530, 0, 2.6)} ${walk(1700, 1430, 0, 2.6) + bob()})`}>
-          <Elder x={0} y={0} s={1.2} />
-          <Wood x={-60} y={-300} s={1.05} />
+          <Youth x={0} y={0} s={1.3} />
+          <Wood x={-55} y={-230} s={0.95} />
         </g>
       </>
     ),

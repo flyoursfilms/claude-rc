@@ -19,6 +19,16 @@ export const Elder = ({ sway = 0, ...p }: Place & { sway?: number }) => (
   </Shape>
 );
 
+// rapaz: sem barba e sem cajado
+export const Youth = (p: Place) => (
+  <Shape {...p}>
+    <Shadow w={90} />
+    <path d="M-30 0 L-38 -104 C-44 -170 -40 -230 -22 -262 C-4 -282 28 -280 40 -258 C50 -220 46 -168 38 -104 L46 0 L18 0 L6 -82 L-4 0 Z" />
+    <path d="M-10 -296 C-16 -356 48 -362 48 -312 L58 -296 L46 -294 C46 -272 30 -262 14 -266 C-2 -272 -8 -282 -10 -296 Z" />
+    <path d="M26 -246 L78 -176 L64 -164 L14 -212 Z" />
+  </Shape>
+);
+
 export const Woman = ({ bow = 0, ...p }: Place & { bow?: number }) => (
   <Shape {...p}>
     <Shadow w={105} />

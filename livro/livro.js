@@ -1,5 +1,5 @@
 // Livrinho animado do guia: capa em canvas e giro em falso 3D. Serve para qualquer vídeo 2D ou 3D (desenha por cima).
-// A capa é tipográfica (sem personagem). Precisa da fonte "DM Serif Display" no index.html do vídeo.
+// Capa: usarCapa(url) carrega a original; sem isso, desenha uma tipográfica (precisa da fonte "DM Serif Display").
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inv = (t, a, b) => cl((t - a) / (b - a)), mola = (x) => { const s = 1.5, u = x - 1; return x <= 0 ? 0 : 1 + (s + 1) * u ** 3 + s * u * u; }, suave = (x) => x * x * (3 - 2 * x), h = (n) => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x); };
 const CW = 400, CH = 625; let CAPA;
 const capa = () => {
@@ -9,6 +9,8 @@ const capa = () => {
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#14231b'; g.font = '62px "DM Serif Display"'; ['O Guia Para', 'se tornar uma'].forEach((l, i) => g.fillText(l, CW / 2, 78 + i * 62, CW - 40)); g.fillStyle = '#ab6f1a'; g.font = '72px "DM Serif Display"'; g.fillText('Pessoa', CW / 2, 208, CW - 40); g.fillText('Melhor.', CW / 2, 274, CW - 40);
   const q = g.createLinearGradient(0, 0, 40, 0); q.addColorStop(0, 'rgba(0,0,0,.28)'); q.addColorStop(0.35, 'rgba(255,255,255,.2)'); q.addColorStop(0.6, 'rgba(0,0,0,.16)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 40, CH); return (CAPA = c);
 };
+// usa a capa original do e-book (imagem 0,64 de proporção, servida pela pasta do vídeo)
+export const usarCapa = (url) => new Promise((ok, falha) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = CW; c.height = CH; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, CW, CH); const q = g.createLinearGradient(0, 0, 40, 0); q.addColorStop(0, 'rgba(0,0,0,.28)'); q.addColorStop(0.35, 'rgba(255,255,255,.2)'); q.addColorStop(0.6, 'rgba(0,0,0,.16)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 40, CH); CAPA = c; ok(); }; im.onerror = () => falha(new Error('capa do guia não encontrada: ' + url)); im.src = url; });
 // livro em pé com altura A, centro em x,y e giro em radianos
 export const livro = (g, x, y, A, giro, inclina = 0) => {
   if (A < 2) return;

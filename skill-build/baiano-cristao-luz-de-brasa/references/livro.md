@@ -28,5 +28,5 @@ Módulo `livro/livro.js`, função `guiaNaTela(g, t, { entra, sai, canto, foco, 
 - Entra depois do gancho (uns 9 s), pequeno, no canto livre ao lado do título, balançando devagar, com um pulinho a cada 7 s.
 - Quando a narração fala dele, cresce e aparece "guia na bio"; depois sai antes da marca.
 - Nunca em cima da legenda, de rosto, de resposta ou dos 20% de baixo.
-- A capa do módulo é tipográfica. Não usar o personagem da capa original em vídeo ou capa de post enquanto os direitos da arte não forem confirmados.
+- Usar a capa original do e-book (decisão do usuário): `pdftoppm -f 1 -l 1 -r 150 -jpeg <pdf> capa-guia`, salvar em `video/capa-guia.jpg` e chamar `usarCapa('capa-guia.jpg')`. O arquivo não vai pro repositório. O personagem lembra o de Vinland Saga: já avisado, não repetir o aviso em todo vídeo.
 - Não publicar o PDF no repositório.

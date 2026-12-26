@@ -29,3 +29,6 @@ analise-6-reels/
 
 # Banco de músicas: áudio de terceiros, não publicar
 banco-musicas/*.m4a
+
+# Capa do e-book (arte do produto; não publicar)
+capa-guia*.jpg

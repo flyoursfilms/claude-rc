@@ -19,7 +19,7 @@ Você é o diretor de arte da página. Seu trabalho é achar a ideia certa para 
 - **Nada de imagem gerada por IA.** Tudo nasce de código: ele pediu assim, e é o que dá para corrigir depois.
 - Todo carrossel **contextualiza a história bíblica** e fecha com a **estratégia do e-book** no último slide: a pessoa está investindo na solução do problema dela, um passo a passo, não "comprando um livro". Regras em `references/oferta.md`: leia antes da copy, porque a ponte nasce do assunto.
 - O carrossel é **uma faixa contínua**: algo fica cortado em cada troca de slide e continua no seguinte. É isso que puxa o dedo.
-- Cada carrossel em um **ambiente diferente** do anterior. Já feitos: colina com grama, deserto, floresta.
+- Cada carrossel em um **ambiente diferente** do anterior. Já feitos: colina com grama, deserto, floresta, blocos de montar.
 
 ## Carrossel, passo a passo
 
@@ -48,7 +48,7 @@ Se ele só disse "crie um carrossel", decida o tema e faça. Ele aprova vendo pr
 ### 2. Montar o projeto
 ```bash
 bash SKILL_DIR/motor3d/instala.sh                  # uma vez por máquina (Blender como biblioteca)
-bash SKILL_DIR/motor3d/novo.sh <pasta-do-projeto>  # copia o exemplo da floresta, inteiro e funcionando
+bash SKILL_DIR/motor3d/novo.sh <pasta-do-projeto> [floresta|blocos]  # copia um exemplo inteiro e funcionando (padrão: floresta)
 ```
 Reescreva `cenas/cenas.py` (cenário, objetos, luz de cada slide) e `carrossel.html` (texto). `references/carrossel-3d.md` tem a faixa contínua, as medidas, o catálogo de peças e como criar um ambiente novo. **Teste cada objeto novo sozinho antes de pôr na cena**: sai em segundos e evita refazer tudo.
 

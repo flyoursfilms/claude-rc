@@ -1,0 +1,31 @@
+@font-face{font-family:IT;font-weight:600;src:url(fontes/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(fontes/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:IT;font-weight:900;src:url(fontes/inter-tight-latin-900-normal.woff2)}
+:root{--limao:#ddff00;--branco:#fff;--terra:#1d2410;--noite:#10140b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:IT,sans-serif;-webkit-font-smoothing:antialiased}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;isolation:isolate}
+.s>img{position:absolute;inset:0;width:1080px;height:1350px}
+/* data-x e data-y: canto da letra maiúscula; data-w: largura da linha; data-f: tamanho */
+.t{position:absolute;font-weight:800;letter-spacing:-.045em;line-height:1;word-spacing:.06em;color:var(--branco);white-space:nowrap}
+.g{font-weight:900}
+.l{color:var(--limao)}
+.d{color:var(--terra)}
+.p{position:absolute;font-weight:600;font-size:35px;line-height:1.26;letter-spacing:0;word-spacing:.05em;color:var(--branco)}
+.p.d{color:var(--terra)}
+.p b{font-weight:800}
+.ref{font-size:27px;letter-spacing:0;display:block;margin-top:10px}
+.marca{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-weight:800;font-size:21px;letter-spacing:.42em;text-indent:.42em;line-height:1;color:var(--branco);white-space:nowrap}
+.marca.d{color:var(--terra)}
+.botao{position:absolute;display:flex;align-items:center;gap:18px;background:var(--limao);color:var(--noite);font-weight:900;font-size:46px;letter-spacing:-.012em;word-spacing:.1em;line-height:1;padding:27px 40px;border-radius:99px;white-space:nowrap;box-shadow:0 14px 34px rgba(10,24,4,.4)}
+.botao svg{width:40px;height:40px}
+.sombra{position:absolute;pointer-events:none}
+.clarao{position:absolute;mix-blend-mode:screen;pointer-events:none}
+.grao{position:absolute;inset:0;background:url(imagens/grao.webp) 0 0/540px 675px;mix-blend-mode:overlay;opacity:.12}
+.s>.raios{mix-blend-mode:screen;pointer-events:none}
+.s>.lua{inset:auto;filter:drop-shadow(0 0 46px rgba(170,225,240,.55))}
+.fio{font-weight:800;font-size:30px;letter-spacing:.01em;color:var(--limao)}
+/* céu: uma faixa só, da noite à manhã */
+.ceu,.ceu i{position:absolute;inset:0}
+.ceu{overflow:hidden}
+.ceu i{width:7560px;right:auto;background:linear-gradient(rgba(4,8,30,.55),transparent 75%),linear-gradient(90deg,#1b2c4d 7%,#2a4068 21%,#4a5486 36%,#a07a98 50%,#e8a47e 64%,#f2cc94 78%,#8fd0ee 93%)}

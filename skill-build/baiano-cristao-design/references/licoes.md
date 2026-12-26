@@ -15,6 +15,11 @@
 **Cor**
 - Limão desbotado → `marca(objs, 1)`. Neblina com brilho laranja em cima de roxo vira marrom → brilho fraco na neblina e a luz quente no `.clarao` do HTML.
 
+**Blocos de montar**
+- Letra rente ao muro some → faça saltar uns 0,8 pino (terceiro valor da célula). A sombra dela é que dá leitura.
+- Personagem com menos de 350 px de altura some no entulho: ponha em r 12 e aumente a escala, em vez de aproximar da câmera (perto, o pé cai em cima da legenda).
+- O tom sorteado do bloco vem do nome do objeto, que é a posição: não renomeie, senão a emenda pisca.
+
 **Tempo e máquina**
 - Dois renders por vez e nunca mais que isso em 4 núcleos. 20 amostras com o limpador de ruído bastam; 64 não mudaram nada que se veja.
 - O fogo do Blender (Mantaflow) quebra no módulo `bpy` → use `fogo.py`.

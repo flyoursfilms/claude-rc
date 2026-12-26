@@ -1,6 +1,6 @@
 // CONTEÚDO DO VÍDEO: "Prova da Bíblia" (quiz de 10 perguntas). Lista que se preenche, contagem de 3 s e apresentador
 import { W, H, clamp, lerp, inv, outC, io, back, seg, hash, flick, rgba, C, TAU, glow, fillAll, embers, fig, raio, faiscas, arca, PZ, encerramento, tituloCapa, estilo } from './base.js';
-import { palco3d } from './blocos.js';
+import { palco3d, NIVEL } from './blocos.js';
 import palavras from '../palavras.json';
 
 const falas = [
@@ -87,14 +87,12 @@ const balao = (g, txt, t, a, b) => { const p = pop(t, a, 0.32) * (1 - seg(t, b -
 const cena = (g, t) => {
   const i = Q.findIndex((q, j) => t >= q[1] && t < R[j]), r = R.findIndex((q) => t >= q && t < q + 1), fest = t > 77.9 && t < FIMF ? 1 : 0;
   palco3d(g, t, { Q, R, fala: falando(t) ? 0.3 + 0.7 * Math.abs(Math.sin(t * 16)) : 0, alegre: r >= 0 ? seg(t, R[r], R[r] + 0.14) * (1 - seg(t, R[r] + 0.8, R[r] + 1)) : fest * seg(t, 77.9, 78.1), pensa: i >= 0 ? seg(t, Q[i][1], Q[i][1] + 0.25) : 0, pulo: r >= 0 ? Math.max(0, Math.sin(inv(t, R[r], R[r] + 0.5) * Math.PI)) : fest * Math.abs(Math.sin((t - 77.9) * 5)) * 0.7 });
-  if (r >= 0) faiscas(g, 842, 675, R[r], t, 50, 620, 1); balao(g, 'comenta aí', t, 22.5, 24.9); balao(g, 'marca alguém', t, 44.35, 46.5); balao(g, 'quantas tu acertou?', t, 76.65, 81.35);
+  NIVEL.forEach(([, q]) => { const a = Q[q][0]; if (t >= a && t < a + 1) faiscas(g, 540, 200, a + 0.1, t, 60, 760, 1); }); if (r >= 0) faiscas(g, 842, 645, R[r], t, 50, 620, 1); balao(g, 'comenta aí', t, 22.5, 24.9); balao(g, 'marca alguém', t, 44.35, 46.5); balao(g, 'quantas tu acertou?', t, 76.65, 81.35);
 };
 
 const TF = 81.55, DUR = 85.2;
 // capa: arquivo 9:16 com tudo no miolo 4:5 (y de 285 a 1635)
-export const capa = (g) => { const t = 0.9; palco(g, t); g.save(); g.translate(0, 172); tituloCapa(g, ['Tu acerta', 'essas 10', '*da Bíblia?']); g.restore();
-  for (let i = 0; i < 5; i++) { const y = 990 + i * 122; g.fillStyle = i ? 'rgba(16,21,12,.72)' : rgba(C.lime, 0.95); g.strokeStyle = C.lime; g.lineWidth = 5; g.beginPath(); g.roundRect(70, y - 50, 470, 100, 26); g.fill(); g.stroke(); g.fillStyle = i ? C.lime : '#10140b'; g.font = '900 62px "Inter Tight"'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(`${i + 1}.`, 100, y + 4); g.textAlign = 'right'; g.fillText('?', 510, y + 4); }
-  baiano(g, 800, 1615, 1.02, t, { alegre: 0, boca: 0.8, braco: 1 }); };
+export const capa = (g) => { palco3d(g, 0.9, { Q, R, fala: 0.9, alegre: 0.92, modoCapa: 1 }); g.save(); g.translate(0, 232); tituloCapa(g, ['Tu passa', 'dos três', '*níveis?']); g.restore(); };
 
 const CORTES = [0, 3.62, 9.55, 15.7, 22.45, 24.83, 31.07, 37.9, 44.28, 46.43, 53.35, 59.87, 67.28, 71.82, 76.6];
 const CENAS = [...CORTES.map((t) => [t, cena, 0, [[0, 1, 540, 960], [2, 1, 540, 960]]]), [FIMF, encerramento({ t0: FIMF + 9, tf: TF, ref: 'Lê a Bíblia todo dia' }), 0.22, [[0, 1, 540, 960], [3, 1, 540, 960]]]];

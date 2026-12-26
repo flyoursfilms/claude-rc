@@ -19,3 +19,11 @@ Um elemento atravessa os cortes (corrente do 1 ao 6, depois um caminho de luz do
 
 ## Formato "brincadeira" (já deu resultado no perfil dele)
 Curiosidade, brincadeira com prenda (compartilhar), versículo, card do desafio de 28 dias. Arte em tela cheia, um estilo por slide, cavaleiro original fixo, texto em perspectiva. Exemplo: `carrossel-brincadeira/`.
+
+## Estilo "foto granulada" (o que ele mais usa no perfil; prefira este quando ele pedir arte com pessoa)
+Exemplo: `carrossel-frente/`. O pedido dele é pegar o FORMATO e criar uma ideia nova, nunca repetir a frase do post de referência.
+- Foto realista de grande angular, rosto coberto (capacete, visor), céu limpo. Um pedido no Lovable; recorte local com rembg/BiRefNet, uma foto por processo (falta memória com várias).
+- Ordem: foto, texto, pessoa recortada, grão por cima de tudo. O texto passa por trás da pessoa, mas nenhuma letra necessária some.
+- Letra neogrotesca bem colada, linhas quase encostando, contraste enorme de tamanho, degradê que some. Deforme com `camadas/letra.py` (contorno real num quadrilátero), nunca com rotateY do CSS: ele achou feio.
+- Primeiros slides em preto e branco, cor entrando depois. Rastro de cópias da pessoa, assinatura pequena escondida na cena.
+- A prenda da brincadeira usa a mecânica do carrossel (ex.: "quem voltar um slide...").

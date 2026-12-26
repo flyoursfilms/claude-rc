@@ -1,10 +1,13 @@
-import { Composition, getStaticFiles } from 'remotion';
+import { Composition, getStaticFiles, Still } from 'remotion';
+import { Cover } from './Cover';
 import { MainVideo, type MainVideoProps } from './MainVideo';
 import { DURATION_S, FPS } from './scenes';
 
 const existe = (nome: string) => getStaticFiles().some((f) => f.name === nome);
 
 export const Root = () => (
+  <>
+  <Still id="Cover" component={Cover} width={1080} height={1920} />
   <Composition
     id="MainVideo"
     component={MainVideo}
@@ -21,4 +24,5 @@ export const Root = () => (
       },
     })}
   />
+  </>
 );

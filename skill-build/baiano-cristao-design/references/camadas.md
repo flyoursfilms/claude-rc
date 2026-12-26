@@ -20,7 +20,14 @@ Um elemento atravessa os cortes (corrente do 1 ao 6, depois um caminho de luz do
 ## Formato "brincadeira" (já deu resultado no perfil dele)
 Curiosidade, brincadeira com prenda (compartilhar), versículo, card do desafio de 28 dias. Arte em tela cheia, um estilo por slide, cavaleiro original fixo, texto em perspectiva. Exemplo: `carrossel-brincadeira/`.
 
-## Estilo "foto granulada" (o que ele mais usa no perfil; prefira este quando ele pedir arte com pessoa)
+## Foto com pessoa na paleta do perfil (padrão atual para arte com pessoa)
+Exemplo: `carrossel-chegada/`. Ele reprovou o preto e branco com grão forte de `carrossel-frente/`: saiu da paleta e o grão ficou exagerado.
+- Paleta dentro da própria foto: oliva escuro, creme, brasa, sem azul; a jaqueta limão se repete em todos os slides.
+- Grão quase invisível (alfa até 12 de 255). Visual minimalista: uma frase creme, uma palavra gigante limão atrás da pessoa, versículo pequeno embaixo.
+- Gente humanizada, com rosto e emoção. Cena original, sem copiar as referências dele.
+- Sem crédito no Lovable, o gerador de imagem do Canva funciona: gere em 4:5, junte as fotos num design e exporte em JPG para baixar em tamanho cheio.
+
+## Estilo "foto granulada" (só se ele pedir)
 Exemplo: `carrossel-frente/`. O pedido dele é pegar o FORMATO e criar uma ideia nova, nunca repetir a frase do post de referência.
 - Foto realista de grande angular, rosto coberto (capacete, visor), céu limpo. Um pedido no Lovable; recorte local com rembg/BiRefNet, uma foto por processo (falta memória com várias).
 - Ordem: foto, texto, pessoa recortada, grão por cima de tudo. O texto passa por trás da pessoa, mas nenhuma letra necessária some.

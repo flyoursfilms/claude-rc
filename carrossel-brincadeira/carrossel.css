@@ -1,0 +1,13 @@
+@font-face{font-family:IT;font-weight:600;src:url(fontes/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:IT;font-weight:800;src:url(fontes/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:IT;font-weight:900;src:url(fontes/inter-tight-latin-900-normal.woff2)}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:IT;color:#fff}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;isolation:isolate}
+.folha{position:absolute;inset:0;pointer-events:none}
+.folha>img,.folha>svg{position:absolute}
+.folha>svg{inset:0;width:1080px;height:1350px}
+.tx{position:absolute;white-space:nowrap;font-weight:900;letter-spacing:-.035em;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.65),0 0 46px rgba(0,0,0,.45)}
+.tx span{display:block}
+.arroba{position:absolute;font-weight:600;font-size:30px;opacity:.6;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}

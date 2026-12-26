@@ -16,3 +16,6 @@ Entregue: PNG juntos, `folhas/sNN/*.png` e um PSD por slide (`psd.py`, precisa d
 
 ## Faixa
 Um elemento atravessa os cortes (corrente do 1 ao 6, depois um caminho de luz do 6 ao 12). O fundo vem da cena 3D sem objetos (`motor3d/`), desfocado.
+
+## Formato "brincadeira" (já deu resultado no perfil dele)
+Curiosidade, brincadeira com prenda (compartilhar), versículo, card do desafio de 28 dias. Arte em tela cheia, um estilo por slide, cavaleiro original fixo, texto em perspectiva. Exemplo: `carrossel-brincadeira/`.

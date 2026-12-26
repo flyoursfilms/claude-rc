@@ -92,7 +92,7 @@ const cena = (g, t) => {
 
 const TF = 81.55, DUR = 85.2;
 // capa: arquivo 9:16 com tudo no miolo 4:5 (y de 285 a 1635)
-export const capa = (g) => { palco3d(g, 0.9, { Q, R, fala: 0.9, alegre: 0.92, modoCapa: 1 }); g.save(); g.translate(0, 232); tituloCapa(g, ['Tu passa', 'dos três', '*níveis?']); g.restore(); };
+export const capa = (g) => { palco3d(g, 0.9, { Q, R, fala: 0.9, alegre: 0.92, modoCapa: 1 }); g.save(); g.translate(0, 240); tituloCapa(g, ['Tu passa', 'dos três', '*níveis?']); g.restore(); };
 
 const CORTES = [0, 3.62, 9.55, 15.7, 22.45, 24.83, 31.07, 37.9, 44.28, 46.43, 53.35, 59.87, 67.28, 71.82, 76.6];
 const CENAS = [...CORTES.map((t) => [t, cena, 0, [[0, 1, 540, 960], [2, 1, 540, 960]]]), [FIMF, encerramento({ t0: FIMF + 9, tf: TF, ref: 'Lê a Bíblia todo dia' }), 0.22, [[0, 1, 540, 960], [3, 1, 540, 960]]]];

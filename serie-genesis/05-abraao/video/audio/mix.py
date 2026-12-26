@@ -102,7 +102,7 @@ fx.x += np.array([conv(eco.x[k], ir[k]) for k in (0, 1)])
 V = np.zeros(N); v = ler(VOZ, 'highpass=f=75,equalizer=f=250:t=q:w=1.1:g=-1.5,equalizer=f=3600:t=q:w=1.2:g=2.5,acompressor=threshold=-30dB:ratio=3:attack=8:release=140:makeup=4,alimiter=limit=0.9'); V[:len(v)] = v[:N]
 e = lp(np.abs(V), 6); e = np.clip(e / np.percentile(e, 85), 0, 1); duck = 1 - .42 * e
 V *= .13 / rms(V[np.abs(V) > .01 * np.abs(V).max()]); mus.x *= .052 / rms(mus.x); fade = np.clip((D - T) / 1.6, 0, 1) * np.clip(T / .05, 0, 1)
-MUS = mus.x * duck * env(cfg.get('volume_musica') or [[0, 1], [D, 1]]); FX = fx.x * (.55 + .45 * duck) * .95; out = (V + MUS + FX) * fade; out *= .85 / np.abs(out).max(); bruto = SAIDA + '.bruto.f32'; out.T.astype('<f4').tofile(bruto)
+MUS = mus.x * duck * env(cfg.get('volume_musica') or [[0, 1], [D, 1]]); FX = fx.x * (.55 + .45 * duck) * .95 * cfg.get('volume_efeitos', 1); out = (V + MUS + FX) * fade; out *= .85 / np.abs(out).max(); bruto = SAIDA + '.bruto.f32'; out.T.astype('<f4').tofile(bruto)
 
 # ---------- volume final: -14 LUFS, pico até -1,3 dB
 ent = ['-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', bruto]; r = sp.run(['ffmpeg', '-hide_banner', *ent, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; m = json.loads(re.search(r'\{[^{}]*\}\s*$', r.strip()).group(0))

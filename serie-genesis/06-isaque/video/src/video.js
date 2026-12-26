@@ -85,7 +85,7 @@ const s5 = (g, t) => { // 24.7: Isaque carrega a lenha
 };
 const s6 = (g, t) => { // 27.6: onde está o cordeiro?
   tarde(g, t, 0.45); chao(g, 1440); caminho(g); rapaz(g, 300, 1670, 6, breathe({ ...PZ.olha }, t), luz(620, 900, 0.85, { dark: 0.3 })); fig(g, 800, 1670, 7, breathe({ ...(t > 31.2 ? PZ.sad : PZ.stand) }, t), VELHO, luz(540, 900, 0.75, { face: -1, dark: 0.4 })); feixeLenha(g, 215, 1290, 1.0, -0.4);
-  if (t > 28.9) placa(g, '“Pai...”', 340, 860, pop(t, 30.1) * (1 - seg(t, 31.0, 31.15)), { z: 92, cor: C.cream }); if (t > 31.1) { const p = pop(t, 31.25); g.save(); g.globalAlpha = 0.45 + 0.15 * Math.sin(t * 8); E.poeCordeiro(g, 560, 1300, 1.7 * clamp(p, 0, 1.1), t, { luz: [luz(540, 900, 0.9)], dark: 0.1 }); g.restore(); E.interroga(g, 560, 960, 230, inv(t, 31.3, 31.6)); }
+  if (t > 28.9) placa(g, '“Pai...”', 340, 860, pop(t, 30.1) * (1 - seg(t, 31.0, 31.15)), { z: 92, cor: C.cream }); if (t > 31.1) { const p = Math.max(0.05, pop(t, 31.25)); g.save(); g.globalAlpha = (0.45 + 0.15 * Math.sin(t * 8)) * seg(t, 31.25, 31.35); E.poeCordeiro(g, 560, 1300, 1.7 * clamp(p, 0, 1.1), t, { luz: [luz(540, 900, 0.9)], dark: 0.1 }); g.restore(); E.interroga(g, 560, 960, 230, inv(t, 31.3, 31.6)); }
 };
 const s7 = (g, t) => { // 31.9: Deus proverá
   noite(g, t, 160); const a = seg(t, 32.6, 33.7); raio(g, 540, -80, 1700, 190, 920, 0.25 + 0.75 * a); glow(g, 540, 260, 700, '#ffd68a', 0.5 * a); hills(g, 1290, 90, 17, '#1c2216', '#0c0f08'); terra(g, 1460, 0.4, { luz: 0.35 }); chaoLuz(g, 540, 1660, 500, 0.8 * a); po(g, t, 540, 200, 700, 400, 1600, a, 60);

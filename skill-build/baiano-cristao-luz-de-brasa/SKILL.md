@@ -43,6 +43,8 @@ python3 SKILL_DIR/scripts/alinhar.py narracao.txt transcricao.json <projeto>/pal
 ```
 `alinhar.py` usa a grafia do texto aprovado com os tempos do áudio, lista as diferenças (são os pontos para o usuário ouvir) e imprime o rascunho das falas.
 
+**O guia do perfil entra em toda copy** (uma menção de ajuda no fim, livrinho pequeno na tela): siga `references/livro.md`.
+
 ### 4. Roteiro visual
 Antes de desenhar, escreva para **cada frase** o que aparece e em que palavra acontece. Regras do ritmo: uma cena a cada 3 a 7 s, algo novo a cada segundo,
 um foco por vez, e a ação cai na palavra que a nomeia (o carimbo bate em "nome", a linha quebra em "restrição"). Mostre a ideia, não só o personagem falando:

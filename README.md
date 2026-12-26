@@ -17,6 +17,8 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `serie-genesis/04-noe/`, `entrega-noe/` | Bíblia sem Arrodeio, episódio 4 (Noé) no estilo A; arca, arco-íris e projeto desenhados em `video/src/video.js`; trilha do banco em `video/audio/` |
 | `natal/`, `entrega-natal/` | "Por que 25 de dezembro?" (Natal), vídeo avulso no estilo A. Peças novas em `video/src/natal.js`: folhinha, manjedoura, presépio, templo romano, moeda do Sol Invicto, roda dos meses, anjo; sons em `audio/gera_som.py` |
 | `nascimento/`, `entrega-nascimento/` | "O Rei que não teve um quarto" (nascimento de Jesus), estilo A; reaproveita as peças de `natal/video/src/natal.js` |
+| `serie-genesis/PLANEJAMENTO.md` | Plano da série em blocos, da criação ao Apocalipse; `05-abraao/narracao.txt` é o bloco 2, episódio 1 |
+| `livro/` | Livrinho animado do guia (`livro.js`), usado em qualquer vídeo; regras em `skill-build/.../references/livro.md` |
 | `quiz-biblico/`, `entrega-quiz-biblico/` | "Prova da Bíblia": quiz de 10 perguntas com lista, contagem de 3 s e apresentador baiano desenhado em `video/src/video.js`; `audio/pausas.py` abre a contagem na narração. `video-lego/`: versão aprovada em bloquinhos 3D, com níveis fácil, intermediário e difícil (`src/blocos.js`). `video-anime/`: teste de estilo |
 | `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |

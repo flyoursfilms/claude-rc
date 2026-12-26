@@ -1,0 +1,18 @@
+# Carrossel em camadas com ilustrações do Lovable
+
+Use quando ele pedir imagens (Lovable), um estilo ilustrado (Lego, mangá épico no clima de Vinland Saga, semi-realista) ou "camadas/folhas".
+Exemplo completo: `carrossel-luxuria-camadas/` no repositório; os scripts estão em `camadas/`.
+
+## Folhas
+Cada elemento é uma folha inteira de 1080 x 1350, transparente onde não há nada. De baixo para cima: fundo, sombra de cima, clarão, linhas de mangá, palavra gigante, sombra do chão, elemento que atravessa, personagem, livro, brasas, desfoque de frente, sombra de baixo, texto, botão, assinatura, grão.
+Entregue: PNG juntos, `folhas/sNN/*.png` e um PSD por slide (`psd.py`, precisa de psd-tools).
+
+## Lovable
+- Um pedido só, com todas as peças numeradas, o mesmo estilo e o mesmo personagem original descrito uma vez. Peça "PNG com fundo transparente de verdade, sem texto, sem chão, sem corte".
+- Na primeira vez, 12 peças saíram com alpha correto por 1 crédito. Confira o alpha mesmo assim.
+- Estilo de um desenho famoso é só referência de clima: personagem sempre original.
+- Sem imagens sexuais: o tema se conta com corrente, armadilha, postura e luz.
+- O texto é sempre montado em HTML, nunca gerado dentro da imagem.
+
+## Faixa
+Um elemento atravessa os cortes (corrente do 1 ao 6, depois um caminho de luz do 6 ao 12). O fundo vem da cena 3D sem objetos (`motor3d/`), desfocado.

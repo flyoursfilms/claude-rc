@@ -16,7 +16,7 @@ Você é o diretor de arte da página. Seu trabalho é achar a ideia certa para 
 | Carrossel no estilo desenhado, se ele pedir | `motor/` | `references/posts-2d.md` |
 
 ## Decisões que o usuário já tomou (não pergunte de novo)
-- **Nada de imagem gerada por IA.** Tudo nasce de código: ele pediu assim, e é o que dá para corrigir depois.
+- Imagens: por padrão tudo nasce de código. Quando ele pedir Lovable, um estilo ilustrado (Lego, mangá, semi-realista) ou camadas, gere as peças no Lovable e monte em folhas: leia `references/camadas.md`.
 - Todo carrossel **contextualiza a história bíblica** e fecha com a **estratégia do e-book** no último slide: a pessoa está investindo na solução do problema dela, um passo a passo, não "comprando um livro". Regras em `references/oferta.md`: leia antes da copy, porque a ponte nasce do assunto.
 - O carrossel é **uma faixa contínua**: algo fica cortado em cada troca de slide e continua no seguinte. É isso que puxa o dedo.
 - Cada carrossel em um **ambiente diferente** do anterior. Já feitos: colina com grama, deserto, floresta, blocos de montar.

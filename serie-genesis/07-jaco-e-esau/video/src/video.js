@@ -86,7 +86,7 @@ const s6 = (g, t) => { // 28.1: vendeu, comeu, foi embora
   if (t < 33.7) { direito(g, lerp(330, 760, troca), 1330 - 420 * Math.sin(troca * Math.PI), 1); if (t > 31.9) { const k = seg(t, 31.9, 32.6, outC); prato(g, lerp(760, 340, k), 1340, 0.65, t); } }
   else if (t < 35.2) prato(g, 340, 1340, 0.65 * (1 - seg(t, 34.9, 35.2)), t);
   placa(g, 'o direito', 540, 720, pop(t, 28.9) * (1 - seg(t, 30.5, 30.6)), { z: 100, cor: C.cream }); placa(g, 'VENDEU', 540, 720, pop(t, 31.15, 0.3, 2) * (1 - seg(t, 31.9, 32)), { z: 140 }); placa(g, 'pão e lentilha', 540, 720, pop(t, 32.2) * (1 - seg(t, 33.6, 33.7)), { z: 80, cor: C.cream });
-  [['comeu', 33.75], ['bebeu', 34.45], ['levantou', 35.1]].forEach(([x, q], i) => placa(g, x, 220 + 320 * i, 720, pop(t, q) * (1 - seg(t, 36.0, 36.15)), { z: 66, cor: i % 2 ? C.lime : C.cream })); placa(g, 'foi embora', 540, 720, pop(t, 36.1), { z: 96 });
+  [['comeu', 33.75], ['bebeu', 34.45], ['levantou', 35.1]].forEach(([x, q], i) => placa(g, x, 190 + 265 * i, 720, pop(t, q) * (1 - seg(t, 36.0, 36.15)), { z: 66, cor: i % 2 ? C.lime : C.cream })); placa(g, 'foi embora', 540, 720, pop(t, 36.1), { z: 96 });
 };
 const interior = (g, t, k = 1) => { E.parede(g, t, 0.75); raio(g, 700, -80, 1650, 140, 620, 0.55 * k); terra(g, 1500, 0.4, { luz: 0.3 }); fogo(g, 940, 1650, 0.6, t); };
 const velho = (g, t) => { g.fillStyle = '#4a2f18'; g.beginPath(); g.roundRect(620, 1530, 320, 90, 18); g.fill(); F(g, 780, 1665, 6.4, breathe(PZ.sad, t * 0.8), PAI, luz(500, 1000, 0.85, { face: -1, dark: 0.35 })); };
@@ -134,7 +134,7 @@ const s14 = (g, t) => { // 72.3: o guia
 };
 const s15 = (g, t) => { // 77.6: próximo, a luta
   E.parede(g, t, 0.9); const p = pop(t, 77.7, 0.35, 1.2); K.cartao(g, null, 540, 1060, 640 * clamp(p, 0, 1.05), { n: 4, rot: 0.02 * Math.sin(t * 2) });
-  if (p > 0.9) { g.save(); g.beginPath(); g.roundRect(540 - 315, 1060 - 365, 630, 786, 34); g.clip(); noite(g, t, 90); glow(g, 540, 1150, 440, '#ffd68a', 0.3); hills(g, 1270, 70, 21, '#23281a', '#0c0f08'); const l = seg(t, 80.9, 81.6), e = 18 * Math.sin(t * 5) * (1 - l); F(g, 470 + e - 60 * l, 1440, 4.8, { ...PZ.empurra }, JACO, luz(540, 900, 0.8, { dark: 0.45 })); glow(g, 640 + e, 1250, 200, '#ffe2a8', 0.55 * (1 - l)); F(g, 620 + e, 1440, 5.2, { ...PZ.empurra }, { robe: '#f3ead2', mantle: '#d8cba8', skin: '#e9cfa0', hair: '#f6efdc', long: 1 }, luz(540, 900, 0.9, { face: -1, dark: 0.15, a: 0.8 * (1 - l) })); g.restore(); }
+  if (p > 0.9) { g.save(); g.beginPath(); g.roundRect(540 - 315, 1060 - 365, 630, 786, 34); g.clip(); noite(g, t, 90); glow(g, 540, 1150, 440, '#ffd68a', 0.3); hills(g, 1270, 70, 21, '#23281a', '#0c0f08'); const l = seg(t, 80.9, 81.6), e = 18 * Math.sin(t * 5) * (1 - l); F(g, 470 + e - 60 * l, 1440, 4.8, { ...PZ.empurra }, JACO, luz(540, 900, 0.8, { dark: 0.45 })); F(g, 620 + e, 1440, 5.2, { ...PZ.empurra }, { robe: '#2a241c', mantle: '#1a1610', skin: '#3a2a1c', hair: '#0e0a08', hood: 1 }, luz(540, 900, 0.45, { face: -1, dark: 0.75, a: 1 - l })); g.restore(); }
   placa(g, 'a noite toda', 540, 1560, pop(t, 79.8) * (1 - seg(t, 80.9, 81.0)), { z: 80, cor: C.cream }); placa(g, 'SAI MANCANDO', 540, 1560, pop(t, 81.5, 0.3, 2), { z: 88 }); faiscas(g, 540, 1560, 81.55, t, 50, 620, 0.9);
 };
 

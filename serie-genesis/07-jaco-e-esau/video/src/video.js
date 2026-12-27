@@ -86,7 +86,7 @@ const s6 = (g, t) => { // 28.1: vendeu, comeu, foi embora
   if (t < 33.7) { direito(g, lerp(330, 760, troca), 1330 - 420 * Math.sin(troca * Math.PI), 1); if (t > 31.9) { const k = seg(t, 31.9, 32.6, outC); prato(g, lerp(760, 340, k), 1340, 0.65, t); } }
   else if (t < 35.2) prato(g, 340, 1340, 0.65 * (1 - seg(t, 34.9, 35.2)), t);
   placa(g, 'o direito', 540, 720, pop(t, 28.9) * (1 - seg(t, 30.5, 30.6)), { z: 100, cor: C.cream }); placa(g, 'VENDEU', 540, 720, pop(t, 31.15, 0.3, 2) * (1 - seg(t, 31.9, 32)), { z: 140 }); placa(g, 'pão e lentilha', 540, 720, pop(t, 32.2) * (1 - seg(t, 33.6, 33.7)), { z: 80, cor: C.cream });
-  [['comeu', 33.75], ['bebeu', 34.45], ['levantou', 35.1]].forEach(([x, q], i) => placa(g, x, 190 + 265 * i, 720, pop(t, q) * (1 - seg(t, 36.0, 36.15)), { z: 66, cor: i % 2 ? C.lime : C.cream })); placa(g, 'foi embora', 540, 720, pop(t, 36.1), { z: 96 });
+  [['comeu', 33.75], ['bebeu', 34.45], ['levantou', 35.1]].forEach(([x, q], i) => placa(g, x, 190 + 265 * i, 720, pop(t, q) * (1 - seg(t, 36.0, 36.15)), { z: 52, cor: i % 2 ? C.lime : C.cream })); placa(g, 'foi embora', 540, 720, pop(t, 36.1), { z: 96 });
 };
 const interior = (g, t, k = 1) => { E.parede(g, t, 0.75); raio(g, 700, -80, 1650, 140, 620, 0.55 * k); terra(g, 1500, 0.4, { luz: 0.3 }); fogo(g, 940, 1650, 0.6, t); };
 const velho = (g, t) => { g.fillStyle = '#4a2f18'; g.beginPath(); g.roundRect(620, 1530, 320, 90, 18); g.fill(); F(g, 780, 1665, 6.4, breathe(PZ.sad, t * 0.8), PAI, luz(500, 1000, 0.85, { face: -1, dark: 0.35 })); };

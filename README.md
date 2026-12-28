@@ -27,6 +27,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
+| `jogo-corrida/` | Jogo "Corrida na Orla": corrida arcade no navegador, com 30 carros, num arquivo só (`index.html`, é só abrir) |
 
 ## Renderizar o piloto
 

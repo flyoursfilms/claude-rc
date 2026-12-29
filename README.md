@@ -28,7 +28,8 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
 | `jogo-corrida/` | Jogo "Corrida na Orla": corrida arcade no navegador, com 30 carros, num arquivo só (`index.html`, é só abrir) |
-| `jogo-mundo-aberto/` | Jogo "Rota Livre": mundo aberto em 3D (three.js, incluído em `lib/`), com 135 carros e oficina. `grafico.js` (efeitos de imagem), `mundo.js` (ilha, estradas, céu), `carros.js` e `catalogo.js` (lista de carros), `carroceria.js` (modelos, rodas, pintura), `fisica.js` (chassi, pneus, pisos, ajudas, danos, telemetria), `cabine.js` (câmeras e interior), `visao.js` (frustum/occlusion culling e LOD), `oficina.js` (peças, ajuste, garagem), `som.js`, `jogo.js` (corridas, mapa, telas). Abrir `index.html` |
+| `jogo-mundo-aberto/` | Jogo "Rota Livre": mundo aberto em 3D (three.js, incluído em `lib/`), com 135 carros, oficina e dois mapas à escolha: a ilha e a cidade real de Teixeira de Freitas. `cidades.js` e `base.js` (escolha do mapa e base comum), `grafico.js` (efeitos de imagem), `mundo.js` (ilha, estradas, céu), `teixeira.js` (ruas, casas, praças e corridas da cidade), `teixeira-cena.js` (desenho leve da cidade: relevo em placas, casas numa chamada só, oclusão por horizonte), `teixeira-dados.js` (dados do mapa, gerado por `mapa-teixeira/`), `carros.js` e `catalogo.js` (lista de carros), `carroceria.js` (modelos, rodas, pintura), `fisica.js` (chassi, pneus, pisos, ajudas, danos, telemetria), `cabine.js` (câmeras e interior), `visao.js` (frustum/occlusion culling e LOD), `oficina.js` (peças, ajuste, garagem), `som.js`, `jogo.js` (corridas, mapa, telas). Abrir `index.html` |
+| `mapa-teixeira/` | Scripts que geram o mapa real de Teixeira de Freitas a partir de dados abertos (OpenStreetMap, Overture Maps, relevo SRTM), com os créditos e como refazer |
 
 ## Renderizar o piloto
 

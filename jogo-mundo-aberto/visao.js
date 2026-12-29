@@ -30,17 +30,17 @@ function vegPools(cells,G,mat,vis){const low=lowVeg(),C={},D=new THREE.Object3D(
 function segBox(e,x,y,z,b){let a=0,q=1;for(const[o,d,l,h]of[[e.x,x-e.x,b.x0+.3,b.x1-.3],[e.z,z-e.z,b.z0+.3,b.z1-.3],[e.y,y-e.y,-60,b.y1-.3]]){if(Math.abs(d)<1e-6){if(o<l||o>h)return false;continue}let t0=(l-o)/d,t1=(h-o)/d;if(t0>t1){const t=t0;t0=t1;t1=t}if(t0>a)a=t0;if(t1<q)q=t1;if(a>q)return false}return a<.995}
 /* algum morro fica acima da linha de visão até o ponto? */
 function hillHides(e,x,y,z){const dx=x-e.x,dz=z-e.z,D=Math.hypot(dx,dz),sl=(y-e.y)/D;for(let s=12;s<D-10;s+=Math.min(18,8+s*.02)){const h=e.y+sl*s;if(h>vTm)return false;if(samp(T,e.x+dx*s/D,e.z+dz*s/D)>h+2.5)return true}return false}
-function hidden3(b){const e=vC;if(e.x>b.x0-9&&e.x<b.x1+9&&e.z>b.z0-9&&e.z<b.z1+9)return false;
+function hidden3(b){if(TF)return hzHid(b);const e=vC;if(e.x>b.x0-9&&e.x<b.x1+9&&e.z>b.z0-9&&e.z<b.z1+9)return false;
   for(const o of vNear){if(o===b)continue;if(segBox(e,b.x0,b.y1,b.z0,o)&&segBox(e,b.x1,b.y1,b.z0,o)&&segBox(e,b.x0,b.y1,b.z1,o)&&segBox(e,b.x1,b.y1,b.z1,o))return true}
   const nx=Math.max(1,Math.ceil((b.x1-b.x0)/20)),nz=Math.max(1,Math.ceil((b.z1-b.z0)/20));if(!hillHides(e,(b.x0+b.x1)/2,b.y1,(b.z0+b.z1)/2))return false;
   for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++)if(!hillHides(e,mix(b.x0,b.x1,i/nx),b.y1,mix(b.z0,b.z1,j/nz)))return false;return true}
 
 /* ---- malhas fixas: relevo, estradas, cidade ---- */
-function visInit(){for(const h of T)if(h>vTm)vTm=h;vTm+=3;scene.updateMatrixWorld();for(const m of scene.children){if(!m.isMesh||m.isInstancedMesh||!m.receiveShadow||BALL.includes(m))continue;const g=m.geometry;g.computeBoundingBox();const B=g.boundingBox.clone().applyMatrix4(m.matrixWorld);if(B.max.x-B.min.x>900)continue;vSt.push({m,x0:B.min.x,x1:B.max.x,z0:B.min.z,z1:B.max.z,y1:B.max.y,x:(B.min.x+B.max.x)/2,z:(B.min.z+B.max.z)/2,y:(B.min.y+B.max.y)/2,r:B.getSize(new THREE.Vector3()).length()/2,road:!!m.userData.road,lod:g.userData.lod})}}
+function visInit(){for(const h of T)if(h>vTm)vTm=h;vTm+=3;scene.updateMatrixWorld();for(const m of scene.children){if(!m.isMesh||m.isInstancedMesh||!m.receiveShadow||m.userData.tf||BALL.includes(m))continue;const g=m.geometry;g.computeBoundingBox();const B=g.boundingBox.clone().applyMatrix4(m.matrixWorld);if(B.max.x-B.min.x>900)continue;vSt.push({m,x0:B.min.x,x1:B.max.x,z0:B.min.z,z1:B.max.z,y1:B.max.y,x:(B.min.x+B.max.x)/2,z:(B.min.z+B.max.z)/2,y:(B.min.y+B.max.y)/2,r:B.getSize(new THREE.Vector3()).length()/2,road:!!m.userData.road,lod:g.userData.lod})}}
 
 function visFrame(){if(G.mode==='garage')return;const c=cam.position,q=S.q,on=VIS.on,N=VIS.n++;cam.updateMatrixWorld();vF.setFromProjectionMatrix(vM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));cam.getWorldDirection(vD);
   const jump=c.distanceToSquared(vL)>900;vC.set(c.x,c.y+1.5,c.z);const nk=Math.round(c.x/12)+'|'+Math.round(c.z/12);if(nk!==vNk){vNk=nk;vNear=BLD.filter(b=>Math.hypot((b.x0+b.x1)/2-c.x,(b.z0+b.z1)/2-c.z)<260).sort((a,b)=>Math.hypot(a.x0-c.x,a.z0-c.z)-Math.hypot(b.x0-c.x,b.z0-c.z)).slice(0,26)}
-  const A=vF.planes[0],B=vF.planes[1],out=(x,y,z,r)=>{const a=A.normal,b=B.normal;return a.x*x+a.y*y+a.z*z+A.constant<-r||b.x*x+b.y*y+b.z*z+B.constant<-r},dP=(x,z)=>Math.hypot(x-P.x,z-P.z);let occ=0;
+  const A=vF.planes[0],B=vF.planes[1],out=(x,y,z,r)=>{const a=A.normal,b=B.normal;return a.x*x+a.y*y+a.z*z+A.constant<-r||b.x*x+b.y*y+b.z*z+B.constant<-r},dP=(x,z)=>Math.hypot(x-P.x,z-P.z);let occ=0;if(TF)hzBuild(out);
   // malhas fixas: a cada 4 quadros refaz as escondidas; as visíveis, a cada 12
   for(let i=0;i<vSt.length;i++){const o=vSt[i],d=Math.hypot(o.x-c.x,o.z-c.z);let v=o.m.visible;if(!on||dP(o.x,o.z)<130+o.r)v=true;else if(o.road&&d-o.r>fogFar)v=false;else if(jump||(v?(N+i)%12===0:(N+i)%4===0))v=out(o.x,o.y,o.z,o.r+4)||!hidden3(o);o.m.visible=v;if(!v)occ++;
     if(o.lod){const e=d-o.r,k=!on||!VIS.lod?0:e>[620,850,1500][q]?2:e>[260,380,800][q]?1:0;if(o.m.geometry.index!==o.lod[k])o.m.geometry.index=o.lod[k]}}
@@ -52,6 +52,7 @@ function visFrame(){if(G.mode==='garage')return;const c=cam.position,q=S.q,on=VI
       for(const o of b.L){if(o.dead)continue;const e=Math.hypot(o.x-c.x,o.z-c.z);if(e>vPool.vis[o.t]*kq)continue;const sh=dP(o.x,o.z)<VSH;if(on&&!sh&&out(o.x,o.y+4,o.z,o.R+2.5))continue;
         const p=vPool[o.t];let l=!on||!VIS.lod||sh?0:e<R0*(o.l===0?1.06:1)?0:e<R1*(o.l<=1?1.06:1)?1:2;o.l=l;if(l>=p.length)l=p.length-1;p[l].instanceMatrix.array.set(o.mx,K[o.t][l]++*16);s['l'+l]++}}
     for(const t in K)vPool[t].forEach((m,l)=>{const n=K[t][l],I=m.instanceMatrix;m.count=n;m.visible=n>0;if(n){if(I.clearUpdateRanges){I.clearUpdateRanges();I.addUpdateRange(0,n*16)}else{I.updateRange.offset=0;I.updateRange.count=n*16}I.needsUpdate=true}})}
+  if(TF)occ+=tfVis(on,out,jump,N,q);
   // carros dos outros
   let low=0;const cars=G.race?G.race.riv:TR;for(let i=0;i<cars.length;i++){const o=cars[i];if(!o.on)continue;const d=Math.hypot(o.x-c.x,o.z-c.z),k=!on||!VIS.lod?0:d>150?2:d>(o.c.lv?40:46)?1:0;if(k)low++;o.c.lod(k);if(on&&d>70){if(jump||(N+i)%4===0)o.occ=hidden3({x0:o.x-2.7,x1:o.x+2.7,z0:o.z-2.7,z1:o.z+2.7,y1:o.y+1.9})}else o.occ=false;o.c.g.visible=!o.occ;if(o.occ)occ++}
   VIS.st.occ=occ;VIS.st.carLow=low}

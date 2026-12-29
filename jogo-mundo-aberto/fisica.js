@@ -11,7 +11,7 @@ const tyre=(a,B)=>Math.sin(1.4*Math.atan(B*a));
 const fr=v=>v-Math.floor(v),h21=(x,y)=>{let a=fr(x*123.34),b=fr(y*456.21);const d=a*(a+45.32)+b*(b+45.32);a+=d;b+=d;return fr(a*b)},vnJ=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return mix(mix(h21(i,j),h21(i+1,j),u),mix(h21(i,j+1),h21(i+1,j+1),u),v)};
 const puddle=(x,z)=>{const a=x*.075+4,b=z*.075+4;return sst(.5,.64,vnJ(a,b)*.55+vnJ(a*2.07+7,b*2.07+7)*.3+vnJ(a*4.3+3,b*4.3+3)*.15)};
 /* piso: mu = aderência, B = rapidez da resposta, vm = máxima, rr = arrasto, bump = trepidação */
-function surface(q,v){const w=WU.uWet.value,on=P.nr.d<.6;if(on&&!P.nr.road.dirt){const p=w>.05?puddle(P.x,P.z)*w:0,aq=p*sst(18,42,v);return{n:aq>.35?'Aquaplanagem':w>.15?'Asfalto molhado':'Asfalto',mu:(1-.13*w)*(1-.3*aq),B:15-2*w,vm:1,rr:aq*2.2,bump:.12,loose:0}}
+function surface(q,v){const w=WU.uWet.value,on=P.nr.d<EDGE;if(on&&!P.nr.road.dirt){const p=w>.05?puddle(P.x,P.z)*w:0,aq=p*sst(18,42,v);return{n:aq>.35?'Aquaplanagem':w>.15?'Asfalto molhado':'Asfalto',mu:(1-.13*w)*(1-.3*aq),B:15-2*w,vm:1,rr:aq*2.2,bump:.12,loose:0}}
   if(on)return{n:w>.3?'Lama':'Terra batida',mu:mix(.76,.96,q.off)*(1-.13*w),B:10.5,vm:mix(.82,.95,q.off),rr:.5+w*.8,bump:.55,loose:1};
   const b=biome(P.x,P.z);if(b.sand>.5)return{n:'Areia',mu:mix(.66,.82,q.off)*(1+.08*w),B:8.5,vm:mix(.56,.78,q.off),rr:mix(1.3,.6,q.off),bump:.5,loose:1};
   if(b.dry>.4)return{n:w>.3?'Barro':'Terra solta',mu:mix(.72,.9,q.off)*(1-.12*w),B:9.5,vm:mix(.62,.86,q.off),rr:.6,bump:.9,loose:1};

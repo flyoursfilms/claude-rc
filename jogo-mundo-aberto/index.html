@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rota Livre</title>
-<meta name="claude:search" content="Jogo de carro 3D em mundo aberto, no espírito de Forza Horizon e The Crew. O jogador dirige livre por uma ilha inspirada na Bahia, com cidade, praia, sertão, serra e mata, entra em corridas, radares, zonas de drift e rampas, ganha créditos e compra carros de um catálogo com 30 modelos do Brasil, 100 esportivos e carros de luxo e 5 de Stock Car. Na oficina dá para pintar, trocar rodas e aerofólio, instalar peças e fazer ajuste fino. Tem dia e noite, chuva, trânsito, mapa, rádio e controles de teclado e toque.">
+<meta name="claude:search" content="Jogo de carro 3D em mundo aberto, no espírito de Forza Horizon e The Crew, com dois mapas à escolha: uma ilha inspirada na Bahia e a cidade real de Teixeira de Freitas (BA), com ruas, bairros e a BR-101 em escala real. Tem corridas, radares, zonas de drift e rampas, 135 carros (nacionais, esportivos, de luxo e de Stock Car) e oficina para pintar, trocar peças e fazer ajuste fino. Traz dia e noite, chuva, trânsito, mapa com rotas, rádio, seis câmeras e controles de teclado e toque.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;900&display=swap">
 <style>
@@ -64,7 +64,7 @@ kbd{font:inherit;font-weight:700;background:#fff;color:var(--ink);padding:0 6px;
 
 /* telas */
 .scr{position:fixed;inset:0;z-index:10;overflow-y:auto;touch-action:pan-y}
-#title{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(5vh + var(--t)) calc(5vw + var(--r)) calc(5vh + var(--b)) calc(5vw + var(--l));background:linear-gradient(90deg,#12121cb0,#12121c00 62%)}
+#title{display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow-y:auto;padding:calc(5vh + var(--t)) calc(5vw + var(--r)) calc(5vh + var(--b)) calc(5vw + var(--l));background:linear-gradient(90deg,#12121cb0,#12121c00 62%)}
 #title div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 #title p{max-width:34ch;font-size:21px;font-weight:700;margin-top:26px;text-shadow:0 2px 10px #000}
 .side{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(460px,100%);background:#12121cf2;padding:calc(18px + var(--t)) calc(20px + var(--r)) calc(18px + var(--b)) 20px;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:12px}
@@ -92,6 +92,9 @@ select{font:inherit;font-weight:700;color:#fff;background:#2b2b3a;border:0;min-h
 .adj{display:block}.adj span{display:flex;justify-content:space-between}.adj input{width:100%;height:30px;accent-color:var(--pink);touch-action:pan-y;margin:0}
 #dyn{width:100%;aspect-ratio:760/260;background:#ffffff0a}#nums{display:grid;grid-template-columns:repeat(5,auto);gap:4px;font-size:15px;color:#c5c5d2}#nums b{display:block;color:#fff;font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
 #map{background:#0d3947;display:flex}
+.zoom{position:absolute;left:calc(12px + var(--l));top:calc(12px + var(--t));display:grid;gap:6px}.zoom button{width:48px;height:48px;font-size:28px;padding:0;background:#12121cd9;transform:none}#mcred{font-size:14px;margin-top:auto}#mcred:not([hidden])+#mx{margin-top:0!important}
+#rua{color:#fff}
+#cities{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}#cities legend{font-weight:700;font-size:20px;padding:0;margin-bottom:8px;text-shadow:0 2px 10px #000}#cities button{background:#12121cd9;text-align:left;padding:10px 16px;flex:0 1 270px;border-left:8px solid #ffffff40;line-height:1.15}#cities b{display:block;font-weight:900;font-size:22px}#cities button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--pink)}
 #mapc{flex:1;touch-action:none;display:block;height:100%;cursor:crosshair}
 #mapi{width:320px;background:var(--ink);padding:calc(20px + var(--t)) calc(20px + var(--r)) 20px 20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
 .box{position:absolute;inset:0;margin:auto;height:fit-content;max-height:96%;overflow-y:auto;width:min(480px,calc(100% - 28px));background:#12121cf2;padding:24px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--pink)}
@@ -100,15 +103,15 @@ select{font:inherit;font-weight:700;color:#fff;background:#2b2b3a;border:0;min-h
 #help{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px;font-size:16px}
 @media(max-width:480px){.seg{grid-template-columns:74px 1fr;gap:6px}.seg span{flex-wrap:wrap}.pad{gap:6px}#pl button{width:86px;height:104px}#pr{gap:7px}#pr button{width:80px}#pg button{width:86px}.top{gap:4px}.top button{padding:0 9px}}
 @media(max-width:700px){.side{top:auto;height:62%;width:100%}#map{flex-direction:column}#mapc{height:auto;flex:1 1 60%}#mapi{width:100%;padding-top:14px;flex:0 0 auto;max-height:42%}#garage{height:64%}#keys{display:none}#toast{max-width:86vw;width:max-content;top:calc(74px + var(--t))}}
-@media(max-height:480px){.side{gap:7px;padding-block:10px}h1{font-size:74px}#title p{margin-top:12px}}
+@media(max-height:480px){.side{gap:7px;padding-block:10px}h1{font-size:clamp(38px,15vh,60px)}h1 br{display:none}#title{gap:10px;padding-block:calc(3vh + var(--t)) calc(3vh + var(--b))}#title p{margin-top:6px;font-size:18px;max-width:none}#cities legend{font-size:17px;margin-bottom:5px}#cities button{padding:7px 14px;font-size:16px}#cities b{font-size:20px}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Mundo aberto em 3D"></canvas>
-<div id="load"><h1>Rota<br>Livre</h1><p id="lt">Montando a ilha</p><div><i></i></div></div>
+<div id="load"><h1>Rota <br>Livre</h1><p id="lt">Montando a ilha</p><div><i></i></div></div>
 
 <div id="hud" hidden>
-  <canvas id="mini" width="380" height="380"></canvas><div id="dest"></div>
+  <canvas id="mini" width="380" height="380"></canvas><div id="dest"><div id="rua"></div><div id="dst"></div></div>
   <canvas id="dial" width="440" height="400"></canvas>
   <div id="money"><b id="cash"></b><br><span id="lvl"></span><span id="lv"><i></i></span></div>
   <div id="race" hidden></div>
@@ -125,18 +128,18 @@ select{font:inherit;font-weight:700;color:#fff;background:#2b2b3a;border:0;min-h
   <div class="pad" id="pr"><button data-k="h">Drift</button><button data-k="n">Nitro</button><button data-k="d" class="ped">Freio</button><button data-k="u" class="ped" id="acc">Acelerar</button></div>
 </div>
 
-<main id="title" class="scr" hidden><div style="display:block"><h1>Rota<br>Livre</h1><p>Uma ilha inteira para dirigir: praia, centro, sertão, serra e mata.</p></div><div><button class="go" id="play">Dirigir</button><button class="sec" id="tset">Ajustes e controles</button></div></main>
+<main id="title" class="scr" hidden><div style="display:block"><h1>Rota <br>Livre</h1><p id="tp"></p></div><fieldset id="cities"><legend>Onde você quer dirigir?</legend></fieldset><div><button class="go" id="play">Dirigir</button><button class="sec" id="tset">Ajustes e controles</button></div></main>
 <section id="garage" class="side" hidden>
   <div class="row"><h2 id="gn"></h2><span id="gcl"></span><button class="sec x" id="gx">Fechar</button></div><p id="gi"></p>
   <nav id="gt" role="tablist" aria-label="Oficina"></nav>
   <div id="gc"></div>
   <button class="go" id="gb"></button>
 </section>
-<section id="map" class="scr" hidden><canvas id="mapc" aria-label="Mapa da ilha"></canvas><div id="mapi"><h2 id="mt">Mapa</h2><p id="md"></p><div class="row"><button class="go" id="mg" hidden>Viajar</button><button class="sec" id="mr" hidden>Traçar rota</button></div><button class="sec" id="mx" style="margin-top:auto">Voltar a dirigir</button></div></section>
+<section id="map" class="scr" hidden><canvas id="mapc" aria-label="Mapa da ilha"></canvas><div class="zoom"><button class="sec" id="zi" aria-label="Aproximar o mapa">+</button><button class="sec" id="zo" aria-label="Afastar o mapa">−</button></div><div id="mapi"><h2 id="mt">Mapa</h2><p id="md"></p><div class="row"><button class="go" id="mg" hidden>Viajar</button><button class="sec" id="mr" hidden>Traçar rota</button></div><p class="tip" id="mcred" hidden>Mapa: © colaboradores do OpenStreetMap, Overture Maps, Microsoft e Google Open Buildings. Relevo: Mapzen.</p><button class="sec" id="mx" style="margin-top:auto">Voltar a dirigir</button></div></section>
 <section id="pause" class="scr" hidden><div class="box"><h2>Pausa</h2><div id="segs"></div><div class="row"><button class="go" id="pc">Continuar</button><button class="sec" id="pf">Modo foto</button><button class="sec" id="pt">Voltar para a pista</button><button class="sec" id="pr2" hidden>Consertar o carro</button><button class="sec" id="pq" hidden>Desistir da corrida</button></div><div id="help"></div></div></section>
 <section id="result" class="scr" hidden><div class="box"><h2 id="rt"></h2><p id="rp"></p><ol id="rl"></ol><div class="row"><button class="go" id="rc">Continuar</button><button class="sec" id="ra">Correr de novo</button></div></div></section>
 <div id="photo" hidden style="position:fixed;left:0;right:0;bottom:calc(20px + var(--b));text-align:center;z-index:10"><button class="sec" id="fx">Sair do modo foto</button></div>
 <div id="toast" role="status"></div><div id="fade"></div>
-<script src="lib/three.min.js"></script><script src="grafico.js"></script><script src="mundo.js"></script><script src="carros.js"></script><script src="catalogo.js"></script><script src="carroceria.js"></script><script src="visao.js"></script><script src="som.js"></script><script src="fisica.js"></script><script src="cabine.js"></script><script src="oficina.js"></script><script src="jogo.js"></script>
+<script src="lib/three.min.js"></script><script src="cidades.js"></script><script src="base.js"></script><script src="grafico.js"></script><script src="mundo.js"></script><script src="carros.js"></script><script src="catalogo.js"></script><script src="carroceria.js"></script><script src="visao.js"></script><script src="som.js"></script><script src="fisica.js"></script><script src="cabine.js"></script><script src="oficina.js"></script><script src="jogo.js"></script>
 </body>
 </html>

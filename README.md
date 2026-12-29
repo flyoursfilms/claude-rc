@@ -28,6 +28,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |
 | `jogo-corrida/` | Jogo "Corrida na Orla": corrida arcade no navegador, com 30 carros, num arquivo só (`index.html`, é só abrir) |
+| `jogo-mundo-aberto/` | Jogo "Rota Livre": mundo aberto em 3D (three.js, incluído em `lib/`), com os mesmos 30 carros. `mundo.js` (ilha, estradas, céu), `carros.js` (modelos), `som.js`, `jogo.js` (física, corridas, telas). Abrir `index.html` |
 
 ## Renderizar o piloto
 

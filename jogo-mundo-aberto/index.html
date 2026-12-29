@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rota Livre</title>
+<meta name="claude:search" content="Jogo de carro 3D em mundo aberto, no espírito de Forza Horizon e The Crew. O jogador dirige livre por uma ilha inspirada na Bahia, com cidade, praia, sertão, serra e mata, entra em corridas, radares, zonas de drift e rampas, ganha créditos e compra e pinta 30 carros vendidos no Brasil. Tem dia e noite, trânsito, mapa, rádio e controles de teclado e toque.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#12121c;--pink:#ff3d6e;--sun:#ffc21a;--teal:#1cc7bd;--paper:#fff;
+--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#12121c}
+body{color:#fff;font:500 18px/1.3 "Saira Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,p{margin:0}
+h1{font-weight:900;font-size:clamp(64px,13vw,168px);line-height:.8;text-transform:uppercase;transform:skewX(-8deg);transform-origin:0 100%;text-shadow:0 6px 30px #0007}
+h2{font-weight:900;font-size:clamp(28px,4vw,46px);line-height:.95;text-transform:uppercase}
+.go{background:var(--pink);font-weight:900;font-size:24px;text-transform:uppercase;padding:10px 30px;transform:skewX(-8deg)}
+.go:hover{background:#ff5b85}.go:disabled{background:#4a4a5a;color:#b9b9c6;cursor:default}
+.sec{background:#ffffff1f;font-weight:700;padding:8px 18px;transform:skewX(-8deg)}.sec:hover{background:#ffffff38}
+#fade{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}#fade.on{opacity:1}
+#load{position:fixed;inset:0;z-index:40;background:var(--pink);display:flex;flex-direction:column;justify-content:flex-end;padding:6vw;gap:18px}
+#load div{height:10px;background:#0003}#load i{display:block;height:100%;width:4%;background:var(--sun)}
+
+/* placar */
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 5px #000a}
+#mini{position:absolute;left:calc(20px + var(--l));bottom:calc(20px + var(--b));width:clamp(120px,19vh,190px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #12121ccc}
+#dial{position:absolute;right:calc(16px + var(--r));bottom:calc(12px + var(--b));width:clamp(150px,27vh,250px);aspect-ratio:1.1}
+#money{position:absolute;right:calc(20px + var(--r));top:calc(16px + var(--t));text-align:right;font-weight:700;font-size:20px;line-height:1.15}
+#money b{font-weight:900;font-size:28px}
+#lv{display:block;width:130px;height:6px;background:#0007;margin:5px 0 0 auto}#lv i{display:block;height:100%;background:var(--teal)}
+#race{position:absolute;left:calc(20px + var(--l));top:calc(16px + var(--t));font-weight:700;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+#race b{font-weight:900;font-size:clamp(48px,8vh,76px);line-height:.9;color:var(--sun)}
+#chain{position:absolute;left:0;right:0;top:13%;text-align:center;font-weight:700}
+#chain b{display:block;font-weight:900;font-size:44px;line-height:1;color:var(--sun);font-variant-numeric:tabular-nums}
+#big{position:absolute;left:0;right:0;top:27%;text-align:center;font-weight:900;font-size:clamp(60px,14vw,170px);line-height:.85;text-transform:uppercase;transform:skewX(-8deg);text-shadow:0 5px 26px #0009}
+#toast{position:absolute;left:50%;top:calc(14px + var(--t));transform:translateX(-50%);background:var(--ink);padding:9px 22px;font-weight:700;text-align:center;max-width:min(520px,56vw);opacity:0;transition:opacity .25s;border-bottom:4px solid var(--sun)}
+#toast.on{opacity:1}
+#prompt{position:absolute;left:50%;bottom:calc(9% + var(--b));transform:translateX(-50%);background:var(--ink);padding:12px 20px;text-align:center;pointer-events:auto;min-width:min(330px,84vw);text-shadow:none}
+#prompt strong{display:block;font-weight:900;font-size:26px;text-transform:uppercase;line-height:1}
+#prompt button{margin-top:9px;font-size:19px;padding:6px 22px}
+#dest{position:absolute;left:calc(20px + var(--l));bottom:calc(30px + var(--b) + clamp(120px,19vh,190px));font-weight:700;color:#8fd0ff}
+#keys{position:absolute;left:calc(34px + var(--l) + clamp(120px,19vh,190px));bottom:calc(24px + var(--b));font-size:16px;line-height:1.35}
+kbd{font:inherit;font-weight:700;background:#fff;color:var(--ink);padding:0 6px;text-shadow:none;border-radius:3px}
+
+/* toque */
+.pad{position:fixed;bottom:calc(18px + var(--b));display:flex;gap:10px;z-index:4;align-items:flex-end}
+.pad button{width:72px;height:72px;border-radius:50%;background:#12121ca6;border:2px solid #ffffffb0;font-weight:700;font-size:15px;padding:0;touch-action:none}
+.pad button.on{background:var(--pink)}.pad svg,.top svg{width:32px;height:32px;fill:#fff;display:block;margin:auto;pointer-events:none}
+#pl{left:calc(14px + var(--l))}#pr{right:calc(14px + var(--r))}
+.top{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + var(--t));display:flex;gap:6px;z-index:4}
+.top button{background:#12121ca6;padding:0 12px;font-weight:700;font-size:15px}
+.tc #mini{bottom:auto;left:calc(14px + var(--l));top:calc(62px + var(--t));width:104px}
+.tc #dial{width:128px;bottom:calc(100px + var(--b))}.tc #keys{display:none}.tc #dest{bottom:auto;top:calc(172px + var(--t));left:calc(14px + var(--l))}
+.tc #race{left:calc(130px + var(--l));top:calc(60px + var(--t));font-size:17px}.tc #race b{font-size:40px}.tc #money{top:calc(60px + var(--t));right:calc(14px + var(--r));font-size:16px}.tc #money b{font-size:21px}.tc #lv{width:80px}
+.tc #toast{top:calc(200px + var(--t));max-width:86vw;width:max-content}.tc #prompt{bottom:calc(220px + var(--b))}.tc #chain{top:30%}
+
+/* telas */
+.scr{position:fixed;inset:0;z-index:10;overflow-y:auto;touch-action:pan-y}
+#title{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:calc(5vh + var(--t)) calc(5vw + var(--r)) calc(5vh + var(--b)) calc(5vw + var(--l));background:linear-gradient(90deg,#12121cb0,#12121c00 62%)}
+#title div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#title p{max-width:34ch;font-size:21px;font-weight:700;margin-top:26px;text-shadow:0 2px 10px #000}
+.side{position:fixed;z-index:10;right:0;top:0;bottom:0;width:min(430px,100%);background:#12121cf2;padding:calc(18px + var(--t)) calc(20px + var(--r)) calc(18px + var(--b)) 20px;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}.row .x{flex:0 0 auto;margin-left:auto}
+#gn{flex:1 1 0;font-size:36px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:4px;overflow-y:auto;flex:1 1 170px;min-height:140px;touch-action:pan-y}
+#list button{display:flex;justify-content:space-between;gap:6px;align-items:center;text-align:left;background:#ffffff12;padding:5px 10px;line-height:1.05;font-weight:700}
+#list button small{font-size:14px;font-weight:500;color:#c5c5d2;white-space:nowrap}#list button.own small{color:var(--teal)}
+#list button[aria-pressed=true]{background:#fff;color:var(--ink)}#list button[aria-pressed=true] small{color:#444}
+#stats div{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;line-height:1.35}#stats i{height:8px;background:#ffffff22;display:block}#stats i::after{content:"";display:block;height:100%;width:var(--v);background:var(--teal)}
+#paints{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}#paints button{min-height:36px;background:var(--c);border:2px solid #ffffff40}#paints button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--pink)}
+#map{background:#0d3947;display:flex}
+#mapc{flex:1;touch-action:none;display:block;height:100%;cursor:crosshair}
+#mapi{width:320px;background:var(--ink);padding:calc(20px + var(--t)) calc(20px + var(--r)) 20px 20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.box{position:absolute;inset:0;margin:auto;height:fit-content;max-height:96%;overflow-y:auto;width:min(480px,calc(100% - 28px));background:#12121cf2;padding:24px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--pink)}
+.box ol{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}.box li{display:grid;grid-template-columns:38px 1fr auto;padding:4px 10px}.box li.me{background:var(--sun);color:var(--ink);font-weight:700}
+.seg{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}.seg span{display:flex;gap:4px}.seg button{flex:1;background:#ffffff14;font-weight:700;padding:4px}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#help{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px;font-size:16px}
+@media(max-width:480px){.pad{gap:6px}.pad button{width:62px;height:62px}}
+@media(max-width:700px){.side{top:auto;height:62%;width:100%}#map{flex-direction:column}#mapc{height:auto;flex:1 1 60%}#mapi{width:100%;padding-top:14px;flex:0 0 auto;max-height:42%}#paints{grid-template-columns:repeat(6,1fr)}#keys{display:none}#toast{max-width:86vw;width:max-content;top:calc(74px + var(--t))}}
+@media(max-height:480px){.side{gap:7px;padding-block:10px}h1{font-size:74px}#title p{margin-top:12px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Mundo aberto em 3D"></canvas>
+<div id="load"><h1>Rota<br>Livre</h1><p id="lt">Montando a ilha</p><div><i></i></div></div>
+
+<div id="hud" hidden>
+  <canvas id="mini" width="380" height="380"></canvas><div id="dest"></div>
+  <canvas id="dial" width="440" height="400"></canvas>
+  <div id="money"><b id="cash"></b><br><span id="lvl"></span><span id="lv"><i></i></span></div>
+  <div id="race" hidden></div>
+  <div id="chain" hidden><span></span><b></b></div>
+  <div id="big" role="status"></div><div id="toast" role="status"></div>
+  <div id="prompt" hidden><strong></strong><span></span><br><button class="go"></button></div>
+  <div id="keys"><kbd>M</kbd> mapa <kbd>G</kbd> garagem <kbd>R</kbd> voltar no tempo<br><kbd>C</kbd> câmera <kbd>N</kbd> rádio <kbd>P</kbd> ajuda</div>
+</div>
+<div id="touch" hidden>
+  <div class="top"><button data-a="map">Mapa</button><button data-a="garage">Garagem</button><button data-k="rw">Voltar</button><button data-a="pause">Pausa</button></div>
+  <div class="pad" id="pl"><button data-k="l" aria-label="Esquerda"><svg viewBox="0 0 24 24"><path d="M16 3 5 12l11 9z"/></svg></button><button data-k="r" aria-label="Direita"><svg viewBox="0 0 24 24"><path d="m8 3 11 9L8 21z"/></svg></button></div>
+  <div class="pad" id="pr"><button data-k="h">Drift</button><button data-k="d">Freio</button><button data-k="n">Nitro</button></div>
+</div>
+
+<main id="title" class="scr" hidden><div style="display:block"><h1>Rota<br>Livre</h1><p>Uma ilha inteira para dirigir: praia, centro, sertão, serra e mata.</p></div><div><button class="go" id="play">Dirigir</button><button class="sec" id="tset">Ajustes e controles</button></div></main>
+<section id="garage" class="side" hidden>
+  <div class="row"><h2 id="gn"></h2><button class="sec x" id="gx">Fechar</button></div><p id="gi"></p>
+  <div id="stats"></div><div id="paints" role="group" aria-label="Cor"></div>
+  <div class="row"><button class="go" id="gb"></button><button class="sec" id="gu"></button></div>
+  <div id="list"></div>
+</section>
+<section id="map" class="scr" hidden><canvas id="mapc" aria-label="Mapa da ilha"></canvas><div id="mapi"><h2 id="mt">Mapa</h2><p id="md"></p><div class="row"><button class="go" id="mg" hidden>Viajar</button><button class="sec" id="mr" hidden>Traçar rota</button></div><button class="sec" id="mx" style="margin-top:auto">Voltar a dirigir</button></div></section>
+<section id="pause" class="scr" hidden><div class="box"><h2>Pausa</h2><div id="segs"></div><div class="row"><button class="go" id="pc">Continuar</button><button class="sec" id="pf">Modo foto</button><button class="sec" id="pt">Voltar para a pista</button><button class="sec" id="pq" hidden>Desistir da corrida</button></div><div id="help"></div></div></section>
+<section id="result" class="scr" hidden><div class="box"><h2 id="rt"></h2><p id="rp"></p><ol id="rl"></ol><div class="row"><button class="go" id="rc">Continuar</button><button class="sec" id="ra">Correr de novo</button></div></div></section>
+<div id="photo" hidden style="position:fixed;left:0;right:0;bottom:calc(20px + var(--b));text-align:center;z-index:10"><button class="sec" id="fx">Sair do modo foto</button></div>
+<div id="fade"></div>
+<script src="lib/three.min.js"></script><script src="mundo.js"></script><script src="carros.js"></script><script src="som.js"></script><script src="jogo.js"></script>
+</body>
+</html>

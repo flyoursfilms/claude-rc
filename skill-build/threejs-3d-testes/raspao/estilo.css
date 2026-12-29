@@ -1,0 +1,42 @@
+@font-face { font-family: 'Saira Stencil One'; src: url(fontes/saira-stencil-one-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Saira; src: url(fontes/saira-semi-condensed-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Saira; src: url(fontes/saira-semi-condensed-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { color-scheme: dark; --gelo: #e4eeea; --nave: #e8502f; --noite: #0a1a1c; --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--noite); overscroll-behavior: none; }
+body { font: 500 17px/1.4 Saira, system-ui, sans-serif; color: var(--gelo); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+canvas, #toque { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+h1, h2 { font-family: 'Saira Stencil One', Impact, sans-serif; font-weight: 400; line-height: .9; }
+button { font: inherit; color: inherit; background: none; border: 0; min-height: 44px; min-width: 44px; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--gelo); outline-offset: 3px; }
+
+#manche { position: absolute; width: 124px; height: 124px; margin: -62px; border-radius: 50%; border: 2px solid #e4eeea59; opacity: 0; transition: opacity .15s; }
+#manche.vivo { opacity: 1; } #manche i { position: absolute; inset: 37px; border-radius: 50%; background: #e4eeeabf; transform: translate(var(--x, 0), var(--y, 0)); }
+
+#painel { position: fixed; inset: calc(14px + var(--t)) calc(16px + var(--r)) calc(16px + var(--b)) calc(16px + var(--l)); pointer-events: none; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px #0a1a1ccc; }
+#painel > * { position: absolute; }
+#rota { left: 0; right: 64px; top: 10px; height: 4px; max-width: 460px; background: #e4eeea40; } #rota i { position: absolute; inset: 0; background: var(--gelo); transform-origin: 0 0; scale: var(--k, 0) 1; }
+#rota b { position: absolute; right: -5px; top: -5px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--gelo); background: var(--noite); }
+#falta { left: 0; top: 22px; font-weight: 700; font-size: 20px; }
+#casco { left: 0; top: 54px; display: flex; gap: 5px; } #casco i { width: 22px; height: 9px; background: var(--nave); transform: skewX(-24deg); transition: opacity .2s; } #casco i.foi { opacity: .22; background: var(--gelo); }
+#pausar { right: -10px; top: -10px; width: 52px; height: 52px; pointer-events: auto; display: flex; gap: 6px; align-items: center; justify-content: center; } #pausar i { width: 5px; height: 20px; background: currentColor; }
+#recado { left: 0; right: 0; top: 20%; text-align: center; font: 400 clamp(26px, 7vw, 46px)/1 'Saira Stencil One', Impact, sans-serif; opacity: 0; transition: opacity .3s; } #recado.vivo { opacity: 1; transition-duration: .05s; }
+#impulso { right: 6px; bottom: 6px; width: 108px; height: 108px; border-radius: 50%; pointer-events: auto; touch-action: none; display: grid; place-items: center; font-weight: 700; font-size: 17px; text-shadow: none;
+  background: radial-gradient(circle, #0a1a1ce6 57%, #0000 58%), conic-gradient(var(--nave) calc(var(--e, 0) * 1turn), #e4eeea33 0); }
+#impulso.pronto { background: var(--nave); color: #fff; } #impulso.vivo { transform: scale(.94); }
+
+.folha { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; overflow-y: auto; padding: calc(24px + var(--t)) calc(24px + var(--r)) calc(24px + var(--b)) calc(clamp(24px, 7vw, 96px) + var(--l)); background: linear-gradient(90deg, #0a1a1cd9 0, #0a1a1c8c 36%, #0a1a1c00 70%); }
+.folha > * { max-width: 24em; } .folha > :first-child { margin-top: auto; max-width: none; } .folha > :last-child { margin-bottom: auto; }
+.folha h1 { font-size: clamp(76px, 15vw, 176px); margin-left: -.04em; } .folha h2 { font-size: clamp(44px, 9vw, 84px); }
+.principal { background: var(--nave); color: #fff; font: 400 25px/1 'Saira Stencil One', Impact, sans-serif; padding: 17px 38px 16px; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.principal:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--gelo); } .principal:active { transform: scale(.97); } @media (hover: hover) { .principal:hover { background: #f4633f; } }
+.folha button:not(.principal) { text-decoration: underline; text-underline-offset: 5px; padding: 0; }
+.ajuda { font-size: 16px; opacity: .9; } .toc { display: none; } @media (pointer: coarse) { .toc { display: inline; } .tec { display: none; } }
+fieldset { border: 0; padding: 0; } legend { padding: 0; font-size: 15px; } #niveis { display: flex; gap: 20px; } #niveis button[aria-pressed=false] { text-decoration: none; opacity: .7; }
+#carga { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; background: var(--noite); } #carga h1 { font-size: clamp(60px, 13vw, 120px); }
+#carga i { width: 220px; height: 4px; background: linear-gradient(90deg, var(--nave) calc(var(--n, 0) * 100%), #e4eeea33 0); }
+#aviso { position: fixed; left: 50%; bottom: calc(24px + var(--b)); translate: -50% 0; width: max-content; max-width: 88vw; background: var(--gelo); color: var(--noite); padding: 14px 20px; }
+@media (orientation: portrait) { .folha { background: linear-gradient(0deg, #0a1a1cf2 0, #0a1a1cbf 44%, #0a1a1c00 80%); } .folha > :last-child { margin-bottom: 5vh; } .folha h1 { font-size: 25vw; } }
+@media (max-height: 480px) { .folha { gap: 10px; } .folha h1 { font-size: 72px; } .folha h2 { font-size: 40px; } .principal { font-size: 21px; padding: 13px 30px 12px; } #impulso { width: 92px; height: 92px; font-size: 15px; } #recado { top: 27%; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

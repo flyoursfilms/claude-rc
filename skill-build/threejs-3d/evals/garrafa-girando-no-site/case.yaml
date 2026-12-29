@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: garrafa-girando-no-site
+expected_outcome: |
+  Uma página que rola, com a garrafa em 3D no topo: de lado o dedo gira a garrafa, para cima a página rola. Três cores, rótulo legível, números de exemplo identificados como exemplo.

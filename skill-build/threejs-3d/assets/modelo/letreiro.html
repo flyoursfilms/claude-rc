@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Luz, câmera, ação</title>
+<meta name="claude:search" content="Abertura em letras 3D para vídeo vertical: LUZ acende as lâmpadas, CÂMERA puxa o foco e AÇÃO entra batendo. Seis segundos; um toque repete.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html, body { height: 100%; margin: 0; overflow: hidden; background: #140806; color: #f7e9cf; font: 18px/1.4 system-ui, sans-serif; } [hidden] { display: none !important; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#carga { position: fixed; inset: 0; display: grid; place-content: center; background: #140806; } #aviso { position: fixed; inset: auto 6vw 24px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.js" } }</script>
+</head>
+<body>
+<canvas id="tela" aria-label="Letreiro 3D: Luz, câmera, ação. Toque para repetir."></canvas>
+<div id="carga"><p>Acendendo</p></div><div id="aviso" role="alert" hidden></div>
+<script type="module" src="letreiro.js"></script>
+</body>
+</html>

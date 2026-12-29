@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Raspão</title>
+<meta name="claude:search" content="Jogo 3D de nave: atravesse um anel de gelo desviando das pedras. Passar raspando carrega o impulso, que quebra o que estiver na frente. Toque ou teclado, partida de dois minutos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.js" } }</script>
+</head>
+<body>
+<canvas id="tela" aria-label="Nave atravessando um anel de gelo"></canvas>
+<div id="toque"><div id="manche"><i></i></div></div>
+
+<div id="painel" hidden>
+  <div id="rota"><i></i><b></b></div>
+  <p id="falta"></p>
+  <p id="casco" role="img"><i></i><i></i><i></i></p>
+  <button id="pausar" data-acao="pausa" aria-label="Pausar"><i></i><i></i></button>
+  <p id="recado" role="status"></p>
+  <button id="impulso" data-acao="acao" aria-label="Impulso"><span>Impulso</span></button>
+</div>
+
+<main id="abertura" class="folha" hidden>
+  <h1>Raspão</h1>
+  <p>Seis quilômetros de gelo entre você e a estação. Passe raspando nas pedras: é o susto que carrega o impulso.</p>
+  <button class="principal" id="partir">Partir</button>
+  <p class="ajuda"><span class="tec">Setas ou WASD para desviar. Espaço solta o impulso.</span><span class="toc">Arraste o dedo para desviar. O botão da direita solta o impulso.</span></p>
+</main>
+
+<section id="menu" class="folha" hidden>
+  <h2 id="menu-titulo">Pausa</h2>
+  <p id="menu-texto"></p>
+  <button class="principal" id="continuar">Continuar</button>
+  <button id="recomecar">Jogar de novo</button>
+  <fieldset><legend>Qualidade</legend><div id="niveis"></div></fieldset>
+  <button id="mudo" aria-pressed="false">Som ligado</button>
+</section>
+
+<div id="carga"><h1>Raspão</h1><i></i><p>Abrindo</p></div>
+<div id="aviso" role="alert" hidden></div>
+<script type="module" src="cena.js"></script>
+</body>
+</html>

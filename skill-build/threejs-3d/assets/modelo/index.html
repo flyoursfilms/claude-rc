@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Térmica</title>
+<meta name="claude:search" content="Jogo 3D de voo livre: pilote uma asa-delta sobre uma chapada, ganhe altura nas térmicas marcadas pelos urubus e passe por doze argolas antes de pousar. Teclado ou toque.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.js" } }</script>
+</head>
+<body>
+<canvas id="tela" aria-label="Voo de asa-delta sobre a chapada"></canvas>
+
+<div id="toque"><div id="manche"><i></i></div></div>
+
+<div id="painel" hidden>
+  <p class="argolas"><b id="n-argolas">0</b><span>de 12 argolas</span></p>
+  <p class="tempo" id="tempo">0:00</p>
+  <button id="pausar" data-acao="pausa" aria-label="Pausar"><i></i><i></i></button>
+  <dl>
+    <div><dt>Altura</dt><dd><b id="altura">0</b> m</dd></div>
+    <div><dt>Velocidade</dt><dd><b id="velocidade">0</b> km/h</dd></div>
+    <div id="vario"><dt>Subida</dt><dd><b id="subida">0,0</b> m/s</dd></div>
+  </dl>
+  <div id="alvo"><i></i><span></span></div>
+  <p id="recado" role="status"></p>
+</div>
+
+<main id="abertura" class="folha" hidden>
+  <h1>Térmica</h1>
+  <p>Doze argolas, uma asa-delta e nenhum motor. Mergulhe para ganhar velocidade e siga os urubus: eles sabem onde o ar sobe.</p>
+  <button class="principal" id="voar">Voar</button>
+  <p class="ajuda"><span class="tec">Setas ou WASD para guiar. P pausa.</span><span class="toc">Arraste o dedo em qualquer lugar para guiar.</span></p>
+</main>
+
+<section id="menu" class="folha" hidden>
+  <h2 id="menu-titulo">Pausa</h2>
+  <p id="menu-texto"></p>
+  <button class="principal" id="continuar">Continuar</button>
+  <button id="recomecar">Recomeçar</button>
+  <fieldset><legend>Qualidade</legend><div id="niveis"></div></fieldset>
+  <button id="mudo" aria-pressed="false">Som ligado</button>
+</section>
+
+<div id="carga"><h1>Térmica</h1><p>Abrindo</p><i></i></div>
+<div id="aviso" role="alert" hidden></div>
+<script type="module" src="jogo.js"></script>
+</body>
+</html>

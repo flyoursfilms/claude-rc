@@ -9,7 +9,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `piloto-brasas/video-h/` | Versão horizontal (1920×1080) dos mesmos três estilos |
 | `baiano-cristao-reel/`, `baiano-cristao-reel-2/` | Primeiros Reels em Remotion |
 | `reel-v1/` a `reel-v6/` | Lote de 6 Reels em Remotion |
-| `skill-build/` | Skills `baiano-cristao-reel` (edita vídeo ou áudio enviado; `skill-test/` é o teste dela) e `baiano-cristao-luz-de-brasa` (cria e valida vídeo do zero no estilo A) |
+| `skill-build/` | Skills `baiano-cristao-reel` (edita vídeo ou áudio enviado; `skill-test/` é o teste dela), `baiano-cristao-luz-de-brasa` (cria e valida vídeo do zero no estilo A) e `threejs-3d` (jogo, produto, nome e vídeo em 3D com three.js: modelo pronto, peças e testes). `threejs-3d-testes/` tem os três projetos feitos para prová-la: jogo de nave, garrafa térmica num site e a abertura de Reel com o nome da página; `montar.sh` junta cada um com a biblioteca |
 | `torre-de-babel/`, `entrega-torre-de-babel/` | Vídeo vertical da Torre de Babel no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/01-sete-dias/`, `entrega-sete-dias/` | Série Gênesis, vídeo 1 (Os 7 dias da criação) no estilo A: código, trilha, capa e legenda |
 | `serie-genesis/02-adao-e-eva/`, `entrega-adao-e-eva/` | Série Gênesis, vídeo 2 (O pecado de Adão e Eva) no estilo A. Os desenhos novos estão em `video/src/eden.js`; o motor vem do vídeo 1 |

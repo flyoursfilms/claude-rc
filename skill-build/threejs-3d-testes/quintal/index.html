@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Garrafa térmica Quintal</title>
+<meta name="claude:search" content="Página de produto com uma garrafa térmica em 3D que gira com o dedo, troca de cor e abre soltando vapor. A página rola normalmente. Produto de exemplo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.js" } }</script>
+</head>
+<body>
+<header id="topo">
+  <canvas id="tela" tabindex="0" role="img" aria-label="Garrafa térmica em 3D. Arraste para os lados, ou use as setas, para girar."></canvas>
+  <div class="texto">
+    <h1>Café quente até de noite</h1>
+    <p>Quintal é uma garrafa térmica de um litro, em aço esmaltado. A tampa vira xícara.</p>
+  </div>
+  <div class="acoes">
+    <div id="cores" role="group" aria-label="Cor do esmalte"></div>
+    <button id="abrir" aria-pressed="false">Abrir a garrafa</button>
+  </div>
+  <div id="carga"><p>Abrindo</p></div>
+</header>
+
+<main>
+  <section class="calor">
+    <h2>Seis horas depois, ainda sai fumaça</h2>
+    <div class="barras" id="barras"></div>
+    <p>Café passado às 6 da manhã, a 92 °C, com a garrafa aquecida antes com água quente.</p>
+  </section>
+  <section class="medidas">
+    <h2>Do tamanho da mesa do café</h2>
+    <dl><div><dt>Altura</dt><dd>31 cm</dd></div><div><dt>Largura com a alça</dt><dd>17 cm</dd></div><div><dt>Cabe</dt><dd>1 litro</dd></div><div><dt>Vazia, pesa</dt><dd>720 g</dd></div></dl>
+  </section>
+</main>
+<footer><p>Produto e números de exemplo.</p></footer>
+<div id="aviso" role="alert" hidden></div>
+<script type="module" src="cena.js"></script>
+</body>
+</html>

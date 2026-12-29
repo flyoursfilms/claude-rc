@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Orla 50</title>
+<meta name="claude:search" content="Vitrine 3D de uma lente de cinema de 50 mm: gire com o dedo ou o mouse, troque a cor e abra a lente para ver o anel de foco, a íris e os vidros por dentro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face { font-family: 'Barlow Condensed'; src: url(fontes/barlow-condensed-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Barlow Condensed'; src: url(fontes/barlow-condensed-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+:root { --tinta: #26211b; --fundo: #cfc7b8; --t: env(safe-area-inset-top, 0px); --b: env(safe-area-inset-bottom, 0px); --l: env(safe-area-inset-left, 0px); --r: env(safe-area-inset-right, 0px); }
+* { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--fundo); }
+body { font: 500 19px/1.35 'Barlow Condensed', sans-serif; color: var(--tinta); -webkit-tap-highlight-color: transparent; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } canvas:active { cursor: grabbing; }
+main { position: fixed; left: calc(clamp(20px, 6vw, 88px) + var(--l)); top: 50%; translate: 0 -50%; width: min(23em, 84vw); pointer-events: none; display: grid; gap: 18px; justify-items: start; }
+main > * { pointer-events: auto; } h1, h1 + p { pointer-events: none; }
+h1 { font-size: clamp(72px, 11vw, 148px); line-height: .82; font-weight: 600; letter-spacing: -.02em; }
+button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; min-height: 44px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+#abrir { background: var(--tinta); color: #f4eee2; padding: 0 26px; min-height: 52px; font-size: 21px; border-radius: 4px; min-width: 9em; }
+#cores { display: flex; gap: 6px; margin-left: -8px; } #cores button { display: grid; justify-items: center; gap: 5px; width: 66px; padding: 6px 0; font-size: 16px; }
+#cores i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--fundo), 0 0 0 5px transparent; transition: box-shadow .2s; } #cores [aria-pressed=true] i { box-shadow: 0 0 0 3px var(--fundo), 0 0 0 5px var(--tinta); }
+.nota { position: fixed; left: 0; top: 0; width: 10.5em; font-size: 17px; line-height: 1.2; pointer-events: none; opacity: 0; transition: opacity .35s; } .nota.vivo { opacity: 1; } .nota b { display: block; font-weight: 600; font-size: 19px; }
+.nota::before { content: ''; position: absolute; right: calc(100% + 8px); top: .6em; width: 42px; height: 1.5px; background: currentColor; }
+#carga { position: fixed; inset: 0; background: var(--fundo); display: grid; place-content: center; gap: 12px; text-align: center; } #carga i { width: 180px; height: 3px; background: linear-gradient(90deg, var(--tinta) calc(var(--n, 0) * 100%), #26211b30 0); }
+#aviso { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; max-width: 88vw; background: var(--tinta); color: #f4eee2; padding: 14px 20px; }
+@media (orientation: portrait) { main { top: auto; bottom: calc(22px + var(--b)); translate: 0 0; left: calc(22px + var(--l)); gap: 12px; } main p { max-width: 20em; } .nota::before { width: 22px; } }
+@media (max-width: 860px) { .nota { width: max-content; } .nota span { display: none; } }
+@media (max-height: 480px) { main { gap: 9px; width: 17em; } h1 { font-size: 58px; } body { font-size: 17px; } #abrir { min-height: 44px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.js" } }</script>
+</head>
+<body>
+<canvas id="tela" aria-label="Lente Orla 50 em 3D. Arraste para girar."></canvas>
+<main>
+  <h1>Orla 50</h1>
+  <p>Lente de cinema, 50 mm, T1.5. Anel de foco com dentes, íris de onze lâminas e vidro que segura o flare. Arraste para girar.</p>
+  <div id="cores" role="group" aria-label="Cor do anel"></div>
+  <button id="abrir" aria-pressed="false">Abrir a lente</button>
+</main>
+<div id="carga"><p>Montando a lente</p><i></i></div>
+<div id="aviso" role="alert" hidden></div>
+<script type="module" src="vitrine.js"></script>
+</body>
+</html>

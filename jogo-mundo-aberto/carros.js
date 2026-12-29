@@ -1,4 +1,4 @@
-/* Rota Livre: 30 carros em 3D, gerados por medidas e estilo. Frente = +z. */
+/* Rota Livre: os 30 carros do Brasil, as pinturas e as peças comuns. Frente = +z. O resto do catálogo está em catalogo.js. */
 /* nome, letreiro, carroceria, comprimento, largura, altura (m), lanterna, farol, [máxima km/h e 0 a 100 s aproximados, para equilibrar o jogo] */
 const CARS=[
  ['Fiat Strada','STRADA','pick',4.47,1.73,1.59,'vert','duo',175,11],['Volkswagen Polo','POLO','hatch',4.07,1.75,1.47,'duo','slim',192,10],['Volkswagen T-Cross','T-CROSS','suv',4.22,1.76,1.57,'bar','duo',190,10.4],
@@ -27,7 +27,7 @@ function split(g,m=.27){g=g.index?g.toNonIndexed():g;const P=g.attributes.positi
 function side(shape,w,bev,sz){const g=new THREE.ExtrudeGeometry(shape,{depth:w-bev*2,bevelEnabled:true,bevelThickness:bev,bevelSize:sz,bevelOffset:-sz,bevelSegments:4,curveSegments:14});g.translate(0,0,-(w-bev*2)/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getZ(i);p.setX(i,-b);p.setZ(i,a)}return split(g)}
 const GEO={};
 function carGeo(m){
-  if(GEO[m.i])return GEO[m.i];
+  if(GEO[m.i])return GEO[m.i];if(m.body!=='pick')return GEO[m.i]=loft(m);
   const{L,W,H,body}=m,pk=body==='pick',su=body==='suv',co=body==='coupe',se=body==='sedan',tall=pk||su||co;
   const wr=pk?.37:tall?.345:.315,gc=pk?.27:tall?.23:.17,f=L/2,r=-L/2,za=f-L*.195,zb=r+L*(pk?.225:.19),yb=H*(pk?.6:.615),yh=yb-(tall?.07:.1),zw=f-L*(pk?.25:.262),R=wr+.065;
   const dz=pk?zw-L*.36:se?r+L*.125:co?r+.24:r+.13; // fim da cabine na linha de cintura
@@ -62,14 +62,12 @@ function carGeo(m){
   const tz=y=>y<gc+.36?mix(r+.03,r,clamp((y-gc-.12)/.24,0,1)):pk?r+(y>yb-.07?.02:0):r+.035*((y-gc-.36)/(yb-.09-gc-.36))**2,fz=y=>y<gc+.3?mix(f-.03,f,clamp((y-gc-.1)/.2,0,1)):f-.1*sst(gc+.42,yh-.04,y)**1.6;
   const decal=(zf,a,b,sg)=>{const g=new THREE.PlaneGeometry(W*.93,b-a,14,8),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i)*sg,y=P.getY(i)+(a+b)/2,z0=zf(y),e=Math.max(0,Math.abs(x)-W*.375)/(W*.09);P.setXYZ(i,df(x,y,z0),y,z0+sg*(.012-.07*e*e))}g.computeVertexNormals();return g};
   const rear=decal(tz,gc+.12,yb-.03,-1),front=decal(fz,gc+.1,yh-.03,1);
-  // roda
-  const w=[];const ti=Cyl(wr,wr,.21,26).rotateZ(Math.PI/2),rm=Cyl(wr*.69,wr*.69,.216,22).rotateZ(Math.PI/2);w.push([ti,'#121215'],[rm,'#1d1e22']);const ns=[5,6,7,10][m.i%4];for(let i=0;i<ns;i++)for(const sd of[1,-1])w.push([Box(.02,wr*.62,ns>7?.028:.055),m.i%3===2?'#4a4d54':'#c3c8ce',M4(sd*.112,0,0,i/ns*TAU).multiply(M4(0,wr*.34,0))]);for(const sd of[1,-1])w.push([new THREE.TorusGeometry(wr*.67,.014,5,24).rotateY(Math.PI/2),m.i%3===2?'#4a4d54':'#c3c8ce',M4(sd*.108,0,0)],[Cyl(.05,.05,.02,10).rotateZ(Math.PI/2),'#8d939b',M4(sd*.118,0,0)]);
-  return GEO[m.i]={body:crease(G),cab:crease(C),glass:V,trim:merge(K),rear,front,wheel:merge(w),wr,za,zb,wx:W/2-.13,yb,r,gc}}
+  return GEO[m.i]={body:crease(G),cab:crease(C),glass:V,trim:merge(K),rear,front,wr,za,zb,wx:W/2-.13,yb,r,f,gc,tz:pk||se?r+.14:ze-.02,ty:pk||se?yb+.03:yr+.03,cowl:zw,door:[zw-.12,mix(zw,dz,.52)],hy:yh+.05,ex:gc+.05}}
 
 /* desenho das lanternas: lit=true só o que acende */
 const DEC={};
 function decals(m){
-  if(DEC[m.i])return DEC[m.i];const N=512,hh=256,LM='#e0131f',LB='#ff5547',DK='#141419';
+  if(DEC[m.i])return DEC[m.i];if(m.i>=30)return DEC[m.i]=decals2(m);const N=512,hh=256,LM='#e0131f',LB='#ff5547',DK='#141419';
   const rear=(g,lit)=>{const X=256,mir=f=>{f(1);f(-1)},P=(c,a)=>{g.fillStyle=c;g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()},R=(c,x,y,w,h,r=4)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
     if(!lit){g.strokeStyle='#0007';g.lineWidth=3;if(m.body==='pick')g.strokeRect(82,16,348,128);else{g.beginPath();g.moveTo(96,0);g.lineTo(108,150);g.lineTo(404,150);g.lineTo(416,0);g.stroke()}g.fillStyle='#0002';g.fillRect(0,166,N,3);
       mir(q=>R('#8f0f18',X+q*196-26,206,52,10,4))}
@@ -98,15 +96,3 @@ function decals(m){
     if(!lit)mir(q=>R('#d9dee6',X+q*206-22,146,44,12,4))};
   const mk=f=>{const o={an:8};const a=canvasTex(N,hh,g=>f(g,false),o),b=canvasTex(N,hh,g=>{g.fillStyle='#000';g.fillRect(0,0,N,hh);f(g,true)},o);return[a,b]};return DEC[m.i]={rear:mk(rear),front:mk(front)}}
 
-const glassM=new THREE.MeshStandardMaterial({color:'#0b1218',roughness:.06,metalness:.55,envMapIntensity:1.5,side:THREE.DoubleSide}),trimM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72}),wheelM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.35});
-const PM=PAINT.map(p=>new THREE.MeshPhysicalMaterial({color:p[1],roughness:.34,metalness:.32,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.15}));
-const blob=canvasTex(64,64,g=>{const q=g.createRadialGradient(32,32,4,32,32,31);q.addColorStop(0,'#000c');q.addColorStop(.6,'#0008');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,64,64)}),blobM=new THREE.MeshBasicMaterial({map:blob,transparent:true,depthWrite:false,opacity:.6,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-40});
-/* monta um carro; brake/head são materiais próprios para acender */
-function makeCar(i,p){const m=CARS[i],G=carGeo(m),T2=decals(m),g=new THREE.Group(),b=new THREE.Group();g.add(b);const add=(geo,mat,sh)=>{const o=new THREE.Mesh(geo,mat);o.castShadow=!!sh;b.add(o);return o};
-  const c1=add(G.body,PM[p],1),c2=add(G.cab,PM[p],1);add(G.glass,glassM);add(G.trim,trimM);
-  const dm=(t,e)=>new THREE.MeshStandardMaterial({map:t[0],emissiveMap:t[1],emissive:e,emissiveIntensity:0,transparent:true,depthWrite:false,roughness:.25,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}),brake=dm(T2.rear,'#ffffff'),head=dm(T2.front,'#ffffff');add(G.rear,brake);add(G.front,head);
-  const W=[];for(const[x,z]of[[1,G.za],[-1,G.za],[1,G.zb],[-1,G.zb]]){const h=new THREE.Group(),w=new THREE.Mesh(G.wheel,wheelM);w.castShadow=true;h.position.set(x*G.wx,G.wr,z);h.add(w);g.add(h);W.push({h,w})}
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(m.W*1.22,m.L*1.06).rotateX(-Math.PI/2),blobM);s.position.y=.04;g.add(s);
-  return{g,b,W,m,G,brake,head,spin:0,roll:0,pitch:0,i,p,paint(k){c1.material=c2.material=PM[k];this.p=k},
-    wheels(v,st,dt){this.spin+=v/G.wr*dt;for(let k=0;k<4;k++){W[k].w.rotation.x=this.spin;if(k<2)W[k].h.rotation.y=-st*.5}},
-    free(){g.parent?.remove(g);brake.dispose();head.dispose();s.geometry.dispose()}}}

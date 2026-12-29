@@ -12,14 +12,15 @@ function spec(i=S.cur,c=S.cars[i]){i=Math.max(0,i);const m=CARS[i],u=upg(c),a=ad
   const df=.0009*(a.ae/3)*(1+(l.w>=3?.9:l.w?.3:0)+(l.sp?.25:0)),drag=1-(a.ae-3)*.006-(l.w===4?.012:l.w===3?.005:0);
   let la=12.4*m.grip*ty[1]*(1+lt*.7+g('sus')*.022);la*=1-Math.abs(a.pr-30)**1.5*.0035;la*=1+.02-Math.abs(a.cb+1.8)**1.4*.012;la*=1-a.al*.0045+l.rz*.006;la*=1+(a.mo-5)*.004;
   const off=clamp(m.off+ty[2]+a.al*.02-(a.mo-5)*.022+(30-a.pr)*.012,0,1),vmax=m.vmax*Math.cbrt(pw)*(1+g('cam')*.012)*drag*(1-a.fd*.0065),a0=m.a0*pw**.85*(1+lt)*(1+g('cam')*.02)*(1+a.fd*.011);
-  const tr=la*[.78,.92,1.18][dr]*(1-Math.abs(a.cb)*.008)*(1+(a.df-50)*.0008),br=(1+g('fre')*.09+lt*.6)*(la/14)**.4*(a.bf>115?1.15-(a.bf-115)*.015:a.bf/100)*(1-Math.max(0,-a.cb-2)*.03);
-  return{vmax,a0,la,off,tr,br,df,dr,rsp:clamp(.94+g('sus')*.05+(a.mo-5)*.025+(a.pr-30)*.012,.7,1.4),bal:clamp(a.ba/5+(a.bf>115?-.3:0),-1,1),sl:clamp([-.06,.06,0][dr]+ty[3]+(a.df-50)*.003+a.ba*.02,-.2,.6),nit:1+g('nit')*.3+g('tur')*.1,snd:g('esc'),roll:1.25-a.mo*.06}}
+  const M=MASS[m.body],wb=m.L*.61,wf=clamp(M[0]-(a.ba*.002),.35,.66),hc=M[1]+a.al*.01,mu=la*1.09/9.81,tr=la*1.09*.93*[wf/(1+mu*hc/wb),(1-wf)/Math.max(.5,1-mu*hc/wb),1][dr]*(1-Math.abs(a.cb)*.008)*(1+(a.df-50)*.0008),brk=clamp(.86+g('fre')*.05+(a.bf-100)*.006,.7,1.2),br=(1+g('fre')*.09+lt*.6)*(la/14)**.4*(a.bf>115?1.15-(a.bf-115)*.015:a.bf/100)*(1-Math.max(0,-a.cb-2)*.03);
+  return{vmax,a0,la,off,tr,br,df,dr,rsp:clamp(.94+g('sus')*.05+(a.mo-5)*.025+(a.pr-30)*.012,.7,1.4),bal:clamp(a.ba/5+(a.bf>115?-.3:0),-1,1),sl:clamp([-.06,.06,0][dr]+ty[3]+(a.df-50)*.003+a.ba*.02,-.2,.6),nit:1+g('nit')*.3+g('tur')*.1,snd:g('esc'),roll:1.3-a.mo*.07,wb,wf,hc,brk,wt:7+a.mo*.7+g('sus')*.8,shift:1+g('cam')*.35,rs:RSTEER.test(m.name),kg:Math.round(M[2]*(1-lt*.6)*(m.L/(m.body==='mid'?4.6:m.L)))}}
 const PIc={};
+const ficha=q=>`Tração ${DRV[q.dr].toLowerCase()}, cerca de ${q.kg.toLocaleString('pt-BR')} kg, ${Math.round(q.wf*100)}% do peso na frente${q.rs?', rodas traseiras que esterçam':''}.`;
 function piOf(i,c){const k=c?null:i;if(k!==null&&PIc[k])return PIc[k];const q=spec(i,c),x=.38*clamp((Math.min(q.a0,q.tr)-3.6)/9.6,0,1.4)+.32*clamp((q.vmax-48)/76,0,1.3)+.3*clamp((q.la-11.6)/9,0,1.3),v=Math.round(clamp(100+880*x**.82,100,999));if(k!==null)PIc[k]=v;return v}
 const clsOf=p=>CLS.findIndex(c=>p<=c[1]);
 const badge=p=>{const k=clsOf(p);return`<b class="cls" style="--c:${CLC[k]}">${CLS[k][0]}<i>${p}</i></b>`};
 /* mede o carro com a mesma conta da física */
-function bench(q){let v=0,t=0,t1=0,t2=0;const pts=[[0,0]];while(t<40){const a=Math.min(q.a0,v<30?q.tr:99)*(1-(v/q.vmax)**2);v+=a*.02;t+=.02;if(!t1&&v>=27.78)t1=t;if(!t2&&v>=55.56)t2=t;if(Math.round(t*50)%25===0)pts.push([t,v*3.6]);if(t>=30)break}return{t1,t2,pts,vm:q.vmax*3.6,br:27.78**2/(2*14*q.br),g:q.la/9.81}}
+function bench(q){let v=0,t=0,t1=0,t2=0;const pts=[[0,0]];while(t<40){const a=pull(q,v,q.vmax);v+=a*.02;t+=.02;if(!t1&&v>=27.78)t1=t;if(!t2&&v>=55.56)t2=t;if(Math.round(t*50)%25===0)pts.push([t,v*3.6]);if(t>=30)break}return{t1,t2,pts,vm:q.vmax*3.6,br:27.78**2/(2*Math.min(.95,q.brk*1.16)*q.la*1.09),g:q.la/9.81}}
 
 /* ---------- Estúdio da garagem ---------- */
 const SY=600;let stu=null,stuEnv=null,hidden=null;
@@ -39,7 +40,7 @@ const TABS=[['carros','Carros'],['pintura','Pintura'],['visual','Visual'],['peca
 const PAL=['#c4141f','#7d0f1c','#e6561a','#ff8c1a','#f5b400','#ffe34d','#7cc21a','#0f6b43','#0c3b2a','#0fa0a3','#39c6ff','#1257b0','#0f2350','#4b2a9b','#8a3dd6','#e0457f','#ff9ec4','#eceded','#cdbfa3','#9aa3ad','#6b4a32','#3c4148','#1b1d22','#08080a'];
 const own=()=>S.cars[sel],kit=()=>{const o=own();return o.k=o.k||{}};
 const price=i=>S.free||S.cur<0&&i<30?0:CARS[i].price,upPrice=(k,lv)=>S.free?0:Math.round(Math.min(CARS[sel].price,900000)*(PARTS.find(p=>p[0]===k)?.[3]||.05)*lv/500)*500;
-function garage(i=Math.max(0,S.cur),tab){if(G.race)return toast('Termine a corrida para abrir a garagem.');sel=i;gTab=tab||(S.cur<0?'carros':gTab);if(G.mode!=='garage'){G.orb=.75;G.orP=.13;P.vx=P.vz=P.vy=0;P.y=ground(P.x,P.z);bank();setMode('garage')}drawGarage(1)}
+function garage(i=Math.max(0,S.cur),tab){if(G.race)return toast('Termine a corrida para abrir a garagem.');sel=i;gTab=tab||(S.cur<0?'carros':gTab);if(G.mode!=='garage'){G.orb=.75;G.orP=.13;P.vx=P.vz=P.vy=0;P.y=ground(P.x,P.z);bank();repair();setMode('garage')}drawGarage(1)}
 function showCar(){const o=own();if(!car||car.i!==sel){if(car){car.free()}car=makeCar(sel,o?o.p:sel<30?(sel*5+1)%12:CARS[sel].pc,o?.k);scene.add(car.g)}else{car.paint(o?o.p:car.p);car.dress(o?.k)}car.drop=adj(o).al*.01;car.cam=[adj(o).cb*1.6,adj(o).cb*1.3]}
 const chips=(k,L,v,sw)=>`<div class="chips">${L.map((n,i)=>`<button data-k="${k}" data-v="${i}" aria-pressed="${v===i}">${sw?`<i style="background:${sw[i]||'#0000'}"></i>`:''}${n}</button>`).join('')}</div>`;
 const cols=(k,v,ex)=>`<div class="pal">${PAL.map(c=>`<button style="--c:${c}" data-c="${k}" data-v="${c}" aria-label="Cor ${c}" aria-pressed="${v===c}"></button>`).join('')}</div><label class="own">Outra cor <input type="color" data-ci="${k}" value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#ff3d6e'}"></label>`;
@@ -49,7 +50,7 @@ function drawGarage(scroll){const m=CARS[sel],o=own(),first=S.cur<0;showCar();if
   const can=price(sel)<=S.cash;$('gb').textContent=o?'Dirigir':price(sel)?'Comprar por '+money(price(sel)):first?'Escolher este':'Pegar este carro';$('gb').disabled=!o&&!can;
   const B=$('gc'),y=B.scrollTop,l={...lookOf(sel),...(o?.k||{})};let h='';
   if(gTab==='carros'){const q=spec(sel,o),brs=[...new Set(CARS.map(c=>c.brand))].sort((a,b)=>a.localeCompare(b));
-    h=`<div id="stats">${[['Velocidade',(q.vmax-45)/78],['Arranque',(Math.min(q.a0,q.tr)-3.2)/11],['Curva',(q.la-11)/10],['Fora da pista',q.off]].map(([n,v])=>`<div>${n}<i style="--v:${clamp(v,.05,1)*100}%"></i></div>`).join('')}</div>
+    h=`<div id="stats">${[['Velocidade',(q.vmax-45)/78],['Arranque',(Math.min(q.a0,q.tr)-3.2)/11],['Curva',(q.la-11)/10],['Fora da pista',q.off]].map(([n,v])=>`<div>${n}<i style="--v:${clamp(v,.05,1)*100}%"></i></div>`).join('')}</div><p class="tip">${ficha(q)}</p>
     <div class="row"><select id="gbr" aria-label="Marca"><option value="">Todas as marcas</option>${brs.map(b=>`<option ${b===gBrand?'selected':''}>${b}</option>`).join('')}</select><select id="gso" aria-label="Ordem">${['Ordem da lista','Mais rápidos','Mais baratos','Só os meus'].map((n,i)=>`<option value="${i}" ${i===gSort?'selected':''}>${n}</option>`).join('')}</select></div><button class="sec wide" data-free="1">${S.free?'Voltar a comprar os carros':'Liberar todos os carros de graça'}</button><div id="list">`;
     let L=CARS.filter(c=>!gBrand||c.brand===gBrand);if(gSort===1)L=[...L].sort((a,b)=>piOf(b.i)-piOf(a.i));if(gSort===2)L=[...L].sort((a,b)=>a.price-b.price);if(gSort===3)L=L.filter(c=>S.cars[c.i]);
     h+=L.map(k=>{const p=piOf(k.i,S.cars[k.i]);return`<button data-i="${k.i}" class="${S.cars[k.i]?'own':''}" aria-pressed="${k.i===sel}"><span>${gBrand?k.short:k.i<30?k.short:k.name}</span><small>${S.cars[k.i]?(k.i===S.cur?'Em uso':'Seu'):price(k.i)?Math.round(k.price/1000).toLocaleString('pt-BR')+' mil':''} <u style="color:${CLC[clsOf(p)]}">${CLS[clsOf(p)][0]} ${p}</u></small></button>`}).join('')||'<p>Nenhum carro seu nesta marca ainda.</p>';h+='</div>'}

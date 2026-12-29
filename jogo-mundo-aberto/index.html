@@ -69,6 +69,9 @@ kbd{font:inherit;font-weight:700;background:#fff;color:var(--ink);padding:0 6px;
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}.row .x{flex:0 0 auto;margin-left:auto}
 #gn{flex:1 1 0;font-size:34px}#gcl{flex:0 0 auto}
 .cls{display:flex;background:var(--c);color:#fff;font-weight:900;font-size:24px;line-height:1;padding:5px 5px 5px 9px;gap:7px;align-items:center}.cls i{font-style:normal;background:#fff;color:#12121c;padding:3px 7px;font-size:21px}
+#tele{position:absolute;right:calc(20px + var(--r));top:calc(100px + var(--t));width:clamp(180px,30vh,260px)}.tc #tele{width:150px;top:calc(124px + var(--t));right:calc(14px + var(--r))}
+#sgs{display:flex;gap:3px;margin-bottom:10px}#sgs button{flex:1;font-weight:700;background:#ffffff14}#sgs button[aria-selected=true]{background:var(--pink)}
+.tip{font-size:16px;color:#c5c5d2}
 #gt{display:flex;gap:3px}#gt button{flex:1 1 auto;padding:4px 6px;font-weight:700;background:#ffffff14}#gt button[aria-selected=true]{background:#fff;color:var(--ink)}#gt button:disabled{opacity:.35;cursor:default}
 #gc{flex:1 1 200px;min-height:120px;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:9px;padding-right:4px}#gc>*{flex:0 0 auto}#garage{overflow:hidden}#gb{flex:0 0 auto}
 #gc h3{margin:7px 0 0;font-size:19px;font-weight:700;line-height:1}
@@ -93,7 +96,7 @@ select{font:inherit;font-weight:700;color:#fff;background:#2b2b3a;border:0;min-h
 .box ol{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}.box li{display:grid;grid-template-columns:38px 1fr auto;padding:4px 10px}.box li.me{background:var(--sun);color:var(--ink);font-weight:700}
 .seg{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}.seg span{display:flex;gap:4px}.seg button{flex:1 1 auto;background:#ffffff14;font-weight:700;padding:4px}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
 #help{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px;font-size:16px}
-@media(max-width:480px){.pad{gap:6px}.pad button{width:62px;height:62px}}
+@media(max-width:480px){.seg{grid-template-columns:74px 1fr;gap:6px}.seg span{flex-wrap:wrap}.pad{gap:6px}.pad button{width:62px;height:62px}}
 @media(max-width:700px){.side{top:auto;height:62%;width:100%}#map{flex-direction:column}#mapc{height:auto;flex:1 1 60%}#mapi{width:100%;padding-top:14px;flex:0 0 auto;max-height:42%}#garage{height:64%}#keys{display:none}#toast{max-width:86vw;width:max-content;top:calc(74px + var(--t))}}
 @media(max-height:480px){.side{gap:7px;padding-block:10px}h1{font-size:74px}#title p{margin-top:12px}}
 </style>
@@ -110,6 +113,7 @@ select{font:inherit;font-weight:700;color:#fff;background:#2b2b3a;border:0;min-h
   <div id="chain" hidden><span></span><b></b></div>
   <div id="big" role="status"></div>
   <div id="prompt" hidden><strong></strong><span></span><br><button class="go"></button></div>
+  <canvas id="tele" width="520" height="300" hidden aria-label="Telemetria"></canvas>
   <div id="keys"><kbd>M</kbd> mapa <kbd>G</kbd> garagem <kbd>O</kbd> oficina <kbd>R</kbd> voltar no tempo<br><kbd>C</kbd> câmera <kbd>N</kbd> rádio <kbd>P</kbd> ajuda</div>
 </div>
 <div id="touch" hidden>
@@ -126,10 +130,10 @@ select{font:inherit;font-weight:700;color:#fff;background:#2b2b3a;border:0;min-h
   <button class="go" id="gb"></button>
 </section>
 <section id="map" class="scr" hidden><canvas id="mapc" aria-label="Mapa da ilha"></canvas><div id="mapi"><h2 id="mt">Mapa</h2><p id="md"></p><div class="row"><button class="go" id="mg" hidden>Viajar</button><button class="sec" id="mr" hidden>Traçar rota</button></div><button class="sec" id="mx" style="margin-top:auto">Voltar a dirigir</button></div></section>
-<section id="pause" class="scr" hidden><div class="box"><h2>Pausa</h2><div id="segs"></div><div class="row"><button class="go" id="pc">Continuar</button><button class="sec" id="pf">Modo foto</button><button class="sec" id="pt">Voltar para a pista</button><button class="sec" id="pq" hidden>Desistir da corrida</button></div><div id="help"></div></div></section>
+<section id="pause" class="scr" hidden><div class="box"><h2>Pausa</h2><div id="segs"></div><div class="row"><button class="go" id="pc">Continuar</button><button class="sec" id="pf">Modo foto</button><button class="sec" id="pt">Voltar para a pista</button><button class="sec" id="pr2" hidden>Consertar o carro</button><button class="sec" id="pq" hidden>Desistir da corrida</button></div><div id="help"></div></div></section>
 <section id="result" class="scr" hidden><div class="box"><h2 id="rt"></h2><p id="rp"></p><ol id="rl"></ol><div class="row"><button class="go" id="rc">Continuar</button><button class="sec" id="ra">Correr de novo</button></div></div></section>
 <div id="photo" hidden style="position:fixed;left:0;right:0;bottom:calc(20px + var(--b));text-align:center;z-index:10"><button class="sec" id="fx">Sair do modo foto</button></div>
 <div id="toast" role="status"></div><div id="fade"></div>
-<script src="lib/three.min.js"></script><script src="grafico.js"></script><script src="mundo.js"></script><script src="carros.js"></script><script src="catalogo.js"></script><script src="carroceria.js"></script><script src="som.js"></script><script src="oficina.js"></script><script src="jogo.js"></script>
+<script src="lib/three.min.js"></script><script src="grafico.js"></script><script src="mundo.js"></script><script src="carros.js"></script><script src="catalogo.js"></script><script src="carroceria.js"></script><script src="som.js"></script><script src="fisica.js"></script><script src="oficina.js"></script><script src="jogo.js"></script>
 </body>
 </html>

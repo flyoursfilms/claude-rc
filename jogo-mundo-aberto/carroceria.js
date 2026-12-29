@@ -178,10 +178,10 @@ const LIV=['Lisa','Faixa dupla','Faixa central','Faixa lateral','Degradê','Raio
 const numTex={};const numT=n=>numTex[n]=numTex[n]||canvasTex(128,128,g=>{g.fillStyle='#fff';g.beginPath();g.arc(64,64,60,0,7);g.fill();g.fillStyle='#111';g.font='900 84px "Saira Condensed",Impact,sans-serif';g.textAlign='center';g.fillText(n,64,94)},{an:8});
 const noTex=canvasTex(2,2,()=>{});
 const hexOf=(p,i)=>typeof p==='string'?p:PAINT[p]?PAINT[p][1]:CARS[i]?.pc||'#c4141f';
-function paintMat(m,G){const u={uL:{value:0},uC2:{value:new THREE.Color('#fff')},uFl:{value:0},uPe:{value:0},uD:{value:new THREE.Vector4(G.door[0],G.door[1],G.door2||0,G.cowl)},uDim:{value:new THREE.Vector4(m.W/2,m.H,m.L/2,G.gc)},uN:{value:noTex},uNo:{value:0},uY:{value:G.yb},uH:{value:Array.from({length:6},()=>new THREE.Vector4())}};
+function paintMat(m,G){const u={uL:{value:0},uC2:{value:new THREE.Color('#fff')},uFl:{value:0},uPe:{value:0},uD:{value:new THREE.Vector4(G.door[0],G.door[1],G.door2||0,G.cowl)},uDim:{value:new THREE.Vector4(m.W/2,m.H,m.L/2,G.gc)},uN:{value:noTex},uNo:{value:0},uY:{value:G.yb},uIn:{value:new THREE.Vector4()},uH:{value:Array.from({length:6},()=>new THREE.Vector4())}};
   const M=new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.15});M.u=u;
   M.onBeforeCompile=s=>{Object.assign(s.uniforms,u);s.vertexShader='varying vec3 vO,vON;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vON=normal;');
-   s.fragmentShader='varying vec3 vO,vON;uniform float uL,uFl,uPe,uNo,uY;uniform vec3 uC2;uniform vec4 uD,uDim;uniform sampler2D uN;uniform vec4 uH[6];\n'+NOISE+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   s.fragmentShader='varying vec3 vO,vON;uniform float uL,uFl,uPe,uNo,uY;uniform vec3 uC2;uniform vec4 uD,uDim;uniform sampler2D uN;uniform vec4 uH[6];uniform vec4 uIn;\n'+NOISE+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
 {vec3 n=normalize(vON);float ax=abs(vO.x),sd=smoothstep(.55,.75,abs(n.x)),ed=.004+fwidth(vO.x)+fwidth(vO.z),k=0.,L=floor(uL+.5);
 if(L==1.)k=(1.-smoothstep(.1,.1+ed,abs(ax-.17)))*(1.-sd);
 else if(L==2.)k=(1.-smoothstep(.27,.27+ed,ax))*(1.-sd);
@@ -195,7 +195,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,uC2,clamp(k,0.,1.));
 if(uNo>.5){float s=sign(vO.x);vec2 q=vec2((vO.z-mix(uD.x,uD.y,.5))*-s,vO.y-mix(uDim.w,uY,.56))/.46+.5;if(sd>.3&&q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){vec4 t=texture2D(uN,q);diffuseColor.rgb=mix(diffuseColor.rgb,t.rgb,t.a);}}
 float w=.0035,f=fwidth(vO.z)+.0015,ln=0.;if(vO.y>uDim.w+.13&&sd>.2){ln=max(ln,1.-smoothstep(w,w+f,abs(vO.z-uD.x+(vO.y-uY)*.12)));ln=max(ln,1.-smoothstep(w,w+f,abs(vO.z-uD.y+(vO.y-uY)*.1)));if(uD.z!=0.)ln=max(ln,1.-smoothstep(w,w+f,abs(vO.z-uD.z)));}
 if(sd<.4&&n.y>.5){float hx=uDim.x*.74;if(ax<hx&&vO.z>uD.w-.05)ln=max(ln,1.-smoothstep(w,w+f,abs(vO.z-uD.w+.02)));if(vO.z>uD.w-.02&&vO.z<uDim.z*.93)ln=max(ln,1.-smoothstep(w,w+fwidth(vO.x)+.0015,abs(ax-hx)));}
-diffuseColor.rgb*=1.-.8*ln;
+if(uIn.w>0.&&vO.z>uIn.x&&vO.z<uIn.y&&abs(vO.x)<uIn.z)discard;diffuseColor.rgb*=1.-.8*ln;
 for(int i=0;i<6;i++)if(uH[i].w>0.){vec3 d=vO-uH[i].xyz;float e=exp(-dot(d,d)/.2)*min(1.,uH[i].w*7.),s=vn(vec2(dot(vO,vec3(3.,38.,3.)),dot(vO,vec3(5.,4.,6.))));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.2,.21)*(.5+s),smoothstep(.62,.9,s*.7+e*.62)*e);}
 if(uFl>0.){vec3 c=floor(vO*340.);float r=h21(c.xy+c.z*7.1);diffuseColor.rgb*=1.+uFl*(r-.45)*.55*smoothstep(9.,2.,length(vViewPosition));}
 if(uPe>0.){float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),1.6);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.gbr*1.1+.06,fr*uPe);}}`)
@@ -215,6 +215,7 @@ function makeCar(i,p,t){const m=CARS[i],G=carGeo(m),T2=decals(m),g=new THREE.Gro
   const s=new THREE.Mesh(new THREE.PlaneGeometry(m.W*1.22,m.L*1.06).rotateX(-Math.PI/2),blobM);s.position.y=.04;g.add(s);let kit=null,neon=null;
   const C={g,b,W,m,G,brake,head,spin:0,roll:0,pitch:0,i,p,look:null,drop:0,
     paint(k){this.p=k;pm.color.set(hexOf(k,i))},
+    inside(v,a,z,w){pm.u.uIn.value.set(a||0,z||0,w||0,v?1:0);for(const[k,o]of parts)if(k==='cab'||k==='glass'||k==='trim')o.visible=!v},
     dress(t={}){const l=this.look={...lookOf(i),...t},f=FIN[l.fi]||FIN[0];pm.roughness=f[1];pm.metalness=f[2];pm.clearcoat=f[3];pm.clearcoatRoughness=f[4];pm.envMapIntensity=l.fi===5?1.5:1.15;pm.u.uFl.value=l.fi===1?1:l.fi===2?.5:0;pm.u.uPe.value=l.fi===2?.55:0;pm.u.uL.value=l.lv;pm.u.uC2.value.set(l.c2);pm.u.uNo.value=l.no?1:0;pm.u.uN.value=l.no?numT(l.no):noTex;gl.material=glassMs[l.ti]||glassMs[0];
       const wr=G.wr,ww=(G.ww||.21)+l.rz*.02,wg=wheelGeo(l.rm,l.rc,wr,ww),cg=calGeo(l.cc,wr);for(const o of W){o.w.geometry=wg;o.c.geometry=cg;o.h.position.x=o.x*(G.wx+l.rz*.01)}
       if(kit){b.remove(kit);kit.geometry.dispose();kit=null}const k=kitGeo(m,G,l);if(k)kit=add(k,trimM,1);
@@ -225,5 +226,7 @@ function makeCar(i,p,t){const m=CARS[i],G=carGeo(m),T2=decals(m),g=new THREE.Gro
       if(k==='body'||k==='cab')crease(g,42);else g.computeVertexNormals();o.geometry=g}
       for(let i=0;i<6;i++){const d=L[L.length-1-i];pm.u.uH.value[i].set(d?.x||0,d?.y||0,d?.z||0,d?.a||0)}},
     wheels(v,st,dt,sp=0){this.spin+=v/G.wr*dt;this.sp2=(this.sp2||0)+sp*dt;const dr=sp?drvOf(m):0;for(let k=0;k<4;k++){W[k].w.rotation.x=this.spin+(sp&&(dr===2||dr===1&&k>1||dr===0&&k<2)?this.sp2:0);if(k<2)W[k].h.rotation.y=-st*.5;W[k].h.rotation.z=(this.cam?.[k>>1]||0)*W[k].x*-.0175}},
-    free(){g.parent?.remove(g);for(const[k,o]of parts)if(o.geometry!==G[k])o.geometry.dispose();pm.dispose();brake.dispose();head.dispose();s.geometry.dispose();kit?.geometry.dispose();if(neon){neon.geometry.dispose();neon.material.dispose()}}};
+    /* detalhe conforme a distância: 0 completo, 1 simples, 2 simples e sem sombra */
+    lod(k){if(k===(this.lv||0))return;const a=(this.lv||0)>0;this.lv=k;if(a!==k>0){const Z=k?carLow(i,G):G,l=this.look;for(const[n,o]of parts)o.geometry=Z[n];const w=k?wheelLow(G.wr,(G.ww||.21)+l.rz*.02,l.rc):wheelGeo(l.rm,l.rc,G.wr,(G.ww||.21)+l.rz*.02);for(const o of W){o.w.geometry=w;o.c.visible=!k}}for(const[n,o]of parts)if(n==='body'||n==='cab')o.castShadow=k<2;for(const o of W)o.w.castShadow=k<2;if(kit)kit.castShadow=k<2},
+    free(){g.parent?.remove(g);for(const[k,o]of parts)if(o.geometry!==G[k]&&!this.lv)o.geometry.dispose();pm.dispose();brake.dispose();head.dispose();s.geometry.dispose();kit?.geometry.dispose();if(neon){neon.geometry.dispose();neon.material.dispose()}}};
   C.paint(p);C.dress(t);return C}

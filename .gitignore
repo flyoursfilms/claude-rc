@@ -33,3 +33,6 @@ banco-musicas/*.m4a
 # Capa do e-book (arte do produto; não publicar)
 capa-guia*.jpg
 
+
+# Peças da skill threejs-3d (do usuário): copiar de assets/modelo/{pecas,lib} para rodar
+**/skill-3d/

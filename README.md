@@ -25,6 +25,7 @@ Vídeos e artes da página **O Baiano Cristão**, feitos por código.
 | `livro/` | Livrinho animado do guia (`livro.js`), usado em qualquer vídeo; regras em `skill-build/.../references/livro.md` |
 | `quiz-biblico/`, `entrega-quiz-biblico/` | "Prova da Bíblia": quiz de 10 perguntas com lista, contagem de 3 s e apresentador baiano desenhado em `video/src/video.js`; `audio/pausas.py` abre a contagem na narração. `video-lego/`: versão aprovada em bloquinhos 3D, com níveis fácil, intermediário e difícil (`src/blocos.js`). `parte-2/` e `parte-3/`: quizzes no formato em bloquinhos. `video-anime/`: teste de estilo |
 | `ainda-estava-longe/`, `entrega-ainda-estava-longe/` | "Ainda estava longe" (Lucas 15): colagem de 21 takes 3D, cada um com um traço. Precisa das peças da skill threejs-3d em `video/skill-3d/` (não publicadas) |
+| `quatro-vezes/`, `entrega-quatro-vezes/` | "Quatro vezes" (José do Egito): clipes de IA enviados pelo usuário, com luz, chuva e legenda por código. Os quadros ficam em `video/clipes/` (não publicados) |
 | `teste-instagram/`, `entrega-teste-5-formatos/` | Reels de teste: uma narração em 5 formatos (1 luz de brasa, 2 letra gigante, 3 desenho animado, 4 miniatura 3D, 5 quiz), cada um com sua trilha (`audio/trilhas.py`) |
 | `entrega*/` | Capas, legendas e artes de perfil prontas |
 | `marca/` | Logo original |

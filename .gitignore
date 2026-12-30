@@ -39,3 +39,6 @@ capa-guia*.jpg
 
 # Quadros de referência dos clipes enviados pelo usuário
 entrega-*/referencia-*.png
+
+# Quadros dos clipes de IA enviados pelo usuário
+**/video/clipes/

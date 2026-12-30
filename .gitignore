@@ -36,3 +36,6 @@ capa-guia*.jpg
 
 # Peças da skill threejs-3d (do usuário): copiar de assets/modelo/{pecas,lib} para rodar
 **/skill-3d/
+
+# Quadros de referência dos clipes enviados pelo usuário
+entrega-*/referencia-*.png

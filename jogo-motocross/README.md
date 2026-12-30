@@ -72,7 +72,7 @@ As motos de rua entram modificadas para a terra: suspensão mais longa, roda dia
 | Desfoque de movimento | `imagem.js` | pela velocidade de cada ponto; as motos têm desfoque próprio |
 | Correção de cor | `imagem.js`, `visuais.js` | sombras, meios e altas ajustados por pista |
 
-Todos podem ser ligados e desligados em Ajustes. O jogo mede os quadros e baixa a resolução ou o nível sozinho quando o aparelho não acompanha.
+Dez deles têm chave em Ajustes, para comparar com e sem: oclusão de ambiente, luz volumétrica, desfoque, brilho, correção de cor, lama e pingos na lente, reflexo, corte fora da vista, corte atrás dos morros e detalhe por distância. "Mostrar contagens" exibe quanto está sendo desenhado. O jogo mede os quadros e baixa a resolução ou o nível sozinho quando o aparelho não acompanha.
 
 ## Som
 

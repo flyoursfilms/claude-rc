@@ -102,7 +102,7 @@ export const PISTAS = [
     larguras: [[0, .82, 6.5], [1, .5, 3]], alturas: [[3, .5, 21], [8, .5, 3.6], [16, .5, 19]],
     relevo: ond => (x, z) => { const beira = 3 * (ond(z * .06, 4, 2) - .5) + 2.2 * passoSuave(Math.abs(z + 14), 1.5, 9); return .125 * rampa(x + 14, 26) + .055 * rampa(-x - 70, 40) + 14 * passoSuave(x + beira, 33.6, 36.6) * (1 - passoSuave(Math.abs(z + 14), 24, 62)) * (1 - passoSuave(x, 60, 150)) + 9 * ond(x * .013 + 4, z * .013, 3) + .8 * ond(x * .1, z * .1, 2) - 3 + 34 * borda(x, z, ond, 190, 262); },
     agua: { nivel: 0 }, rio: { pontos: [[-22, 4], [-60, 14], [-98, 22], [-136, 34], [-176, 46], [-216, 40], [-262, 46]], larg: 11, fundo: .8, vau: .26, margem: 7, lagos: [[-26, 0, 24]] },
-    correntes: [{ pontos: [[176, -44], [130, -36], [88, -22], [58, -16], [40, -14], [31, -14], [16, -13], [2, -9], [-12, -4]], larg: 6.5, agua: .12, queda: 1 }, { naTrilha: [12, .04, 12, .99, -1.7], larg: 3.4, agua: .06 }],
+    correntes: [{ pontos: [[176, -44], [130, -36], [88, -22], [58, -16], [40, -14], [31, -14], [16, -13], [2, -9], [-12, -4]], larg: 6.5, agua: .12, queda: 1 }, { naTrilha: [12, .04, 12, .99, -1.1], larg: 5, agua: .06 }],
     lajes: [[8, .52, 15, 7.5, .1], [12, .5, 50, 6.6, -.05]],
     postas: [[2, .5, { tipo: 'raizes', n: 7 }], [4, .5, { tipo: 'tronco' }], [5, .5, { tipo: 'raizes', n: 8 }], [6, .5, { tipo: 'pedras' }], [10, .5, { tipo: 'raizes', n: 6 }], [14, .5, { tipo: 'pedras' }], [16, .45, { tipo: 'raizes', n: 8 }], [17, .5, { tipo: 'tronco', h: .24 }], [19, .5, { tipo: 'valeta' }], [20, .5, { tipo: 'raizes', n: 7 }]],
     lamas: [[18, .5, 9, 2.6, .13], [20, .85, 8, 2.8, .14], [23, .45, 10, 3.4, .13]],

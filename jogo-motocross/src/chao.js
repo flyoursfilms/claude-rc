@@ -97,7 +97,7 @@ export class Chao {
       vec3 pontoChao(){ int l = int(aNo.w + .5); vec2 g = position.xz, impar = fract(g * .5) * 2.; vec2 p = aNo.xy + g / ${Q}. * aNo.z; float h0 = alturaEm(p), d = distance(uOlho, vec3(p.x, h0, p.y)), k = clamp((d / uAlcance[l] - .72) / .24, 0., 1.);
         if (k > 0.) { p = aNo.xy + (g - impar * k) / ${Q}. * aNo.z; h0 = alturaEm(p); } vNivel = float(l) + k; return vec3(p.x, h0 + position.y * (.15 + aNo.z * .012), p.y); }`;
     const aplica = s => { Object.assign(s.uniforms, u); s.vertexShader = vert + '\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = pontoChao(); vMundo = transformed;'); };
-    const m = this.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = { ...m.defines, CHAO: 1, TRILHA: this.pista.trilha ? 1 : 0 }; this.ajustes = { SULCOS: 1, VARIA: 1, REFLETE: 1 }; Object.assign(m.defines, this.ajustes);
+    const m = this.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = { ...m.defines, CHAO: 1, TRILHA: this.pista.trilha ? 1 : 0, VENTO: this.visual.vento ? 1 : 0 }; this.ajustes = { SULCOS: 1, VARIA: 1, REFLETE: 1 }; Object.assign(m.defines, this.ajustes);
     m.onBeforeCompile = s => { aplica(s); s.fragmentShader = CHAO_PARS + '\n' + s.fragmentShader.replace('#include <map_fragment>', CHAO_COR).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pChao.rug;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(pChao.nor, 0.)).xyz);').replace('#include <aomap_fragment>', /* glsl */`{ float o = pChao.ao; reflectedLight.indirectDiffuse *= o; reflectedLight.indirectSpecular *= o * o; reflectedLight.directDiffuse *= mix(1., o, .25 + uCopa.x * smoothstep(uCopa.y, uCopa.z, distance(vMundo, uOlho))); float se = mix(1., .22, pChao.seco); reflectedLight.directSpecular *= se; reflectedLight.indirectSpecular *= mix(1., .45, pChao.seco); }
         #if REFLETE
           if (uTemReflexo > .5 && pChao.agua > .02) { vec2 q = gl_FragCoord.xy / uTela + pChao.nor.xz * .045; vec3 r = texture2D(uReflexo, vec2(q.x, q.y)).rgb; float f = .03 + .97 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 5.); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, r * f, pChao.agua * .9); }
@@ -191,6 +191,10 @@ const CHAO_COR = /* glsl */`{
   float lum = dot(C.rgb, vec3(.3, .6, .1)); C.rgb = mix(C.rgb, mix(vec3(lum), C.rgb, 1.25) * .42, clamp(umido, 0., 1.)); rug = mix(max(rug, .84), max(.24, rug * .52), clamp(umido, 0., 1.) * .9); pChao.seco = 1. - clamp(umido, 0., 1.);
   #if TRILHA
   C.rgb = mix(C.rgb, uCorLama * (.62 + .75 * C.a) * (.85 + .3 * z1.g), lama * .9); rug = mix(rug, .2 + .3 * C.a, lama); nD *= 1. - lama * .25; pChao.seco *= 1. - lama;
+  #endif
+  #if VENTO
+  /* areia que corre rente ao chão, em línguas compridas no sentido do vento */
+  { float vu = dot(p, vec2(.958, .287)), vv = dot(p, vec2(-.287, .958)), l1 = texture2D(uRuido, vec2(vu * .013 - uTempo * .075, vv * .085 + z1.r * .25)).r, l2 = texture2D(uRuido, vec2(vu * .041 - uTempo * .2, vv * .26 + .3)).g, areia = smoothstep(.5, .78, l1 * .62 + l2 * .5) * (.25 + .9 * z1.b) * smoothstep(170., 90., dist); C.rgb = mix(C.rgb, vec3(.66, .45, .26), min(.62, areia * .6)); nD *= 1. - .6 * areia; rug = mix(rug, .97, areia); }
   #endif
   float perto = smoothstep(70., 18., dist); vec3 nor = normalize(nM + vec3(nD.x, 0., -nD.y) * mix(.45, 1.05, perto) * (1. - agua * .96));
   if (agua > .01) { vec2 o = vec2(0.); if (uChuva > .01) for (int j = 0; j < 2; j++) { vec2 g = p * (2.6 + float(j) * 1.7) + float(j) * 7.3, c = floor(g), f = fract(g) - .5; float h = fract(sin(dot(c, vec2(127.1, 311.7))) * 43758.5), t = fract(uTempo * 1.6 + h); vec2 e = f - (vec2(fract(h * 17.), fract(h * 31.)) - .5) * .5; float d = length(e); o += e / max(d, .02) * sin((d - t * .5) * 48.) * exp(-abs(d - t * .5) * 22.) * (1. - t); }

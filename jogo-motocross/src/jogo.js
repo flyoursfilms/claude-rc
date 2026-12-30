@@ -69,9 +69,9 @@ function montarCorrida() {
 }
 async function comecar() {
   if (jogo.modo === 'carregando') return carregando?.p; som.iniciar(); som.confirma(); clearTimeout(fila); ronco = 0; pausar(false); modo('carregando'); const e = $('carga'); e.classList.add('vai'); if (!aberta()) carga(.02, 'Abrindo a pista'); try { await abrir(op.pista, (k, t) => { if (jogo.modo === 'carregando') carga(k, t); }); } catch (x) { console.error(x); carga(null); usarGaragem(); modo('menu'); poe('sobre', 'Não consegui abrir a pista. Tente de novo.'); return; }
-  motor.camera.clearViewOffset(); montarCorrida(); palco.usar(); som.ambiente(op.pista); modo('largada'); motor.paz = 1800; carga(null); if (toque) dica('Dedo esquerdo guia, direito acelera'); else dica('Setas guiam. Espaço dá impulso na rampa');
+  motor.camera.clearViewOffset(); montarCorrida(); palco.usar(); som.ambiente(op.pista); modo('largada'); motor.paz = 1800; carga(null); const tr = palco.pista.trilha; if (tr) dica(toque ? 'Trilha estreita: toques curtos e calma' : 'Trilha estreita: toques curtos nas setas e calma', 'dicaTrilha'); else if (toque) dica('Dedo esquerdo guia, direito acelera'); else dica('Setas guiam. Espaço dá impulso na rampa');
 }
-const dica = t => { if (!memoria.ler('dica', 0)) { avisa(t, 4.5); memoria.gravar('dica', 1); } };
+const dica = (t, k = 'dica') => { if (!memoria.ler(k, 0)) { avisa(t, 4.5); memoria.gravar(k, 1); } };
 function voltarMenu() { pausar(false); soltarCorrida(); modo('menu'); usarGaragem(); verMoto(); verPista(); som.ambiente('garagem'); adiantar(); }
 function pausar(v) { v = !!v && (jogo.modo === 'corrida' || jogo.modo === 'largada'); jogo.pausado = motor.pausado = v; mostra('pausa', v); mostra('ajustes', false); som.dormir(v); c.soltarTudo(); if (v) $('segue').focus({ preventScroll: true }); }
 function terminar() { if (jogo.modo === 'fim') return; const L = ordem(), p = L.indexOf(eu) + 1, id = palco.id; som.vibra(1); const chave = recorde(id, palco.hora); let rec = memoria.ler(chave, null); const novo = eu.melhor < (rec?.t ?? Infinity); if (novo && isFinite(eu.melhor)) memoria.gravar(chave, { t: eu.melhor, moto: eu.moto.ficha.nome });
@@ -115,7 +115,7 @@ function passo(dt) {
   if (jogo.modo === 'corrida') { const m = eu.moto, r = palco.pista.ponto(eu.s, 0), con = m.vx * r.dx + m.vz * r.dz; jogo.contra = con < -2.5 ? (jogo.contra ?? 0) + dt : 0; if (jogo.contra > 1.1) { avisa('Contramão', .5); } jogo.preso = m.v < 1 && !m.caida ? (jogo.preso ?? 0) + dt : 0; $('toque').classList.toggle('preso', jogo.preso > 2.5); if (jogo.preso > 3 && !toque) avisa('R volta para a pista', .4); }
 }
 /* pedra molhada e lama logo à frente, para quem vem rápido demais */
-const PERIGO = { laje: [6.6, 'Pedra molhada: vá devagar'], lama: [10.5, 'Lama: alivie e siga reto'] };
+const PERIGO = { laje: [6.6, 'Pedra molhada: vá devagar'], lama: [8.2, 'Lama: alivie e siga reto'] };
 function perigo() { const P = palco.pista, L = P.total, v = eu.moto.v; if (!P.trilha) return; for (const [tipo, lista] of [['laje', P.lajes], ['lama', P.lamas]]) for (const l of lista) { const d = ((l.s - l.comp / 2 - eu.s) % L + L) % L; if (d > 7 + v * 1.7 || v < PERIGO[tipo][0]) continue; const k = tipo + l.s.toFixed(0) + '/' + eu.volta; if (jogo.avisou === k) return; jogo.avisou = k; avisa(PERIGO[tipo][1], 1.8); return; } }
 const conta = t => { poe('contagem', t); const e = $('contagem'); e.classList.remove('pulsa'); void e.offsetWidth; e.classList.add('pulsa'); if (t !== 'Vai') som.apito(false); };
 

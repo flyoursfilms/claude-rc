@@ -7,7 +7,8 @@ export class Som {
   constructor() { this.mudo = memoria.ler('mudo', false); this.volume = memoria.ler('volume', .8); this.pronto = false; this.cad = [...Array(N)].map(() => ({ id: '', vol: 0 })); this.r = sorteio(31); }
   /* só pode nascer depois de um toque da pessoa */
   async iniciar() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; } const C = window.AudioContext ?? window.webkitAudioContext; if (!C) return; let x; try { x = this.ctx = new C({ latencyHint: 'interactive' }); } catch { return; }
+    if (this.ctx) { this.dorme = false; this.acorda(); return; } const C = window.AudioContext ?? window.webkitAudioContext; if (!C) return; let x; try { x = this.ctx = new C({ latencyHint: 'interactive' }); } catch { return; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* no iPhone, toca mesmo com a chave de silencioso */ }
     const g = v => { const n = x.createGain(); n.gain.value = v; return n; }, comp = x.createDynamicsCompressor(); comp.threshold.value = -15; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .18; comp.knee.value = 10; this.mestre = g(this.mudo ? 0 : this.volume); comp.connect(this.mestre).connect(x.destination); this.saida = comp;
     this.eco = x.createConvolver(); this.ecoG = g(0); this.eco.connect(this.ecoG).connect(comp); this.bM = g(.62); this.bE = g(.8); this.bA = g(.55); for (const b of [this.bM, this.bE, this.bA]) b.connect(comp); this.bM.connect(this.eco); this.bE.connect(this.eco);
     const b = this.ruido = x.createBuffer(1, x.sampleRate * 2, x.sampleRate), d = b.getChannelData(0); let s = 7; for (let i = 0; i < d.length; i++) { s = (s * 1664525 + 1013904223) | 0; d[i] = s / 2147483648; }
@@ -22,7 +23,9 @@ export class Som {
   camada(tipo, f, q, para) { const x = this.ctx, s = x.createBufferSource(), k = x.createBiquadFilter(), g = x.createGain(); s.buffer = this.ruido; s.loop = true; s.loopStart = this.r() * .5; k.type = tipo; k.frequency.value = f; k.Q.value = q; g.gain.value = 0; s.connect(k).connect(g).connect(para); s.start(0, this.r()); return { g: g.gain, f: k.frequency, s }; }
   vai(p, v, t = .06) { p.setTargetAtTime(v, this.ctx.currentTime, t); }
   mudar(m) { this.mudo = m; memoria.gravar('mudo', m); if (this.ctx) this.vai(this.mestre.gain, m ? 0 : this.volume, .03); }
-  dormir(v) { if (this.ctx) this.vai(this.mestre.gain, v || this.mudo ? 0 : this.volume, .08); }
+  /* na pausa a mesa de som para de verdade; ao voltar, acorda mesmo se o celular a interrompeu (ligação, troca de app) */
+  dormir(v) { this.dorme = v; const x = this.ctx; if (!x) return; clearTimeout(this.sono); this.vai(this.mestre.gain, v || this.mudo ? 0 : this.volume, .08); if (v) this.sono = setTimeout(() => x.suspend().catch(() => {}), 450); else this.acorda(); }
+  acorda() { const x = this.ctx; if (x && !this.dorme && x.state !== 'running') x.resume().catch(() => {}); }
   ambiente(id) {
     this.pista = id; if (!this.pronto) return; const A = { barro: { eco: .05, dur: .7, fundo: .05, bicho: 'grilo', gente: .35 }, arena: { eco: .3, dur: 2.1, fundo: .1, gente: 1 }, dunas: { eco: .015, dur: .4, fundo: .3, mar: 1, gente: .25 }, mata: { eco: .1, dur: 1, fundo: .06, chuva: .5, bicho: 'passaro', gente: .22 }, pedreira: { eco: .2, dur: 1.4, bate: .19, fundo: .12, gente: .28 }, garagem: { eco: .16, dur: .8, fundo: .03, gente: 0 } }[id] ?? { eco: 0, dur: .3 }; this.A = A;
     const x = this.ctx, n = x.sampleRate * A.dur | 0, b = x.createBuffer(2, Math.max(n, 256), x.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c), r = sorteio(5 + c); for (let i = 0; i < d.length; i++) { const t = i / d.length; d[i] = (r() * 2 - 1) * (1 - t) ** 3.2 * (i < 400 ? i / 400 : 1); if (A.bate) { const q = i / x.sampleRate / A.bate, k = q - Math.floor(q); if (q > .9 && k < .05) d[i] += (r() * 2 - 1) * 1.6 / Math.floor(q + .2); } } } this.eco.buffer = b; this.vai(this.ecoG.gain, A.eco, .2); this.vai(this.chuva.g, (A.chuva ?? 0) * .3, .8); this.vai(this.fundo.g, (A.fundo ?? 0) * .5, .8); this.proxBicho = x.currentTime + 1; this.festa = 0;

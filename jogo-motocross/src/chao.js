@@ -23,6 +23,14 @@ export async function carregarCamadas(nomes, lado = 1024) {
   return { cor: pilha(cor, T.SRGBColorSpace), rel: pilha(rel, T.NoColorSpace) };
 }
 
+/* farol rente ao chão: terra solta e capim devolvem mais luz de lado do que uma superfície lisa devolveria */
+export const RASANTE = k => `
+#if defined( RASO ) && RASO && NUM_SPOT_LIGHTS > 0
+#undef RE_Direct
+#define RE_Direct( a, b, c, d, e, f, g ) RE_Direct_Physical( a, b, normalize( c + a.direction * ${k} ), d, e, f, g )
+#endif
+#include <lights_fragment_begin>`;
+
 export class Chao {
   constructor(motor, pista, visual, comum) {
     this.motor = motor; this.pista = pista; const H = pista.H, px = N * N; this.grupo = new T.Group(); this.grupo.name = 'chao';
@@ -70,7 +78,7 @@ export class Chao {
     const visita = (l, i, j) => {
       const p = this.pir[l], q = j * p.n + i, lado = 16 * 2 ** l, x0 = i * lado - MEIO, z0 = j * lado - MEIO, y0 = p.mi[q], y1 = p.ma[q], dx = Math.max(x0 - o.x, 0, o.x - x0 - lado), dz = Math.max(z0 - o.z, 0, o.z - z0 - lado), dy = Math.max(y0 - o.y, 0, o.y - y1), d = Math.hypot(dx, dy, dz);
       if (l > 0 && d < alc[l - 1]) { for (let b = 0; b < 2; b++) for (let a = 0; a < 2; a++) visita(l - 1, i * 2 + a, j * 2 + b); return; }
-      cx.min.set(x0, y0 - .5, z0); cx.max.set(x0 + lado, y1 + .3, z0 + lado); for (let q = 0; q < Fs.length; q++) { const z = S[q]; if (z.n < 300 && Fs[q].intersectsBox(cx)) z.a.array.set([x0, z0, lado, l], z.n++ * 4); } if (!this.motor.corteVisao || F.intersectsBox(cx)) ver.push({ x0, z0, lado, l, y0, y1, d }); else fora++;
+      cx.min.set(x0, y0 - .5, z0); cx.max.set(x0 + lado, y1 + .3, z0 + lado); for (let q = 0; q < Fs.length; q++) { const z = S[q]; if (z && z.n < 300 && (q < 2 || d < 60) && Fs[q].intersectsBox(cx)) z.a.array.set([x0, z0, lado, l], z.n++ * 4); } if (!this.motor.corteVisao || F.intersectsBox(cx)) ver.push({ x0, z0, lado, l, y0, y1, d }); else fora++;
     };
     const R = this.pir[NIVEIS_LOD - 1].n; for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) visita(NIVEIS_LOD - 1, i, j); ver.sort((a, b) => a.d - b.d);
     /* oclusão: cada bloco sobe a linha do horizonte por direção; quem fica inteiro abaixo dela não é desenhado */
@@ -97,8 +105,8 @@ export class Chao {
       vec3 pontoChao(){ int l = int(aNo.w + .5); vec2 g = position.xz, impar = fract(g * .5) * 2.; vec2 p = aNo.xy + g / ${Q}. * aNo.z; float h0 = alturaEm(p), d = distance(uOlho, vec3(p.x, h0, p.y)), k = clamp((d / uAlcance[l] - .72) / .24, 0., 1.);
         if (k > 0.) { p = aNo.xy + (g - impar * k) / ${Q}. * aNo.z; h0 = alturaEm(p); } vNivel = float(l) + k; return vec3(p.x, h0 + position.y * (.15 + aNo.z * .012), p.y); }`;
     const aplica = s => { Object.assign(s.uniforms, u); s.vertexShader = vert + '\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = pontoChao(); vMundo = transformed;'); };
-    const m = this.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = { ...m.defines, CHAO: 1, TRILHA: this.pista.trilha ? 1 : 0, VENTO: this.visual.vento ? 1 : 0 }; this.ajustes = { SULCOS: 1, VARIA: 1, REFLETE: 1 }; Object.assign(m.defines, this.ajustes);
-    m.onBeforeCompile = s => { aplica(s); s.fragmentShader = CHAO_PARS + '\n' + s.fragmentShader.replace('#include <map_fragment>', CHAO_COR).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pChao.rug;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(pChao.nor, 0.)).xyz);').replace('#include <aomap_fragment>', /* glsl */`{ float o = pChao.ao; reflectedLight.indirectDiffuse *= o; reflectedLight.indirectSpecular *= o * o; reflectedLight.directDiffuse *= mix(1., o, .25 + uCopa.x * smoothstep(uCopa.y, uCopa.z, distance(vMundo, uOlho))); float se = mix(1., .22, pChao.seco); reflectedLight.directSpecular *= se; reflectedLight.indirectSpecular *= mix(1., .45, pChao.seco); }
+    const m = this.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = { ...m.defines, CHAO: 1, TRILHA: this.pista.trilha ? 1 : 0, VENTO: this.visual.vento ? 1 : 0, RASO: this.visual.farois ? 1 : 0 }; this.ajustes = { SULCOS: 1, VARIA: 1, REFLETE: 1 }; Object.assign(m.defines, this.ajustes);
+    m.onBeforeCompile = s => { aplica(s); s.fragmentShader = CHAO_PARS + '\n' + s.fragmentShader.replace('#include <map_fragment>', CHAO_COR).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pChao.rug;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(pChao.nor, 0.)).xyz);').replace('#include <lights_fragment_begin>', RASANTE(.34)).replace('#include <aomap_fragment>', /* glsl */`{ float o = pChao.ao; reflectedLight.indirectDiffuse *= o; reflectedLight.indirectSpecular *= o * o; reflectedLight.directDiffuse *= mix(1., o, .25 + uCopa.x * smoothstep(uCopa.y, uCopa.z, distance(vMundo, uOlho))); float se = mix(1., .22, pChao.seco); reflectedLight.directSpecular *= se; reflectedLight.indirectSpecular *= mix(1., .45, pChao.seco); }
         #if REFLETE
           if (uTemReflexo > .5 && pChao.agua > .02) { vec2 q = gl_FragCoord.xy / uTela + pChao.nor.xz * .045; vec3 r = texture2D(uReflexo, vec2(q.x, q.y)).rgb; float f = .03 + .97 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 5.); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, r * f, pChao.agua * .9); }
         #endif`); };
@@ -106,7 +114,7 @@ export class Chao {
     const malha = this.malha = new T.Mesh(this.geo, m); malha.frustumCulled = false; malha.receiveShadow = true; malha.name = 'relevo'; malha.onBeforeRender = (r, c, cam) => this.geo.setDrawRange(...(cam === this.motor.reflexo.cam ? this.fMeia : this.fTudo));
     /* sombra: uma malha por cascata, só com os blocos que ela enxerga; a de longe usa meia grade, um palmo mais baixa para não manchar */
     const dep = new T.MeshDepthMaterial({ depthPacking: T.BasicDepthPacking }); dep.onBeforeCompile = aplica; dep.side = T.DoubleSide;
-    this.sombras = [0, 1].map(k => { const g = new T.InstancedBufferGeometry(); g.index = this.geo.index; for (const n of ['position', 'normal']) g.setAttribute(n, this.geo.attributes[n]); const z = { n: 0, a: new T.InstancedBufferAttribute(new Float32Array(300 * 4), 4).setUsage(T.DynamicDrawUsage) }; g.setAttribute('aNo', z.a); g.instanceCount = 0; g.boundingSphere = this.geo.boundingSphere; const e = new T.Mesh(g, m); e.layers.set(4); e.frustumCulled = false; e.castShadow = true; e.customDepthMaterial = dep; e.name = 'sombraRelevo'; e.position.y = k ? -.07 : -.012; e.onBeforeShadow = (r, o, c, cs) => { g.instanceCount = this.motor.qualCascata(cs) === k ? z.n : 0; g.setDrawRange(...(k || this.motor.nivel === 0 ? this.fMeia : this.fTudo)); }; this.grupo.add(e); z.g = g; return z; });
+    this.sombras = (this.visual.farois ? [0, 1, 2] : [0, 1]).map(k => { const g = new T.InstancedBufferGeometry(); g.index = this.geo.index; for (const n of ['position', 'normal']) g.setAttribute(n, this.geo.attributes[n]); const z = { n: 0, a: new T.InstancedBufferAttribute(new Float32Array(300 * 4), 4).setUsage(T.DynamicDrawUsage) }; g.setAttribute('aNo', z.a); g.instanceCount = 0; g.boundingSphere = this.geo.boundingSphere; const e = new T.Mesh(g, m); e.layers.set(4); e.frustumCulled = false; e.castShadow = true; e.customDepthMaterial = dep; e.name = 'sombraRelevo'; e.position.y = [-.012, -.07, -.16][k]; e.onBeforeShadow = (r, o, c, cs) => { g.instanceCount = this.motor.qualCascata(cs) === k ? z.n : 0; g.setDrawRange(...(k || this.motor.nivel === 0 ? this.fMeia : this.fTudo)); }; this.grupo.add(e); z.g = g; return z; });
     this.grupo.add(malha);
   }
   /* montanhas ao longe: anéis quadrados que continuam o relevo até 2,4 km */

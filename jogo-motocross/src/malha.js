@@ -6,7 +6,7 @@ import { TAU } from './util.js';
 const V = T.Vector3, cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t), sg = Math.sign;
 /* curva suave que passa por uma lista de medidas; k de 0 a 1 */
 export function trilho(est) { const n = est.length - 1; return k => { const f = Math.min(n - 1e-6, Math.max(0, k * n)), i = f | 0, t = f - i, A = est[Math.max(0, i - 1)], B = est[i], C = est[i + 1], D = est[Math.min(n, i + 2)]; return B.map((b, j) => cr(A[j], b, C[j], D[j], t)); }; }
-export const TIPO = { liso: 0, folha: 1, luz: 2, tecido: 3, pneu: 4, corrente: 5, numero: 6, lente: 7, colmeia: 8 };
+export const TIPO = { liso: 0, folha: 1, luz: 2, tecido: 3, pneu: 4, corrente: 5, numero: 6, lente: 7, colmeia: 8, led: 13, ledLuz: 14 };
 
 export class Malha {
   constructor(q = 1) { this.q = q; for (const k of 'pnucmoi') this[k] = []; this.tinta(0xffffff); this.osso = [0, 0, 0]; this.M = null; this.esp = false; this.par = o => o; this.plano = null; }

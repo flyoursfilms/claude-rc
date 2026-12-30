@@ -13,15 +13,16 @@ export class Motor {
   constructor(tela, nivel = 2) {
     const g = this.renderer = new T.WebGLRenderer({ canvas: tela, antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' }); g.info.autoReset = false; g.toneMapping = T.NoToneMapping; g.outputColorSpace = T.LinearSRGBColorSpace; g.shadowMap.enabled = true; g.shadowMap.type = T.PCFShadowMap; g.setClearColor(0, 1);
     this.tela = tela; this.cena = new T.Scene(); this.camera = new T.PerspectiveCamera(62, 1, .12, 4200); this.camera.layers.enable(1); this.escalaDin = 1; this.corteVisao = this.corteOclusao = this.usarLod = true; this.detalheExtra = 1;
-    this.comum = { uRuido: { value: texturaRuido() }, uTempo: { value: 0 }, uReflexo: { value: null }, uTemReflexo: { value: 0 }, uTela: { value: new T.Vector2(1, 1) }, uVento: { value: new T.Vector2(1, .3) } };
+    this.comum = { uRuido: { value: texturaRuido() }, uTempo: { value: 0 }, uReflexo: { value: null }, uTemReflexo: { value: 0 }, uTela: { value: new T.Vector2(1, 1) }, uVento: { value: new T.Vector2(1, .3) }, uNoite: { value: 0 }, uRebote: { value: new T.Color(0, 0, 0) } };
     this.imagem = new Imagem(this, this.comum); this.reflexo = new Reflexo(this); this.planoAgua = null; this.antes = []; this.nivel = -1; this.mudarNivel(nivel); this.tempos = [];
   }
   get n() { return NIVEIS[this.nivel]; }
   mudarNivel(i) { i = Math.max(0, Math.min(3, i)); this.nivel = i; const n = this.n; this.detalhe = n.detalhe; this.imagem.configurar(n); if (this.sol) this.sombra(this.sol); this.ajustar(true); this.aoMudar?.(n); }
   sombra(sol) { this.sol = sol; this.imagem.sol = sol; const s = sol.shadow, n = this.n; s.camera.far = n.alcance; s.camera.layers.enable(1); s.camera.layers.enable(4); s.radius = 2.2; s.bias = -.0006; s.normalBias = .045; if (s.mapSize.x !== n.sombra) { s.mapSize.set(n.sombra, n.sombra); s.map?.dispose(); s.map = null; } }
   /* o que cada cascata da sombra enxerga neste quadro: o que está fora dela não é desenhado nela */
-  cascatas(camera) { const l = this.sol; if (!l) return []; l.updateMatrixWorld(); l.shadow.updateMatrices(l, camera); return [l.shadow.getFrustum(0), l.shadow.getFrustum(1)]; }
-  qualCascata(cam) { const s = this.sol?.shadow; return s && cam === s.getCamera(1) ? 1 : 0; }
+  cascatas(camera) { const l = this.sol, f = this.farol; if (!l) return []; l.updateMatrixWorld(); l.shadow.updateMatrices(l, camera); const F = [l.shadow.getFrustum(0), l.shadow.getFrustum(1)]; if (f?.castShadow) F.push(f.shadow.getFrustum()); return F; }
+  /* 0 e 1 = sol de perto e de longe, 2 = farol de quem joga */
+  qualCascata(cam) { const s = this.sol?.shadow; return this.farol && cam === this.farol.shadow.camera ? 2 : s && cam === s.getCamera(1) ? 1 : 0; }
   ajustar(forca) {
     const w = this.larguraFixa ?? innerWidth, h = this.alturaFixa ?? innerHeight, n = this.n, r = Math.min(this.razaoFixa ?? devicePixelRatio ?? 1, n.razao, Math.sqrt(n.pixels / (w * h))) * this.escalaDin, W = Math.max(2, Math.round(w * r)), H = Math.max(2, Math.round(h * r)); if (!forca && this.W === W && this.H === H) return; this.W = W; this.H = H; this.renderer.setPixelRatio(1); this.renderer.setSize(W, H, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.imagem.tamanho(W, H, n); this.reflexo.tamanho(Math.max(64, Math.round(W * n.reflexo)), Math.max(64, Math.round(H * n.reflexo))); this.comum.uTela.value.set(W, H); this.comum.uReflexo.value = this.reflexo.alvo.texture;
   }

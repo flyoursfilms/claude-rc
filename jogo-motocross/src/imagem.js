@@ -1,6 +1,7 @@
 /* Imagem final. A cena é desenhada em luz real (HDR) e passa por: oclusão de ambiente + luz volumétrica (meia resolução),
    névoa de altura com dispersão, desfoque de movimento, brilho (bloom), curva de filme, correção de cor, vinheta, grão e lama na lente. */
 import * as T from '../lib/three.js';
+import { FAROL } from './farol.js';
 
 const V = /* glsl */`in vec3 position; out vec2 uv; void main(){ uv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`;
 const COMUM = /* glsl */`precision highp float; precision highp int; precision highp sampler2DShadow; in vec2 uv; out vec4 sai;
@@ -15,6 +16,18 @@ uniform vec2 uPx; uniform float uProj, uTempo, uDens, uPiso, uAlt, uG; uniform v
 #if VOLUME
 uniform highp sampler2DShadow uSombra; uniform mat4 uMS[2]; uniform vec4 uCasc[2]; uniform mat4 uVista;
 float claro(vec3 p){ float d = -(uVista * vec4(p, 1.)).z; int i = d < uCasc[0].y ? 0 : 1; if (d > uCasc[1].y) return 1.; vec4 q = uMS[i] * vec4(p, 1.); return texture(uSombra, vec3(q.xy, q.z - .0015)); }
+#if FAROIS
+uniform vec4 uFarP[4], uFarD[4]; uniform vec3 uFarC; uniform float uFarV;
+#if FAROIS > 1
+uniform highp sampler2DShadow uSomF; uniform mat4 uMF;
+#endif
+/* luz dos faróis que este ponto do ar manda para o olho: mais forte com o farol de frente, recortada pelos troncos no farol de quem joga */
+float noAr(vec3 p, vec3 rd){ float s = 0.; for (int i = 0; i < 4; i++) { if (uFarP[i].w <= 0.) continue; vec3 d = p - uFarP[i].xyz; float l = length(d) + .001; d /= l; float f = uFarP[i].w * smoothstep(uFarD[i].w, uFarD[i].w + .2, dot(d, uFarD[i].xyz)) / (1. + .035 * l * l) * (.5 + 1.1 * pow(max(dot(d, -rd), 0.), 6.)); if (f < .0004) continue;
+#if FAROIS > 1
+  if (i == 0) { vec4 q = uMF * vec4(p, 1.); q.xyz /= q.w; if (q.w > 0. && q.z < 1. && max(abs(q.x - .5), abs(q.y - .5)) < .5) f *= texture(uSomF, vec3(q.xy, q.z - .0012)); }
+#endif
+  s += f; } return s; }
+#endif
 #endif
 void main(){ float z = texture(uProf, uv).r; vec3 P = daVista(uv, min(z, .999999)); float n = ign(gl_FragCoord.xy + fract(uTempo * .0) * 5.); sai = vec4(0., 0., 0., 1.);
 #if AO
@@ -24,9 +37,17 @@ void main(){ float z = texture(uProf, uv).r; vec3 P = daVista(uv, min(z, .999999
     float ao = max(0., 1. - s * 5. / (pow(raio, 6.) * float(AO)) * raio); sai.a = mix(1., pow(ao, 1.15), smoothstep(140., 60., -P.z)); }
 #endif
 #if VOLUME
-  { vec3 W = (uInvV * vec4(P, 1.)).xyz, rd = W - uOlho; float L = length(rd); rd /= L; float fim = min(L, 130.), t0 = 0.; vec3 soma = vec3(0.); float c = dot(rd, uSol), fase = mix((1. - uG * uG) / pow(1. + uG * uG - 2. * uG * c, 1.5), 1., .32) * .0796, T = 1.;
-    for (int i = 0; i < VOLUME; i++) { float a = (float(i) + n) / float(VOLUME), t = fim * a * a, dt = fim * 2. * a / float(VOLUME); vec3 p = uOlho + rd * t; float d = uDens * exp(-max(p.y - uPiso, 0.) / uAlt) * (.55 + .9 * texture(uRuido, p.xz * .017 + vec2(uTempo * .006, p.y * .02)).r); float e = d * dt; soma += claro(p) * T * e * vec3(1.); T *= exp(-e); }
-    sai.rgb = soma * fase * uCorSol; }
+  { vec3 W = (uInvV * vec4(P, 1.)).xyz, rd = W - uOlho; float L = length(rd); rd /= L; float fim = min(L, 130.), t0 = 0.; vec3 soma = vec3(0.); float somaF = 0.; float c = dot(rd, uSol), fase = mix((1. - uG * uG) / pow(1. + uG * uG - 2. * uG * c, 1.5), 1., .32) * .0796, T = 1.;
+    for (int i = 0; i < VOLUME; i++) { float a = (float(i) + n) / float(VOLUME), t = fim * a * a, dt = fim * 2. * a / float(VOLUME); vec3 p = uOlho + rd * t; float d = uDens * exp(-max(p.y - uPiso, 0.) / uAlt) * (.55 + .9 * texture(uRuido, p.xz * .017 + vec2(uTempo * .006, p.y * .02)).r); float e = d * dt; soma += claro(p) * T * e * vec3(1.);
+#if FAROIS
+      somaF += noAr(p, rd) * T * e;
+#endif
+      T *= exp(-e); }
+    sai.rgb = soma * fase * uCorSol;
+#if FAROIS
+    sai.rgb += somaF * uFarC * uFarV;
+#endif
+  }
 #endif
 }`;
 /* borra sem passar por cima de bordas de objetos */
@@ -51,7 +72,7 @@ void main(){ vec3 c = texture(uCena, uv).rgb; float z = texture(uProf, uv).r, zm
 const DESCE = COMUM + /* glsl */`uniform sampler2D uTex; uniform vec2 uPx; uniform float uPrimeira; vec3 l(vec2 o){ vec3 c = min(texture(uTex, uv + o * uPx).rgb, vec3(24.)); return uPrimeira > .5 ? c / (1. + max(c.r, max(c.g, c.b)) * .25) : c; } void main(){ vec3 c = l(vec2(0.)) * .25 + (l(vec2(-1., -1.)) + l(vec2(1., -1.)) + l(vec2(-1., 1.)) + l(vec2(1.))) * .125 + (l(vec2(-2., 0.)) + l(vec2(2., 0.)) + l(vec2(0., 2.)) + l(vec2(0., -2.))) * .0625; sai = vec4(c, 1.); }`;
 const SOBE = COMUM + /* glsl */`uniform sampler2D uTex, uMais; uniform vec2 uPx; uniform float uPeso; void main(){ vec3 c = vec3(0.); for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) c += texture(uTex, uv + vec2(i, j) * uPx).rgb * (i == 0 ? 2. : 1.) * (j == 0 ? 2. : 1.); sai = vec4(texture(uMais, uv).rgb + c / 16. * uPeso, 1.); }`;
 
-const FINAL = COMUM + PROF + /* glsl */`uniform sampler2D uTex, uBloom, uRuido, uManchas; uniform vec2 uPx; uniform mat4 uVPant; uniform mat4 uMotoInv[6], uMotoAnt[6]; uniform int uMotos; uniform float uBorra, uExpo, uBrilho, uVinheta, uGrao, uTempo, uLama, uPingos, uAberra, uEsmaece; uniform vec3 uSombraC, uMeioC, uAltaC; uniform float uSat, uContraste, uVel;
+const FINAL = COMUM + PROF + /* glsl */`uniform sampler2D uTex, uBloom, uRuido, uManchas; uniform vec2 uPx; uniform mat4 uVPant; uniform mat4 uMotoInv[6], uMotoAnt[6]; uniform int uMotos; uniform float uLuar, uBorra, uExpo, uBrilho, uVinheta, uGrao, uTempo, uLama, uPingos, uAberra, uEsmaece; uniform vec3 uSombraC, uMeioC, uAltaC; uniform float uSat, uContraste, uVel;
 vec3 aces(vec3 v){ v = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777) * v; vec3 a = v * (v + .0245786) - .000090537, b = v * (.983729 * v + .432951) + .238081; return clamp(mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602) * (a / b), 0., 1.); }
 vec3 le(vec2 q){ return texture(uTex, q).rgb; }
 void main(){ vec2 q = uv; float suja = 0.;
@@ -65,7 +86,7 @@ void main(){ vec2 q = uv; float suja = 0.;
     vec4 h = uVPant * A; vec2 v = (uv - (h.xy / h.w * .5 + .5)) * uBorra; float m = length(v * vec2(uPx.y / uPx.x, 1.)); if (naMoto) v *= .5; v *= min(1., .055 / max(m, 1e-5)); if (m > uPx.y * .7) { float n = ign(gl_FragCoord.xy) - .5, zm = metros(z), w = 1.; for (int i = 0; i < 8; i++) { vec2 s = q + v * ((float(i) + .5 + n) / 8. - .5); float zs = metros(texture(uProf, s).r), g = zs < zm - .6 - zm * .05 ? .06 : 1.; c += le(s) * g; w += g; } c /= w; } }
 #endif
   vec3 b = texture(uBloom, uv).rgb; b = b / max(vec3(.02), 1. - min(b * .0, .9)); c = mix(c, b, uBrilho); c += b * suja * .25; c = mix(c, vec3(.07, .046, .029) * (.35 + dot(b, vec3(1.1))), suja * .78);
-  c *= uExpo; vec2 e = uv - .5; c *= mix(1., smoothstep(.95, .28, length(e * vec2(1.05, .95))), uVinheta); c = aces(c);
+  c *= uExpo; { float lu = dot(c, vec3(.25, .6, .15)); c = mix(c, lu * vec3(.62, .92, 1.5), uLuar * smoothstep(.22, .0, lu)); } /* no escuro o olho perde a cor: sobra um cinza azulado */ vec2 e = uv - .5; c *= mix(1., smoothstep(.95, .28, length(e * vec2(1.05, .95))), uVinheta); c = aces(c);
   /* correção de cor: sombras, meios e altas cada uma com sua tinta */
   float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, uSat); c = mix(vec3(.42), c, uContraste); c = max(c, 0.); c = pow(c, 1. / max(uMeioC, vec3(.2))); c += uSombraC * (1. - smoothstep(0., .45, l)); c *= mix(vec3(1.), uAltaC, smoothstep(.35, 1., l)); c = clamp(c, 0., 1.);
   c = mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); float g = fract(sin(dot(gl_FragCoord.xy + fract(uTempo) * 61.7, vec2(12.9898, 78.233))) * 43758.5453) - .5; c += g * (uGrao * (1. - l * .6) + .004); sai = vec4(c * uEsmaece, 1.); }`;
@@ -83,10 +104,10 @@ export class Imagem {
     this.motor = motor; this.cam = new T.Camera(); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); g.boundingSphere = new T.Sphere(new T.Vector3(), 9); this.quadro = new T.Mesh(g); this.quadro.frustumCulled = false; this.cenaQ = new T.Scene(); this.cenaQ.add(this.quadro); this.cenaQ.matrixWorldAutoUpdate = false;
     const v2 = () => ({ value: new T.Vector2() }), prof = this.prof = { uProf: { value: null }, uCorte: v2(), uInvP: { value: new T.Matrix4() }, uInvV: { value: new T.Matrix4() }, uOlho: { value: new T.Vector3() } }, ar = this.ar = { uSol: { value: new T.Vector3(0, 1, 0) }, uCorSol: { value: new T.Color(1, 1, 1) }, uDens: { value: .002 }, uPiso: { value: 0 }, uAlt: { value: 30 }, uG: { value: .72 }, uTempo: comum.uTempo, uRuido: comum.uRuido, uNevoa: { value: new T.Color(.5, .6, .7) } };
     const mat = (f, u, d = {}) => new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: V, fragmentShader: f, uniforms: u, defines: d, depthTest: false, depthWrite: false, blending: T.NoBlending });
-    this.mMeia = mat(MEIA, { ...prof, ...ar, uPx: v2(), uProj: { value: 1 }, uSombra: { value: null }, uMS: { value: [new T.Matrix4(), new T.Matrix4()] }, uCasc: { value: [new T.Vector4(), new T.Vector4()] }, uVista: { value: new T.Matrix4() } }, { AO: 10, VOLUME: 18 });
+    this.mMeia = mat(MEIA, { ...prof, ...ar, uPx: v2(), uProj: { value: 1 }, uSombra: { value: null }, uMS: { value: [new T.Matrix4(), new T.Matrix4()] }, uCasc: { value: [new T.Vector4(), new T.Vector4()] }, uVista: { value: new T.Matrix4() }, ...FAROL, uFarV: { value: .17 }, uSomF: { value: null }, uMF: { value: new T.Matrix4() } }, { AO: 10, VOLUME: 18, FAROIS: 0 });
     this.mBorra = mat(BORRA, { ...prof, uTex: { value: null }, uDir: v2() }); this.mCompoe = mat(COMPOE, { ...prof, ...ar, uCena: { value: null }, uMeia: { value: null }, uPxM: v2(), uForcaAO: { value: 1 }, uLongeD: { value: 3500 }, uBase: { value: new T.Vector4() } }, { MEIA_LIGADA: 1, VOLUME: 18 });
     this.mDesce = mat(DESCE, { uTex: { value: null }, uPx: v2(), uPrimeira: { value: 0 } }); this.mSobe = mat(SOBE, { uTex: { value: null }, uMais: { value: null }, uPx: v2(), uPeso: { value: 1 } });
-    const m6 = () => ({ value: [...Array(6)].map(() => new T.Matrix4()) }); this.mFinal = mat(FINAL, { ...prof, uTex: { value: null }, uBloom: { value: null }, uRuido: comum.uRuido, uManchas: { value: texturaManchas() }, uPx: v2(), uVPant: { value: new T.Matrix4() }, uMotoInv: m6(), uMotoAnt: m6(), uMotos: { value: 0 }, uBorra: { value: 0 }, uExpo: { value: 1 }, uBrilho: { value: .12 }, uVinheta: { value: .5 }, uGrao: { value: .03 }, uTempo: comum.uTempo, uLama: { value: 0 }, uPingos: { value: 0 }, uAberra: { value: 0 }, uEsmaece: { value: 1 }, uSombraC: { value: new T.Vector3() }, uMeioC: { value: new T.Vector3(1, 1, 1) }, uAltaC: { value: new T.Vector3(1, 1, 1) }, uSat: { value: 1 }, uContraste: { value: 1 }, uVel: { value: 0 } }, { BORRAO: 6, LENTE: 1 });
+    const m6 = () => ({ value: [...Array(6)].map(() => new T.Matrix4()) }); this.mFinal = mat(FINAL, { ...prof, uTex: { value: null }, uBloom: { value: null }, uRuido: comum.uRuido, uManchas: { value: texturaManchas() }, uPx: v2(), uVPant: { value: new T.Matrix4() }, uMotoInv: m6(), uMotoAnt: m6(), uMotos: { value: 0 }, uBorra: { value: 0 }, uLuar: { value: 0 }, uExpo: { value: 1 }, uBrilho: { value: .12 }, uVinheta: { value: .5 }, uGrao: { value: .03 }, uTempo: comum.uTempo, uLama: { value: 0 }, uPingos: { value: 0 }, uAberra: { value: 0 }, uEsmaece: { value: 1 }, uSombraC: { value: new T.Vector3() }, uMeioC: { value: new T.Vector3(1, 1, 1) }, uAltaC: { value: new T.Vector3(1, 1, 1) }, uSat: { value: 1 }, uContraste: { value: 1 }, uVel: { value: 0 } }, { BORRAO: 6, LENTE: 1 });
     this.ligado = { ao: true, volume: true, borrao: true, bloom: true, cor: true, lente: true }; this.vpAnt = new T.Matrix4(); this.vp = new T.Matrix4(); this.motos = []; this.passes = 0;
   }
   tamanho(w, h, n) {
@@ -96,18 +117,18 @@ export class Imagem {
   soltar() { for (const t of [this.cena, this.comp, this.meiaA, this.meiaB, ...(this.bl ?? []).flat()]) t?.dispose(); this.cena?.depthTexture?.dispose(); }
   definir(m, d) { let muda = false; for (const k in d) if (m.defines[k] !== d[k]) { m.defines[k] = d[k]; muda = true; } if (muda) m.needsUpdate = true; }
   configurar(n) { // liga e desliga cada efeito sem recriar nada
-    const L = this.ligado, ao = L.ao ? n.ao : 0, vo = L.volume ? n.volume : 0; this.definir(this.mMeia, { AO: ao, VOLUME: vo }); this.definir(this.mCompoe, { MEIA_LIGADA: ao || vo ? 1 : 0, VOLUME: vo }); this.definir(this.mFinal, { BORRAO: L.borrao ? n.borrao : 0, LENTE: L.lente ? 1 : 0 }); this.usaMeia = !!(ao || vo); this.temVolume = !!vo; }
+    const L = this.ligado, ao = L.ao ? n.ao : 0, vo = L.volume ? n.volume : 0; this.definir(this.mMeia, { AO: ao, VOLUME: vo, FAROIS: this.noite ? n.volume > 12 ? 2 : 1 : 0 }); this.definir(this.mCompoe, { MEIA_LIGADA: ao || vo ? 1 : 0, VOLUME: vo }); this.definir(this.mFinal, { BORRAO: L.borrao ? n.borrao : 0, LENTE: L.lente ? 1 : 0 }); this.usaMeia = !!(ao || vo); this.temVolume = !!vo; }
   passe(m, alvo) { const g = this.motor.renderer; this.quadro.material = m; g.setRenderTarget(alvo); g.render(this.cenaQ, this.cam); this.passes++; }
   /* visual da pista: névoa, exposição e correção de cor */
   estilo(v, sol, corSol) {
-    const a = this.ar, n = v.nevoa ?? {}, c = v.cor ?? {}, f = this.mFinal.uniforms, on = this.ligado.cor; a.uSol.value.copy(sol); a.uCorSol.value.copy(corSol).multiplyScalar(n.sol ?? 1); a.uNevoa.value.setRGB(...(n.cor ?? [.5, .6, .7])); a.uDens.value = n.dens ?? .002; a.uPiso.value = n.piso ?? 0; a.uAlt.value = n.alt ?? 30; a.uG.value = n.g ?? .72;
-    f.uExpo.value = v.expo ?? 1; f.uSat.value = on ? c.sat ?? 1.05 : 1; f.uContraste.value = on ? c.contraste ?? 1.06 : 1; f.uSombraC.value.set(...(on ? c.sombra ?? [0, 0, 0] : [0, 0, 0])); f.uMeioC.value.set(...(on ? c.meio ?? [1, 1, 1] : [1, 1, 1])); f.uAltaC.value.set(...(on ? c.alta ?? [1, 1, 1] : [1, 1, 1])); f.uVinheta.value = on ? v.vinheta ?? .55 : 0; f.uGrao.value = v.grao ?? .013; f.uBrilho.value = this.ligado.bloom ? v.brilho ?? .1 : 0; f.uPingos.value = v.pingos ?? 0;
+    const a = this.ar, n = v.nevoa ?? {}, c = v.cor ?? {}, f = this.mFinal.uniforms, on = this.ligado.cor; this.noite = !!v.farois; this.configurar(this.motor.n); a.uSol.value.copy(sol); a.uCorSol.value.copy(corSol).multiplyScalar(n.sol ?? 1); a.uNevoa.value.setRGB(...(n.cor ?? [.5, .6, .7])); a.uDens.value = n.dens ?? .002; a.uPiso.value = n.piso ?? 0; a.uAlt.value = n.alt ?? 30; a.uG.value = n.g ?? .72;
+    f.uExpo.value = v.expo ?? 1; f.uLuar.value = v.luar ?? 0; f.uSat.value = on ? c.sat ?? 1.05 : 1; f.uContraste.value = on ? c.contraste ?? 1.06 : 1; f.uSombraC.value.set(...(on ? c.sombra ?? [0, 0, 0] : [0, 0, 0])); f.uMeioC.value.set(...(on ? c.meio ?? [1, 1, 1] : [1, 1, 1])); f.uAltaC.value.set(...(on ? c.alta ?? [1, 1, 1] : [1, 1, 1])); f.uVinheta.value = on ? v.vinheta ?? .55 : 0; f.uGrao.value = v.grao ?? .013; f.uBrilho.value = this.ligado.bloom ? v.brilho ?? .1 : 0; f.uPingos.value = v.pingos ?? 0;
   }
   desenhar(cena, camera, dt, saida = null) {
     const g = this.motor.renderer, W = this.w, H = this.h, p = this.prof, F = this.mFinal.uniforms; this.passes = 0; g.setRenderTarget(this.cena); g.render(cena, camera); this.infoCena = { chamadas: g.info.render.calls, triangulos: g.info.render.triangles };
     p.uProf.value = this.cena.depthTexture; p.uCorte.value.set(camera.near, camera.far); p.uInvP.value.copy(camera.projectionMatrixInverse); p.uInvV.value.copy(camera.matrixWorld); p.uOlho.value.setFromMatrixPosition(camera.matrixWorld); const auto = g.shadowMap.autoUpdate; g.shadowMap.autoUpdate = false;
     if (this.usaMeia) {
-      const m = this.mMeia, u = m.uniforms, w = this.meiaA.width, h = this.meiaA.height; u.uPx.value.set(1 / w, 1 / h); u.uProj.value = camera.projectionMatrix.elements[5] * .5; const s = this.sol?.shadow; if (this.temVolume && s?.map?.depthTexture) { u.uSombra.value = s.map.depthTexture; u.uVista.value.copy(camera.matrixWorldInverse); for (let i = 0; i < 2; i++) { u.uMS.value[i].copy(s.getMatrix(i)); u.uCasc.value[i].copy(s._cascadeData[i]); } }
+      const m = this.mMeia, u = m.uniforms, w = this.meiaA.width, h = this.meiaA.height; u.uPx.value.set(1 / w, 1 / h); u.uProj.value = camera.projectionMatrix.elements[5] * .5; const s = this.sol?.shadow; if (this.temVolume && s?.map?.depthTexture) { u.uSombra.value = s.map.depthTexture; u.uVista.value.copy(camera.matrixWorldInverse); for (let i = 0; i < 2; i++) { u.uMS.value[i].copy(s.getMatrix(i)); u.uCasc.value[i].copy(s._cascadeData[i]); } } const fs = this.motor.farol?.shadow; if (m.defines.FAROIS > 1) { if (fs?.map?.depthTexture) { u.uSomF.value = fs.map.depthTexture; u.uMF.value.copy(fs.matrix); } else this.definir(m, { FAROIS: 1 }); }
       this.passe(m, this.meiaA); const b = this.mBorra.uniforms; b.uTex.value = this.meiaA.texture; b.uDir.value.set(1.4 / w, 0); this.passe(this.mBorra, this.meiaB); b.uTex.value = this.meiaB.texture; b.uDir.value.set(0, 1.4 / h); this.passe(this.mBorra, this.meiaA); this.mCompoe.uniforms.uMeia.value = this.meiaA.texture; this.mCompoe.uniforms.uPxM.value.set(1 / w, 1 / h);
     }
     this.mCompoe.uniforms.uCena.value = this.cena.texture; this.passe(this.mCompoe, this.comp);

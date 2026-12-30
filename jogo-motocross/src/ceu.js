@@ -21,11 +21,14 @@ export function texturaRuido(lado = 256, semente = 3) {
 export class Ceu {
   constructor(motor, cena) {
     this.motor = motor; this.cena = cena ?? motor.cena; this.sol = new T.Vector3(0, 1, 0);
-    this.u = { uBase: { value: null }, uGanho: { value: null }, uCorte: { value: .54 }, uK: { value: 6 }, uGiro: { value: 0 }, uForca: { value: 1 }, uChao: { value: new T.Color() }, uTinta: { value: new T.Color(1, 1, 1) }, uTeto: { value: 60 } };
+    this.u = { uBase: { value: null }, uGanho: { value: null }, uCorte: { value: .54 }, uK: { value: 6 }, uGiro: { value: 0 }, uForca: { value: 1 }, uChao: { value: new T.Color() }, uTinta: { value: new T.Color(1, 1, 1) }, uTeto: { value: 60 }, uEstrelas: { value: 0 } };
     const vert = /* glsl */`varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.); gl_Position = vec4(p.xy, p.w * .9999995, p.w); }`;
-    const frag = /* glsl */`uniform sampler2D uBase, uGanho; uniform float uCorte, uK, uGiro, uForca, uTeto; uniform vec3 uChao, uTinta; varying vec3 vDir;
+    const frag = /* glsl */`uniform sampler2D uBase, uGanho; uniform float uCorte, uK, uGiro, uForca, uTeto, uEstrelas; uniform vec3 uChao, uTinta; varying vec3 vDir;
+      /* estrelas: um ponto por casa de uma grade em volta do céu, com brilho e cor sorteados */
+      vec3 estrelas(vec3 d, float k, float raro){ vec3 p = d * k, c = floor(p), h = fract(sin(vec3(dot(c, vec3(127.1, 311.7, 74.7)), dot(c, vec3(269.5, 183.3, 246.1)), dot(c, vec3(113.5, 271.9, 124.6)))) * 43758.5453); float px = max(length(fwidth(d)), .0006), r = length((p - c - .5 - (h - .5) * .7) / k), m = pow(fract(h.x * 91.7 + h.y * 13.3), raro); return mix(vec3(1., .82, .66), vec3(.7, .84, 1.), h.z) * m * smoothstep(px * (.75 + .9 * m), 0., r); }
       void main(){ vec3 d = normalize(vDir); float v = acos(clamp(d.y, -1., 1.)) / 3.14159265, u = fract((atan(d.z, d.x) - uGiro) / 6.2831853); vec2 p = vec2(u, 1. - min(v / uCorte, .998));
         vec3 c = textureLod(uBase, p, 0.).rgb * exp2(textureLod(uGanho, p, 0.).r * uK); c = min(c, vec3(uTeto)) * uForca * uTinta;
+        if (uEstrelas > 0. && d.y > 0.) { float al = smoothstep(.02, .4, d.y), via = exp(-pow(dot(d, normalize(vec3(.62, .34, -.7))) * 3.4, 2.)); c += uEstrelas * al * (estrelas(d, 46., 13.) * 2.6 + estrelas(d, 105., 9.) * (.3 + 1.1 * via) + vec3(.55, .62, .85) * via * .008); }
         c = mix(c, uChao, smoothstep(uCorte - .035, uCorte + .01, v)); gl_FragColor = vec4(c, 1.); }`;
     this.mat = new T.ShaderMaterial({ uniforms: this.u, vertexShader: vert, fragmentShader: frag, side: T.BackSide, depthWrite: false, toneMapped: false });
     this.malha = new T.Mesh(new T.IcosahedronGeometry(10, 3), this.mat); this.malha.frustumCulled = false; this.malha.renderOrder = 900; this.malha.name = 'ceu';
@@ -37,7 +40,7 @@ export class Ceu {
     const az = (c.azimute ?? 40) * Math.PI / 180, al = (c.altura ?? 90 - d.v * 180) * Math.PI / 180; u.uGiro.value = az - d.u * 2 * Math.PI; this.sol.set(Math.cos(az) * Math.cos(al), Math.sin(al), Math.sin(az) * Math.cos(al));
     this.luz.position.copy(this.sol); this.luz.color.setRGB(...(c.cor ?? [1, .95, .88])); this.luz.intensity = c.sol ?? 3; u.uChao.value.setRGB(...(c.rebate ?? [.12, .09, .06]));
     /* luz de todos os lados: a foto sem o disco do sol, que já é a luz direta */
-    const g = this.motor.renderer, pm = new T.PMREMGenerator(g), s = new T.Scene(); u.uTeto.value = c.tetoIbl ?? 5; s.add(this.malha); this.alvo?.dispose(); this.alvo = pm.fromScene(s, .01, .1, 100); s.remove(this.malha); u.uTeto.value = 60; pm.dispose(); u.uChao.value.multiplyScalar(.8);
+    const g = this.motor.renderer, pm = new T.PMREMGenerator(g), s = new T.Scene(); u.uTeto.value = c.tetoIbl ?? 5; u.uEstrelas.value = 0; s.add(this.malha); this.alvo?.dispose(); this.alvo = pm.fromScene(s, .01, .1, 100); s.remove(this.malha); u.uTeto.value = 60; u.uEstrelas.value = c.estrelas ?? 0; pm.dispose(); u.uChao.value.multiplyScalar(.8);
     const cena = this.cena; cena.environment = this.alvo.texture; cena.environmentIntensity = c.ambiente ?? 1; cena.add(this.malha, this.luz); return this;
   }
   liberar() { this.u.uBase.value?.dispose(); this.u.uGanho.value?.dispose(); this.alvo?.dispose(); this.malha.geometry.dispose(); this.mat.dispose(); this.luz.dispose?.(); }

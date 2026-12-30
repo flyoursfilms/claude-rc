@@ -68,3 +68,13 @@ export const VISUAIS = {
     flora: [{ e: 'seca', n: 46, margem: 5, tom: [1.05, .95, .8] }, { e: 'moita', n: 330, margem: 2.8, escala: .75, tom: [1.7, 1.25, .8] }, { e: 'arbusto', n: 60, margem: 4, agrupa: .4, escala: .7, tom: [1.5, 1.2, .8] }], capim: { altura: .3, raiz: [.2, .14, .06], ponta: [.52, .4, .2], seca: [.68, .5, .26], qSeca: .95, dens: .7 }, pedras: { n: 520, k: 1.15, tom: [1.25, .92, .7] },
   },
 };
+
+/* a mesma pista de noite: céu de lua, sombra azulada e névoa escura, para o farol aparecer no ar */
+const LUAR = { deserto: .34, dunas: .36, pedreira: .42, barro: .75, monte: .62 }; // chão claro devolve luar demais
+export function noturno(v, id) {
+  if (v.noite) return v; const n = v.nevoa ?? {}, seco = v.vento ? 1 : 0, k = LUAR[id] ?? 1;
+  return { ...v, noite: true, farois: k < .5 ? .62 : 1,
+    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: .12, tinta: [.6, .82, 1.2], estrelas: 1, ambiente: 5.6 * Math.sqrt(k), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
+    nevoa: { ...n, cor: [.0098, .0142, .0225], dens: Math.min(.0085, Math.max(.0034, (n.dens ?? .002) * 1.1)), g: .6, sol: 1 },
+    expo: 1.42, luar: .85, cor: { sat: 1.02, contraste: 1.05, sombra: [-.001, .001, .007], alta: [1.02, 1, .97] }, brilho: .2, vinheta: .5, agua: v.agua && { ...v.agua, luz: 1.4 }, poeira: seco ? .8 : 1 };
+}

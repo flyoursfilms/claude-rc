@@ -12,6 +12,7 @@ export const VISUAIS = {
     nevoa: { cor: [.05, .062, .08], dens: .0045, piso: 0, alt: 26, g: .6, sol: .55 }, expo: 1.1, cor: { sat: 1.08, contraste: 1.1, sombra: [-.004, .0, .012], alta: [.98, 1, 1.03] }, brilho: .16, montanhas: 0, verdeLonge: 0, noite: true,
   },
   dunas: {
+    agua: { turva: .26, cor: [.016, .085, .095], raso: [.15, .24, .2] },
     ceu: { azimute: 130, altura: 42, sol: 4.3, cor: [1, .95, .86], ceu: 1.25, ambiente: 1.7, rebate: [.34, .27, .17] },
     camadas: ['dense_sand', 'damp_sand', 'dirt_floor', 'sparse_grass', 'sand_01'], escala: [.24, .34, .36, .4, .22], tom: [[1.15, 1.1, 1], [1.25, 1.25, 1.35], [.78, .92, 1], [1.5, 1.9, 1.8], [.95, .93, .92]],
     nevoa: { cor: [.6, .7, .82], dens: .0013, piso: 0, alt: 30, g: .7, sol: .8 }, expo: .82, cor: { sat: 1.12, contraste: 1.05, sombra: [-.003, .003, .012], alta: [1.02, 1, .97] }, brilho: .1, montanhas: .12, verdeLonge: .5, mataLonge: .1, corMata: [.09, .12, .05],
@@ -70,11 +71,11 @@ export const VISUAIS = {
 };
 
 /* a mesma pista de noite: céu de lua, sombra azulada e névoa escura, para o farol aparecer no ar */
-const LUAR = { deserto: .34, dunas: .36, pedreira: .42, barro: .75, monte: .62 }; // chão claro devolve luar demais
+const LUAR = { deserto: .34, dunas: .36, pedreira: .42, barro: .75, monte: .62 }, COPA = { encosta: 1.9, pinhal: 1.35, cachoeira: 1.45, rio: 1.25 }; // chão claro devolve luar demais; mata fechada precisa de um pouco mais de luz solta
 export function noturno(v, id) {
   if (v.noite) return v; const n = v.nevoa ?? {}, seco = v.vento ? 1 : 0, k = LUAR[id] ?? 1;
   return { ...v, noite: true, farois: k < .5 ? .62 : 1,
-    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: v.chuva ? .07 : .12, tinta: [.6, .82, 1.2], estrelas: v.chuva ? 0 : 1, ambiente: 5.6 * Math.sqrt(k), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
+    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: v.chuva ? .07 : .12, tinta: [.6, .82, 1.2], estrelas: v.chuva ? 0 : 1, ambiente: 5.6 * Math.sqrt(k) * (COPA[id] ?? 1), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
     nevoa: { ...n, cor: [.0098, .0142, .0225], dens: Math.min(.0085, Math.max(.0034, (n.dens ?? .002) * 1.1)), g: .6, sol: 1 },
     expo: 1.42, luar: .85, cor: { sat: 1.02, contraste: 1.05, sombra: [-.001, .001, .007], alta: [1.02, 1, .97] }, brilho: .2, vinheta: .5, agua: v.agua && { ...v.agua, luz: 1.4 }, poeira: seco ? .8 : 1 };
 }

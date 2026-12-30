@@ -39,7 +39,7 @@ export const PISTAS = [
     solo: { pista: { mu: 1.06, rola: .02 }, fora: { mu: .95, rola: .03 } }, mato: 0,
   },
   {
-    id: 'dunas', nome: 'Dunas e Lagoas', lugar: 'Litoral, manhã de sol', semente: 23, largura: 11, voltas: 2, ombro: 9, barranco: 1.9, alisaMorro: 13, ondas: .13, miudo: .07,
+    id: 'dunas', nome: 'Dunas e Lagoas', lugar: 'Litoral, manhã de sol', semente: 23, largura: 11, voltas: 2, areia: 1, ombro: 9, barranco: 1.9, alisaMorro: 13, ondas: .13, miudo: .07,
     texto: 'Areia funda e lagoas espelhadas entre as dunas. Acelere cedo: parar aqui é afundar.',
     tracado: [[-150, 150, 22], [60, 164, 22], [150, 112, 22], [122, 40, 19], [20, 62, 16], [-34, 22, 16], [30, -32, 16], [150, -40, 22], [164, -122, 22], [60, -160, 20], [0, -100, 16], [-66, -132, 16], [-150, -120, 22], [-160, -34, 18], [-88, 2, 14], [-172, 66, 17]],
     relevo: ond => (x, z) => { const u = x * .8 + z * .6, v = z * .8 - x * .6, w = ond(u * .0075, v * .013, 3), c = 1 - Math.abs(2 * ond(u * .009 + 5, v * .017 + 3, 2) - 1); return 15 * w + 9 * c * c - 11.5 + .5 * ond(x * .09, z * .09, 2) + 16 * borda(x, z, ond, 200, 275); },
@@ -48,7 +48,7 @@ export const PISTAS = [
       [{ tipo: 'duplo', h: 1.7, ang: 26, vao: 12 }], [], [], [{ tipo: 'mesa', h: 2.2, ang: 26, topo: 16 }], [], [{ tipo: 'rolos', alturas: [1, 1.3, 1], passo: 9.5 }],
       [{ tipo: 'mesa', h: 1.7, ang: 25, topo: 10 }], [{ tipo: 'duplo', h: 1.5, ang: 25, vao: 10 }], [], [{ tipo: 'mesa', h: 1.9, ang: 25, topo: 13 }], [], [{ tipo: 'duplo', h: 1.5, ang: 25, vao: 10 }], [{ tipo: 'rolos', alturas: [.9, 1.1], passo: 9 }],
     ],
-    agua: { nivel: -1.2, vaus: [[.118, 9]] }, solo: { pista: { mu: .82, rola: .055 }, fora: { mu: .7, rola: .11 } }, mato: .28,
+    agua: { nivel: -1.2, vaus: [[.1325, 22]] }, solo: { pista: { mu: .82, rola: .055 }, fora: { mu: .7, rola: .11 } }, mato: .28,
   },
   {
     id: 'mata', nome: 'Mata Atlântica', lugar: 'Serra, chuva', semente: 37, largura: 8.8, voltas: 2, ombro: 6, barranco: 1.6, ondas: .09, pocas: 1,
@@ -76,7 +76,7 @@ export const PISTAS = [
   },
   /* ---------- trilhas ---------- */
   {
-    id: 'pinhal', nome: 'Trilha do Pinhal', lugar: 'Serra, sol entre os pinheiros', semente: 73, trilha: 1, largura: 2.2, voltas: 1, inicio: [0, .16], serpe: [1.5, 33], alisa: 6, ombro: 5, corte: 2.4, barranco: .5, canal: .1, miudo: .05, limiarReta: .03,
+    id: 'pinhal', nome: 'Trilha do Pinhal', curto: 'Pinhal', lugar: 'Serra, sol entre os pinheiros', semente: 73, trilha: 1, largura: 2.2, voltas: 1, inicio: [0, .16], serpe: [1.5, 33], alisa: 6, ombro: 5, corte: 2.4, barranco: .5, canal: .1, miudo: .05, limiarReta: .03,
     texto: 'Estradinha de terra que vira trilha entre pinheiros altos. Raízes, troncos e ladeiras: olhe longe.',
     tracado: [[-160, 138, 14, 4, 7], [-52, 158, 14, 5, 7], [-8, 126, 12, 7, 3], [48, 150, 12, 10, 2.8], [112, 146, 14, 16, 2.6], [152, 104, 13, 21, 2.2], [128, 58, 11, 17, 2], [84, 86, 10, 12, 1.8], [38, 78, 10, 8, 2], [28, 28, 11, 10, 2.4], [78, 8, 11, 16, 2], [140, 6, 12, 25, 1.8], [168, -46, 13, 27, 2.2], [128, -92, 12, 20, 2], [74, -66, 11, 12, 2], [30, -104, 12, 8, 2.6], [-22, -148, 13, 6, 3], [-92, -150, 13, 9, 2.6], [-128, -102, 11, 15, 2], [-74, -64, 11, 10, 1.8], [-28, -28, 11, 6, 2.2], [-60, 18, 11, 8, 2], [-118, -12, 11, 15, 1.8], [-162, 30, 12, 18, 2], [-128, 76, 11, 10, 2.4], [-182, 98, 11, 6, 4]],
     larguras: [[0, .82, 7], [1, .5, 3.4]], alturas: [[4, .5, 17.5], [10, .45, 18], [10, .75, 23.5], [21, .5, 9.5], [21, .85, 14.5]],
@@ -120,7 +120,7 @@ export const PISTAS = [
     solo: { pista: { mu: .84, rola: .03 }, fora: { mu: .62, rola: .085 } }, mato: 1, molhado: .55,
   },
   {
-    id: 'monte', nome: 'Subida do Monte', lugar: 'Montanha, manhã acima das nuvens', semente: 43, trilha: 1, largura: 1, voltas: 1, inicio: [0, .16], serpe: [1.1, 26], alisa: 5, ombro: 3, corte: 1.7, barranco: .3, canal: .11, miudo: .05, limiarReta: .03, vMin: 8.5, vMax: 18, rocha: [.72, 1.15],
+    id: 'monte', nome: 'Subida do Monte', curto: 'Monte', lugar: 'Montanha, manhã acima das nuvens', semente: 43, trilha: 1, largura: 1, voltas: 1, inicio: [0, .16], serpe: [1.1, 26], alisa: 5, ombro: 3, corte: 1.7, barranco: .3, canal: .11, miudo: .05, limiarReta: .03, vMin: 8.5, vMax: 18, rocha: [.72, 1.15],
     texto: 'Noventa metros de subida em volta do monte, numa trilha da largura do pneu. Lá em cima, respire e desça.',
     tracado: [[-172, -52, 14, 3, 6.5], [-108, -136, 14, 4.5, 6.5], [-22, -158, 13, 9, 1.7], [46, -144, 12, 15, 1.2], [100, -102, 12, 24, 1.1], [126, -46, 12, 27, 1], [126, 12, 12, 37, 1], [102, 60, 12, 40, 1], [62, 92, 12, 49, 1.1], [10, 104, 11, 51, 1.1], [-32, 90, 9, 57, 1.6], [-8, 73, 9, 63, 1.5], [34, 57, 11, 69, 1], [54, 23, 11, 77, .95], [46, -14, 11, 80, .9], [18, -36, 10, 87, .9], [-14, -22, 9, 92, 1.3], [-6, 8, 9, 95, 2.6], [-34, 10, 10, 90, 1.5], [-54, -18, 10, 78, 1.3], [-86, -30, 9, 67, 1.4], [-94, 2, 9, 60, 1.5], [-74, 34, 9, 54, 1.4], [-104, 48, 9, 45, 1.4], [-128, 14, 10, 34, 1.4], [-152, -8, 10, 23, 1.6], [-162, 32, 10, 15, 1.6], [-132, 70, 11, 12, 1.6], [-152, 114, 11, 9, 1.8], [-194, 84, 11, 6, 2.4], [-192, 16, 12, 4, 3.6]],
     larguras: [[0, .8, 6.5], [1, .4, 2.2]], alturas: [[3, .35, 16], [3, .8, 23.5], [5, .3, 28.5], [5, .75, 36.5], [7, .4, 42], [7, .85, 48.5], [12, .3, 70], [12, .8, 76.5], [18, .5, 84], [23, .5, 40]],

@@ -110,7 +110,7 @@ export function criarPista(def) {
   /* o 4º número de cada esquina é a altura da trilha ali; o 5º, a largura. Entre uma e outra, curva suave sem passar do ponto */
   const ondeFica = (x, z) => { let d = 1e9, m = 0; for (let i = 0; i < K; i++) { const e = (X[i] - x) ** 2 + (Z[i] - z) ** 2; if (e < d) { d = e; m = i; } } return m; }, naAresta = (i, u) => { const A = def.tracado[i], B = def.tracado[(i + 1) % def.tracado.length]; return ondeFica(A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u); };
   const pelosNos = (k, extra = []) => { const L = def.tracado.map((p, i) => [ondeFica(p[0], p[1]), p[k]]).filter(p => p[1] !== undefined).concat(extra).sort((a, b) => a[0] - b[0]); return L.length > 1 ? curvaFechada(L, K) : null; };
-  if (trilha) { const w = pelosNos(4, (def.larguras ?? []).map(([a, u, v]) => [naAresta(a, u), v])); if (w) larguras.set(w); }
+  if (trilha) { const w = pelosNos(4, (def.larguras ?? []).map(([a, u, v]) => [naAresta(a, u), v])); if (w) larguras.set(w); if (def.folga) for (let i = 0; i < K; i++) larguras[i] = Math.max(larguras[i], def.folga); /* veículo largo: o caminho abre até caber */ }
   const indice = s => { const i = Math.floor(s / ds) % K; return i < 0 ? i + K : i; };
 
   /* retas: trechos quase sem curva. As obras de cada reta são distribuídas nela, com espaço para acelerar e frear */

@@ -2,7 +2,7 @@
 import * as T from '../lib/three.js';
 import { Pecas, materialPecas, desenhos, RET } from './cenario.js';
 import { Modelo } from './modelo.js';
-import { Moto } from './fisica.js';
+import { criarFisica } from './quadri.js';
 import { textura } from './ceu.js';
 import { sorteio, suave, TAU } from './util.js';
 const PLANO = { altura: () => 0, piso: (x, z, r) => Object.assign(r, { pista: 1, solto: 0, mato: 0, poca: 0, agua: 0 }), def: {} };
@@ -17,7 +17,7 @@ export class Garagem {
     this.montar(); this.ambiente(); return this;
   }
   montar() {
-    const g = new Pecas(), M = (x, y, z, r = 0, px = 0, pz = 0) => new T.Matrix4().makeRotationFromEuler(new T.Euler(px, r, pz, 'YXZ')).setPosition(x, y, z), cx = (x, y, z, w, h, d, r = 0, px = 0, pz = 0) => g.caixa(M(x, y, z, r, px, pz), w, h, d), rnd = sorteio(4);
+    let g = new Pecas(); const M = (x, y, z, r = 0, px = 0, pz = 0) => new T.Matrix4().makeRotationFromEuler(new T.Euler(px, r, pz, 'YXZ')).setPosition(x, y, z), cx = (x, y, z, w, h, d, r = 0, px = 0, pz = 0) => g.caixa(M(x, y, z, r, px, pz), w, h, d), rnd = sorteio(4);
     /* paredes de chapa, viga e telhado; portão aberto à esquerda do fundo, por onde entra o sol */
     const parede = (x0, x1, z, y0 = 0, y1 = 4.6) => { for (let x = x0; x < x1 - .01; x += 2) { const w = Math.min(2, x1 - x); g.tinta(0x6d6a64, .62, .35).area(RET.metal).quad([x, y0, z], [x + w, y0, z], [x + w, y1, z], [x, y1, z]); } g.area(); }; parede(-1.2, 9, -4.6); parede(-9, -6.2, -4.6); parede(-6.2, -1.2, -4.6, 3.5); for (let z = -4.6; z < 9; z += 2) { g.tinta(0x5f5c57, .62, .35).area(RET.metal).quad([9, 0, z + 2], [9, 0, z], [9, 4.6, z], [9, 4.6, z + 2]); g.quad([-9, 0, z], [-9, 0, z + 2], [-9, 4.6, z + 2], [-9, 4.6, z]); } g.area(); g.tinta(0x2a2a2b, .9).quad([-9, 4.6, -4.6], [9, 4.6, -4.6], [9, 4.6, 9], [-9, 4.6, 9]);
     g.tinta(0x222325, .5, .6); for (const x of [-6.2, -1.2]) cx(x, 1.75, -4.58, .16, 3.5, .2); cx(-3.7, 3.55, -4.55, 5.2, .22, .24); for (let x = -7.5; x < 9; x += 3) cx(x, 4.4, 2, .16, .26, 13.4); for (let i = 0; i < 5; i++) { g.tinta(0x8a8d90, .45, .7).area(RET.metal); cx(-3.7, 3.72 + i * .02, -4.4 + i * .3, 4.9, .05, .3); } g.area();
@@ -31,17 +31,19 @@ export class Garagem {
     /* pneus empilhados */
     const pneu = (x, y, z, R, r) => { for (let i = 0; i < 18; i++) { const a = i / 18 * TAU, b = (i + 1) / 18 * TAU; g.tinta(i & 1 ? 0x1b1b1b : 0x262524, .95).tubo([x + Math.cos(a) * R, y, z + Math.sin(a) * R], [x + Math.cos(b) * R, y, z + Math.sin(b) * R], r, r, 8); } }; for (let i = 0; i < 6; i++) { pneu(-7.4, .07 + i * .125, -3.4, .27, .065); if (i < 4) pneu(-7.3, .07 + i * .125, -2.55, .25, .062); if (i < 5) pneu(7.9, .07 + i * .125, -2.7, .27, .065); }
     for (const [x, z, s, r] of [[-8.1, .2, .7, .2], [-7.9, .15, .55, .5]]) { g.tinta(0xa87c4d, .8).area(RET.madeira); cx(x, x < -8 ? s / 2 : .7 + s / 2, z, s, s, s, r); g.area(); }
-    /* cavalete embaixo do motor */
-    g.tinta(0x1b1c1f, .55, .2); cx(-.02, .285, 0, .44, .035, .3); g.tinta(0xc42a1a, .45, .1); for (const l of [-1, 1]) { cx(-.02, .15, l * .17, .5, .05, .04, 0, l * -.12); cx(-.02, .02, l * .2, .56, .04, .05); for (const s of [-1, 1]) cx(-.02 + s * .2, .145, l * .165, .04, .28, .04, 0, l * -.18, s * .16); }
-    this.mat = materialPecas(this.motor.comum, desenhos()); const m = new T.Mesh(g.geometria(), this.mat); m.castShadow = m.receiveShadow = true; m.name = 'garagem'; this.cena.add(m);
+    this.mat = materialPecas(this.motor.comum, desenhos()); const poe = (g, nome) => { const m = new T.Mesh(g.geometria(), this.mat); m.castShadow = m.receiveShadow = true; m.name = nome; this.cena.add(m); return m; }; poe(g, 'garagem');
+    /* cavalete embaixo do motor: malha à parte, na altura de cada moto */
+    g = new Pecas(); g.tinta(0x1b1c1f, .55, .2); cx(-.02, .285, 0, .44, .035, .3); g.tinta(0xc42a1a, .45, .1); for (const l of [-1, 1]) { cx(-.02, .15, l * .17, .5, .05, .04, 0, l * -.12); cx(-.02, .02, l * .2, .56, .04, .05); for (const s of [-1, 1]) cx(-.02 + s * .2, .145, l * .165, .04, .28, .04, 0, l * -.18, s * .16); } this.cavalete = poe(g, 'cavalete');
     /* fora do portão: claridade da tarde */
     const f = new T.Mesh(new T.PlaneGeometry(16, 9), new T.ShaderMaterial({ side: T.DoubleSide, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; void main(){ float h = u.y; vec3 c = mix(vec3(.62, .34, .17), vec3(2.4, 1.75, 1.1), smoothstep(.2, .34, h)); c = mix(c, vec3(1.1, 1.3, 1.6), smoothstep(.4, .95, h)); c = mix(vec3(.3, .17, .09), c, smoothstep(.13, .27, h + .02 * sin(u.x * 40.) + .014 * sin(u.x * 97.))); gl_FragColor = vec4(c * 1.5, 1.); }' })); f.position.set(-5, 3, -9.5); this.cena.add(f);
   }
   ambiente() { const s = new T.Scene(), q = (w, h, d, x, y, z, r, g, b) => { const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: new T.Color(r, g, b) })); m.position.set(x, y, z); s.add(m); }; s.background = new T.Color(.21, .2, .19); q(5, 3.4, .1, -3.7, 1.8, -4.9, 5, 3.7, 2.4); for (const [x, z] of [[-1.8, 1.4], [2.6, 1.4], [.4, -1.7], [4.8, -1.7]]) q(2.4, .05, .24, x, 4, z, 20, 18, 15); q(30, .1, 30, 0, -.3, 0, .16, .15, .14); q(9, 3.2, .1, 1, 2.8, 7, 2.6, 2.6, 2.7); q(.1, 2, 5, 8.6, 2.2, 1, .7, .75, .85); const p = new T.PMREMGenerator(this.motor.renderer); this.env = p.fromScene(s, .012, .1, 60); this.cena.environment = this.env.texture; this.cena.environmentIntensity = 1.9; p.dispose(); s.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); }
-  /* troca a moto em exposição */
-  mostrar(ficha) { if (this.atual?.ficha.id === ficha.id) return; if (this.m) this.m.trocar(ficha); else { this.m = new Modelo(this.motor, ficha, { numero: 7, jogador: true, lods: [0] }); this.m.noCavalete = true; this.m.semPiloto = true; this.cena.add(this.m.grupo); } this.m.vestir(0, 7); this.moto = new Moto(ficha, PLANO); this.moto.y += .045; this.moto.D.c = this.moto.p.curD * .06; this.moto.T.c = this.moto.p.curT * .06; this.moto.D.chao = this.moto.T.chao = true; this.moto.gas = 0; this.atual = this.m; this.entra = 1; this.m.moto[0].visible = true; this.m.pil[0].visible = false; }
+  /* o ponto mais baixo do motor, em cima do cavalete */
+  fundo(geo) { const p = geo.attributes.position.array, o = geo.attributes.aOsso, k = o.itemSize; let y = 1; for (let i = 0; i < o.count; i++) if (!o.array[i * k] && Math.abs(p[i * 3] + .02) < .24 && Math.abs(p[i * 3 + 2]) < .16) y = Math.min(y, p[i * 3 + 1]); return y; }
+  /* troca o veículo em exposição: moto no cavalete, quadriciclo no chão */
+  mostrar(ficha) { if (this.atual?.ficha.id === ficha.id) return; if (this.m) this.m.trocar(ficha); else { this.m = new Modelo(this.motor, ficha, { numero: 7, jogador: true, lods: [0] }); this.m.noCavalete = true; this.m.semPiloto = true; this.cena.add(this.m.grupo); } this.m.vestir(0, 7); this.moto = criarFisica(ficha, PLANO); if (!ficha.quadri) { this.moto.y += .045; this.moto.D.c = this.moto.p.curD * .06; this.moto.T.c = this.moto.p.curT * .06; const h = (this.fundo(this.m.moto[0].geometry) + .043) / .3025; this.cavalete.scale.y = h; this.cavalete.visible = h > .42; } else this.cavalete.visible = false; this.moto.D.chao = this.moto.T.chao = true; this.moto.gas = 0; this.atual = this.m; this.entra = 1; this.m.moto[0].visible = true; this.m.pil[0].visible = false; }
   avancar(dt, camera, quadro) {
     this.t += dt; this.entra = suave(this.entra ?? 0, 0, 5, dt); if (!this.arrasta) this.alvo += dt * .0; this.giro = suave(this.giro, this.alvo + .05 * Math.sin(this.t * .33), 7, dt); this.alto = suave(this.alto, this.altoAlvo, 7, dt); if (this.m) { this.moto.rumo = 0; this.m.posar(this.moto, dt); this.m.par.antes.copy(this.m.par.agora); }
-    const L = this.atual?.md.L ?? 1.45, d = (this.dist * (.86 + .1 * L)) * (quadro.dist ?? 1) + this.entra * .5, a = this.giro, y = .62 + Math.sin(this.alto) * d; camera.position.set(Math.sin(a) * d * Math.cos(this.alto), Math.max(.22, y), Math.cos(a) * d * Math.cos(this.alto)); camera.up.set(0, 1, 0); camera.lookAt(0, .6, 0); if (Math.abs(camera.fov - 32) > .01) { camera.fov = 32; camera.updateProjectionMatrix(); }
+    const L = this.atual?.md.L ?? 1.45, d = (this.dist * (.86 + .1 * L) * (this.atual?.md.quadri ? 1.06 : 1)) * (quadro.dist ?? 1) + this.entra * .5, a = this.giro, y = .62 + Math.sin(this.alto) * d; camera.position.set(Math.sin(a) * d * Math.cos(this.alto), Math.max(.22, y), Math.cos(a) * d * Math.cos(this.alto)); camera.up.set(0, 1, 0); camera.lookAt(0, .6, 0); if (Math.abs(camera.fov - 32) > .01) { camera.fov = 32; camera.updateProjectionMatrix(); }
   }
 }

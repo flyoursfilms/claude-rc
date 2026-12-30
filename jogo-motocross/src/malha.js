@@ -7,7 +7,7 @@ const V = T.Vector3, cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a 
 /* curva suave que passa por uma lista de medidas; k de 0 a 1 */
 export function trilho(est) { const n = est.length - 1; return k => { const f = Math.min(n - 1e-6, Math.max(0, k * n)), i = f | 0, t = f - i, A = est[Math.max(0, i - 1)], B = est[i], C = est[i + 1], D = est[Math.min(n, i + 2)]; return B.map((b, j) => cr(A[j], b, C[j], D[j], t)); }; }
 /* tipo + 20 = peça que some na visão em primeira pessoa (a cabine desenha outra mais detalhada) */
-export const TIPO = { liso: 0, folha: 1, luz: 2, tecido: 3, pneu: 4, corrente: 5, numero: 6, lente: 7, colmeia: 8, led: 13, ledLuz: 14, tela: 15, luva: 17, baixa: 20 };
+export const TIPO = { liso: 0, folha: 1, luz: 2, tecido: 3, pneu: 4, corrente: 5, numero: 6, lente: 7, colmeia: 8, vidro: 16, led: 13, ledLuz: 14, tela: 15, luva: 17, baixa: 20 };
 
 export class Malha {
   constructor(q = 1) { this.q = q; for (const k of 'pnucmoi') this[k] = []; this.tinta(0xffffff); this.osso = [0, 0, 0]; this.M = null; this.esp = false; this.par = o => o; this.plano = null; this.extra = 0; this.ret = null; }
@@ -43,8 +43,29 @@ export class Malha {
     const c = trilho(est.map(e => [e[0], e[1], e[2], e[3], e[4] ?? 2.4, e[5] ?? 1, e[6] ?? 0, e[7] ?? 0])), f = (u, v) => { const [x, a, b, w, e, k, zc, dx] = c(v), t = u * TAU, S = Math.sin(t), Q = Math.cos(t), p = 2 / Math.max(1.4, e), y = sg(S) * Math.abs(S) ** p, z = sg(Q) * Math.abs(Q) ** p; return [x + dx * y * .5, (a + b) / 2 + (b - a) / 2 * y, zc + Math.max(.0005, w) * (1 + (k - 1) * y * .5) * z]; };
     const nu = this.seg(n, 6), nv = this.seg(m || (est.length - 1) * 4, est.length - 1); this.grade(nu, nv, f, { fu: true, auto: true }); const p = e => { const q = c(e); return [q[0], (q[1] + q[2]) / 2, q[6]]; }, anel = v => Array.from({ length: nu + 1 }, (_, i) => f(i / nu, v)), d = sg(est[est.length - 1][0] - est[0][0]) || 1; if (tampa[0]) this.leque(anel(0), p(0), [-d, 0, 0]); if (tampa[1]) this.leque(anel(1), p(1), [d, 0, 0]); return this;
   }
+  /* chapa por pontos de controle: linhas de [x, y, z]. A superfície passa por todos eles. cu e cv = colunas e linhas que viram vinco; duro = facetas planas */
+  pele(g, { n = 4, m = 4, cu = [], cv = [], duro = false, osso = null } = {}) {
+    const L = g.length - 1, K = g[0].length - 1, faixas = (c, N) => { const q = duro ? Array.from({ length: N + 1 }, (_, i) => i) : [0, ...c, N]; return q.slice(1).map((b, i) => [q[i], b]); };
+    for (const [j0, j1] of faixas(cv, L)) for (const [i0, i1] of faixas(cu, K)) {
+      const ex = (a, b) => a.map((v, c) => 2 * v - b[c]), col = (i, j) => { const r = g[j]; return i < i0 ? ex(r[i0], r[i0 + 1]) : i > i1 ? ex(r[i1], r[i1 - 1]) : r[i]; }, P = (i, j) => j < j0 ? ex(col(i, j0), col(i, j0 + 1)) : j > j1 ? ex(col(i, j1), col(i, j1 - 1)) : col(i, j);
+      const f = (u, v) => { const a = i0 + u * (i1 - i0), b = j0 + v * (j1 - j0), i = Math.min(i1 - 1, a | 0), j = Math.min(j1 - 1, b | 0), s = a - i, t = b - j, l = k => { const A = P(i - 1, k), B = P(i, k), C = P(i + 1, k), D = P(i + 2, k); return B.map((_, c) => cr(A[c], B[c], C[c], D[c], s)); }, A = l(j - 1), B = l(j), C = l(j + 1), D = l(j + 2); return B.map((_, c) => cr(A[c], B[c], C[c], D[c], t)); };
+      this.grade(this.seg((i1 - i0) * n, i1 - i0), this.seg((j1 - j0) * m, j1 - j0), f, { osso }); } return this;
+  }
+  /* tampa redonda de motor, com a borda chanfrada, encostada num dos lados */
+  tampao(cx, cy, r, z0, z1, n = 26) { const c = Math.min(.012, r * .2); return this.torno(z1 > 0 ? [[r, z0], [r, z1 - c], [r - c, z1], [0, z1 + .002]] : [[0, z1 - .002], [r - c, z1], [r, z1 + c], [r, z0]], cx, cy, n); }
+  /* amortecedor com mola entre dois pontos. oa e ob = ossos de cada ponta: a mola estica junto com a suspensão */
+  mola(a, b, { r = .032, fio = .006, voltas = 7, de = .16, ate = .86, corpo = .02, haste = .011, cor = 0xd8d8d2, metal = .1, base = 0x26282b, oa = 0, ob = oa } = {}) {
+    const A = new V(...a), B = new V(...b), d = B.clone().sub(A), t = d.clone().normalize(), u = new V(0, 0, 1).cross(t).normalize(), w = t.clone().cross(u), em = k => A.clone().addScaledVector(d, k).toArray(), O = (x, y) => k => [oa, ob, x + (y - x) * k], N = voltas * (this.q > .6 ? 9 : 5);
+    this.tinta(0xb9bcc0, .25, .95).tubo([em(.45), em(1)], haste, 9, { reto: true, osso: O(.45, 1) }); this.tinta(base, .4, .5).tubo([em(0), em(.55)], corpo, 11, { reto: true, tampa: true, osso: O(0, .55) }); this.tubo([em(ate), em(ate + .035)], r * 1.02, 12, { reto: true, tampa: true, osso: O(ate, ate + .035) });
+    this.tinta(cor, .4, metal); return this.tubo(Array.from({ length: N + 1 }, (_, i) => { const k = i / N, g = k * voltas * TAU; return A.clone().addScaledVector(d, de + (ate - de) * k).addScaledVector(u, Math.cos(g) * r).addScaledVector(w, Math.sin(g) * r).toArray(); }), fio, 6, { passos: N, osso: O(de, ate) });
+  }
   /* chapa fina curva (para-lama, aba, defletor). Seção: [x, y do meio, meia largura, quanto as bordas caem, z do centro] */
   lamina(est, { n = 10, m = 0, p = 2.6, esp = .006 } = {}) { const c = trilho(est.map(e => [e[0], e[1], e[2], e[3] ?? 0, e[4] ?? 0])), f = d => (u, v) => { const [x, y, w, q, z] = c(v), s = u * 2 - 1; return [x, y - q * Math.abs(s) ** p - d, z + w * s]; }, nu = this.seg(n, 4), nv = this.seg(m || (est.length - 1) * 4, est.length - 1), d = est[est.length - 1][0] > est[0][0]; this.grade(nu, nv, f(0), { vira: !d ? false : false }); return this; }
+  /* para-lama em calha: segue um caminho e dobra as bordas para o lado da roda. Seção: [x, y, meia largura, quanto a borda desce, z do centro] */
+  calha(est, { n = 10, m = 0, p = 2.6, osso = null } = {}) {
+    const c = trilho(est.map(e => [e[0], e[1], e[2], e[3] ?? 0, e[4] ?? 0])), S = est[est.length - 1][0] > est[0][0] ? 1 : -1, f = (u, v) => { const a = c(Math.max(0, v - .01)), b = c(Math.min(1, v + .01)), [x, y, w, q, z] = c(v), tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1, s = u * 2 - 1, k = q * Math.abs(s) ** p * S; return [x + ty / l * k, y - tx / l * k, z + w * s]; };
+    return this.grade(this.seg(n, 4), this.seg(m || (est.length - 1) * 4, est.length - 1), f, { osso });
+  }
   /* tubo por uma lista de pontos; raio fixo ou função de k */
   tubo(pts, r, lados = 8, { passos = 0, reto = false, tampa = false, osso = null, chato = 1 } = {}) {
     const vs = pts.map(p => new V(...p)), R = typeof r === 'function' ? r : () => r, n = this.seg(lados, 3), m = reto ? pts.length - 1 : this.seg(passos || (pts.length - 1) * 5, pts.length - 1), c = reto ? { getPoint: k => { const f = Math.min(m - 1e-6, k * m), i = f | 0; return vs[i].clone().lerp(vs[i + 1], f - i); }, getTangent: k => { const i = Math.min(m - 1, Math.floor(k * m - 1e-6 < 0 ? 0 : k * m - 1e-6)); return vs[i + 1].clone().sub(vs[i]).normalize(); } } : new T.CatmullRomCurve3(vs, false, 'centripetal');

@@ -112,10 +112,10 @@ export class Cortina {
     this.malha = new T.Mesh(g, this.mat); this.malha.frustumCulled = false; this.malha.renderOrder = 945; this.malha.layers.set(1); this.malha.name = 'leque';
   }
   poe(k, i, x, y, z, t, vx, vz, f, w) { const a = this.a[k].array, b = this.a[k + 1].array; a[i * 4] = x; a[i * 4 + 1] = y; a[i * 4 + 2] = z; a[i * 4 + 3] = t; b[i * 4] = vx; b[i * 4 + 1] = vz; b[i * 4 + 2] = f; b[i * 4 + 3] = w; this.muda.add(i); }
-  /* chamada a cada passo: rodas = [[x, z] da frente, [x, z] de trás]; f = 0 encerra a cortina */
+  /* chamada a cada passo: rodas = [[x, z] da frente, [x, z] de trás]; com quatro rodas cada item traz a da direita e a da esquerda: [x, z, x, z]. f = 0 encerra a cortina */
   abre(c, rodas, y, vx, vz, f, dt) {
-    const t = this.part.tempo; let e = c.cortina; if (f < .03) { if (e) c.cortina = null; return; }
-    if (e && Math.hypot(e.x - rodas[0][0], e.z - rodas[0][1]) > 3) e = null; if (!e) e = c.cortina = { t: 9, ids: null }; e.t += dt; const fim = () => e.ids.forEach((i, n) => { const r = n >> 1; this.poe(2, i, rodas[r][0], y, rodas[r][1], t, vx, vz, f, (n & 1 ? -1 : 1) * (r + 1)); }); if (e.ids) fim(); if (e.t > .042) { const ids = []; for (let r = 0; r < 2; r++) for (const s of [1, -1]) { const i = this.i; this.i = (i + 1) % this.max; const [x, z] = rodas[r]; this.poe(0, i, x, y, z, t, vx, vz, e.ids ? f : 0, s * (r + 1)); ids.push(i); } e.ids = ids; e.t = 0; fim(); }
+    const t = this.part.tempo, X = (r, s) => rodas[r][s < 0 && rodas[r].length > 2 ? 2 : 0], Z = (r, s) => rodas[r][s < 0 && rodas[r].length > 2 ? 3 : 1]; let e = c.cortina; if (f < .03) { if (e) c.cortina = null; return; }
+    if (e && Math.hypot(e.x - rodas[0][0], e.z - rodas[0][1]) > 3) e = null; if (!e) e = c.cortina = { t: 9, ids: null }; e.t += dt; const fim = () => e.ids.forEach((i, n) => { const r = n >> 1, s = n & 1 ? -1 : 1; this.poe(2, i, X(r, s), y, Z(r, s), t, vx, vz, f, s * (r + 1)); }); if (e.ids) fim(); if (e.t > .042) { const ids = []; for (let r = 0; r < 2; r++) for (const s of [1, -1]) { const i = this.i; this.i = (i + 1) % this.max; this.poe(0, i, X(r, s), y, Z(r, s), t, vx, vz, e.ids ? f : 0, s * (r + 1)); ids.push(i); } e.ids = ids; e.t = 0; fim(); }
     e.x = rodas[0][0]; e.z = rodas[0][1];
   }
   enviar() { if (!this.muda.size) return; const L = [...this.muda].sort((a, b) => a - b), F = []; for (const i of L) { const u = F.at(-1); if (u && i <= u[1] + 4) u[1] = i; else F.push([i, i]); } for (const a of this.a) { a.clearUpdateRanges(); for (const [p, q] of F) a.addUpdateRange(p * 4, (q - p + 1) * 4); a.needsUpdate = true; } this.muda.clear(); }

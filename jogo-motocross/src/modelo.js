@@ -64,7 +64,7 @@ export class Modelo {
     const o = camera.position, c = this.C.elements, d = Math.hypot(c[12] - o.x, c[13] - o.y, c[14] - o.z), M = this.motor, F = chao?.fru, esf = this.esf; esf.center.set(c[12], c[13] + .9, c[14]); if (!this.solto) this.esfP.center.copy(esf.center); let ve = true; if (F && !forca) ve = (!M.corteVisao || F.intersectsSphere(esf)) && !(M.corteOclusao && d > 25 && chao.oculto(c[12], c[14], 1.7, c[13] + 2)); this.visto = ve;
     const f = 50 / camera.fov, l = !M.usarLod || forca ? 0 : d < (this.jogador ? 16 : 7.5) * det * f && vez < 4 ? 0 : d < 26 * det * f ? 1 : 2, i = Math.max(0, this.lods.indexOf(l)), n = this.lods.length - 1; this.lod = l; this.nTela = i; this.nSombra = M.usarLod ? Math.min(n, this.jogador ? 1 : 2) : 0; this.nLonge = M.usarLod ? n : 0; const some = !ve && d > 14;
     /* rival colado na câmera fica pontilhado até sumir, para não tapar a pista */
-    const perto = this.jogador || forca ? 1 : passoSuave(d, 1.5, 3.1); for (const k of [this.mm, this.mp]) k.u.uSome.value = perto; for (const x of [this.moto[0], this.pil[0]]) { x.visible = !some; x.frustumCulled = M.corteVisao; } if (this.semPiloto) this.pil[0].visible = false; return ve ? 1 : 0;
+    const perto = this.jogador || forca ? 1 : passoSuave(d, ...(camera.userData.some ?? [1.5, 3.1])); for (const k of [this.mm, this.mp]) k.u.uSome.value = perto; for (const x of [this.moto[0], this.pil[0]]) { x.visible = !some; x.frustumCulled = M.corteVisao; } if (this.semPiloto) this.pil[0].visible = false; return ve ? 1 : 0;
   }
   liberar() { for (const k of [this.mm, this.mp]) { k.m.dispose(); k.d.dispose(); } }
 }

@@ -5,7 +5,7 @@ import { Palco } from './palco.js';
 import { Garagem, VISUAL_GARAGEM } from './garagem.js';
 import { Camera, CAMERAS } from './camera.js';
 import { Modelo } from './modelo.js';
-import { Moto, Automatico } from './fisica.js';
+import { Moto, Automatico, conduzir } from './fisica.js';
 import { Queda } from './queda.js';
 import { MOTOS, CLASSES, EM_ESPERA, motoPorId } from './motos.js';
 import { PISTAS, pistaPorId } from './pistas.js';
@@ -14,7 +14,7 @@ import { Som } from './som.js';
 import { limitar, mistura, passoSuave, suave, giroCurto, sorteio, memoria, tempoTexto, TAU } from './util.js';
 
 const $ = id => document.getElementById(id), DT = 1 / 60, q = new URLSearchParams(location.search), toque = matchMedia('(pointer: coarse)').matches, NOMES = ['Zé Poeira', 'Nina Barros', 'Caco Lima', 'Duda Reis', 'Téo Prado', 'Bia Couto', 'Rui Falcão', 'Lia Moraes', 'Juca Torres', 'Íris Ramos', 'Davi Serra'];
-const MODOS = { corrida: 'Corrida', relogio: 'Relógio', treino: 'Treino' }, RIVAIS = { facil: ['Fáceis', .5], medio: ['Médios', .74], duro: ['Difíceis', .97] }, AJUDAS = { 1: 'Ligada', 0: 'Desligada' };
+const MODOS = { corrida: 'Corrida', relogio: 'Relógio', treino: 'Treino' }, RIVAIS = { facil: ['Fáceis', .3], medio: ['Médios', .53], duro: ['Difíceis', .97] }, AJUDAS = { 1: 'Ligada', 0: 'Desligada' };
 const op = { moto: 'honda-tornado-300', pista: 'barro', modo: 'corrida', rival: 'medio', ajuda: 1, classe: '', camera: 0, contas: false, ...memoria.ler('op', {}) }, guarda = () => memoria.gravar('op', op);
 const motor = new Motor($('tela'), +(q.get('nivel') ?? memoria.ler('nivel', toque ? 1 : 2))), camera = new Camera(motor.camera), som = new Som(), rnd = sorteio(2024), jogo = { modo: 'menu', pausado: false, t: 0, tCorrida: 0, corredores: [], escala: 1, lama: 0, contagem: 0 };
 camera.modo = op.camera; motor.nivelManual = memoria.ler('nivel', null) !== null; const garagem = new Garagem(motor); let palco = null, carregando = null, eu = null, visto = {};
@@ -54,8 +54,8 @@ function soltarCorrida() { for (const k of jogo.corredores) { palco?.cena.remove
 function montarCorrida() {
   soltarCorrida(); palco.restaurar(); const P = palco.pista, minha = motoPorId(op.moto), nR = op.modo === 'corrida' ? (motor.nivel === 0 ? 5 : 7) : 0, n = nR + 1, classe = MOTOS.filter(m => m.classe === minha.classe), tipos = []; for (let i = 0; tipos.length < Math.min(4, classe.length); i++) tipos.push(classe[(classe.indexOf(minha) + i) % classe.length]); const larg = P.def.largura, vao = Math.min(1.25, (larg - 1.4) / Math.max(1, n - 1)), meu = Math.floor(n / 2), nomes = [...NOMES].sort(() => rnd() - .5), nv = RIVAIS[op.rival]?.[1] ?? .74, usados = new Set([7]);
   jogo.corredores = Array.from({ length: n }, (_, i) => {
-    const e = i === meu, f = e ? minha : tipos[(i < meu ? i + 1 : i) % tipos.length], m = new Moto(f, P), t = (i - (n - 1) / 2) * vao, s = P.total + 2.2 - f.entre * .53 - .5, g = P.ponto(s % P.total, t); m.colocar(g.x, g.z, Math.atan2(-g.dz, g.dx), 0); m.assistencia = e ? op.ajuda : 1; let num = 7; while (!e && usados.has(num)) num = 2 + Math.floor(rnd() * 97); usados.add(num);
-    const mo = new Modelo(motor, f, { numero: num, uniforme: e ? 0 : 1 + (i % 9), jogador: e, lods: e || motor.nivel > 1 ? [0, 1, 2] : [1, 2] }), k = { moto: m, modelo: mo, jogador: e, nome: e ? 'Você' : nomes[i], numero: num, prog: s - P.total, s: s % P.total, t, volta: 0, tVolta: 0, melhor: Infinity, voltas: [], fim: null, imune: 0, segura: { s: 3, t }, trilha: e ? 0 : 1 + i + (i > meu ? 0 : 1), vis: Object.create(m), ant: {}, quedas: 0, salto: 0, fora: 0 }; k.auto = new Automatico(m, { nivel: limitar(nv + (rnd() - .5) * .16, .3, 1), faixa: (rnd() - .5) * larg * .5, sorte: rnd }); mo.dono = e; k.guarda = () => { const a = k.ant; a.x = m.x; a.y = m.y; a.z = m.z; a.rumo = m.rumo; a.arf = m.arf; a.rol = m.rol; }; k.guarda(); palco.cena.add(mo.grupo); return k;
+    const e = i === meu, f = e ? minha : tipos[(i < meu ? i + 1 : i) % tipos.length], m = new Moto(f, P), t = (i - (n - 1) / 2) * vao, s = P.total + 2.2 - f.entre * .53 - .5, g = P.ponto(s % P.total, t); m.colocar(g.x, g.z, Math.atan2(-g.dz, g.dx), 0); m.assistencia = !e || op.ajuda ? 1 : .35; let num = 7; while (!e && usados.has(num)) num = 2 + Math.floor(rnd() * 97); usados.add(num);
+    const mo = new Modelo(motor, f, { numero: num, uniforme: e ? 0 : 1 + (i % 9), jogador: e, lods: e || motor.nivel > 1 ? [0, 1, 2] : [1, 2] }), k = { moto: m, modelo: mo, jogador: e, nome: e ? 'Você' : nomes[i], numero: num, prog: s - P.total, s: s % P.total, t, volta: 0, tVolta: 0, melhor: Infinity, voltas: [], fim: null, imune: 0, segura: { s: 3, t }, trilha: e ? 0 : 1 + i + (i > meu ? 0 : 1), vis: Object.create(m), ant: {}, quedas: 0, salto: 0, fora: 0 }; k.auto = new Automatico(m, { nivel: limitar(nv + (rnd() - .5) * .14, .2, 1), faixa: (rnd() - .5) * larg * .5, sorte: rnd }); mo.dono = e; k.guarda = () => { const a = k.ant; a.x = m.x; a.y = m.y; a.z = m.z; a.rumo = m.rumo; a.arf = m.arf; a.rol = m.rol; }; k.guarda(); palco.cena.add(mo.grupo); return k;
   });
   eu = jogo.corredores[meu]; palco.motos = jogo.corredores.map(k => k.modelo); for (const k of jogo.corredores) { k.modelo.posar(k.moto, DT); k.modelo.antes.copy(k.modelo.C); } jogo.tCorrida = 0; jogo.contagem = 3.4; jogo.escala = 1; jogo.lama = 0; jogo.grade = 0; jogo.fila = []; palco.cen.abrirGate(0); camera.cortar(); mapaPronto = null; $('placa').classList.toggle('solo', n < 2); poe('de', 'de ' + n);
 }
@@ -75,10 +75,10 @@ function devolver(k, v = 6) { const P = palco.pista, m = k.moto, s = k.segura.s,
 
 function passoCorredor(k, dt, solta) {
   const m = k.moto, P = palco.pista, C = m.cmd; k.guarda(); k.imune = Math.max(0, k.imune - dt);
-  if (m.caida) { m.caida.t += dt; k.queda?.passo(dt); if (k.queda) { m.x = k.queda.centro.x; m.z = k.queda.centro.z; m.y = k.queda.centro.y + .3; const a = Math.exp(-1.6 * dt); m.vx *= a; m.vz *= a; m.vy = 0; } if (m.caida.t > (k === eu ? 2.3 : 1.7)) devolver(k); return; }
+  if (m.caida) { if (!k.queda) { k.queda = new Queda(m, k.modelo); k.quedas++; } else m.eventos.length = 0; /* o tombo é um acontecimento só */ m.caida.t += dt; k.queda.passo(dt); if (k.queda) { m.x = k.queda.centro.x; m.z = k.queda.centro.z; m.y = k.queda.centro.y + .3; const a = Math.exp(-1.6 * dt); m.vx *= a; m.vz *= a; m.vy = 0; } if (m.caida.t > (k === eu ? 2.3 : 1.7)) devolver(k); return; }
   if (!solta) { C.gas = 0; C.freio = 1; C.dir = 0; C.corpo = 0; C.pulo = 0; m.passo(dt); k.revs = suave(k.revs ?? 0, k === eu ? c.gas : .35 + .35 * Math.sin(jogo.t * 5 + k.numero), 9, dt); m.rpm = m.p.lenta + (m.p.lim * .8 - m.p.lenta) * k.revs; m.gas = k.revs; m.eventos.length = 0; return; }
-  const piloto = k !== eu || jogo.modo === 'fim' || jogo.robo; if (piloto) { k.auto.comando(dt); if (k !== eu) convivio(k, dt); if (k.auto.travado > 2.6) devolver(k); } else { C.gas = c.gas; C.freio = c.freio; C.dir = c.x; C.corpo = c.y; C.pulo = c.apertado('pulo') ? 1 : 0; }
-  m.passo(dt); if (m.caida) { k.queda = new Queda(m, k.modelo); k.quedas++; } else if (!k.imune) palco.bater(m);
+  const piloto = k !== eu || jogo.modo === 'fim' || jogo.robo; if (piloto) { k.auto.comando(dt); if (k !== eu) convivio(k, dt); if (k.auto.travado > 2.6) devolver(k); } else { C.gas = c.gas; C.freio = c.freio; C.dir = c.x; C.corpo = c.y; C.pulo = c.apertado('pulo') ? 1 : 0; if (op.ajuda) conduzir(m, k.s, k.t); }
+  m.passo(dt); if (!m.caida && !k.imune) palco.bater(m); if (m.caida) { k.queda = new Queda(m, k.modelo); k.quedas++; }
   const r = P.projetar(m.x, m.z, k.s), ds = ((r.s - k.s) % P.total + P.total * 1.5) % P.total - P.total / 2; if (Math.abs(ds) < 5) { k.prog += ds; k.s = r.s; k.t = r.t; } k.fora = Math.abs(r.t) > P.def.largura / 2 + (palco.id === 'arena' ? 9 : 13) || Math.abs(ds) >= 5 ? k.fora + dt : 0; if (k.fora > 2.4) { if (k === eu) avisa('De volta à pista'); devolver(k); }
   if (!m.noAr && !m.caida && Math.abs(r.t) < P.def.largura / 2 && m.frente > 3 && Math.abs(m.rol) < .5) { k.segura.s = r.s; k.segura.t = r.t; }
   if (jogo.modo === 'corrida' || k !== eu) { if (!k.fim) k.tVolta += dt; const L = P.total, feitas = Math.floor((k.prog - 8) / L); if (feitas > k.volta && !k.fim) { k.volta = feitas; if (feitas > 0) { k.voltas.push(k.tVolta); const nova = k.tVolta < k.melhor; k.melhor = Math.min(k.melhor, k.tVolta); if (k === eu) { avisa((nova && feitas > 1 ? 'Melhor volta: ' : 'Volta: ') + tempoTexto(k.tVolta), 2.6); som.vibra(.5); } k.tVolta = 0; } if (feitas >= voltas() && op.modo !== 'treino') { k.fim = jogo.tCorrida; if (k === eu) terminar(); } } }

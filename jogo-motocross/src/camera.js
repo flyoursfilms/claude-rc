@@ -8,7 +8,7 @@ export class Camera {
   cortar() { this.novo = true; }
   tranco(f) { this.trauma = Math.min(1, this.trauma + f); }
   seguir(m, dt, pista, { atras = false, modelo, modo = this.modo, prog = 0 } = {}) {
-    const c = this.c, nv = this.novo; this.t += dt; this.trauma = Math.max(0, this.trauma - 1.4 * dt); this.soco = suave(this.soco, 0, 6, dt); const v = m.v, rv = v > 3 ? Math.atan2(-m.vz, m.vx) : m.rumo, alvo = m.rumo + giroCurto(rv - m.rumo) * (m.noAr ? .85 : .55); if (nv) { this.rumo = alvo; this.y = m.y; this.rol = 0; }
+    const c = this.c, nv = this.novo; c.userData.some = modo === 2 ? [.45, 1.1] : modo === 3 ? [.8, 1.6] : [1.5, 3.1]; this.t += dt; this.trauma = Math.max(0, this.trauma - 1.4 * dt); this.soco = suave(this.soco, 0, 6, dt); const v = m.v, rv = v > 3 ? Math.atan2(-m.vz, m.vx) : m.rumo, alvo = m.rumo + giroCurto(rv - m.rumo) * (m.noAr ? .85 : .55); if (nv) { this.rumo = alvo; this.y = m.y; this.rol = 0; }
     this.rumo += giroCurto(alvo - this.rumo) * (1 - Math.exp(-(m.noAr ? 3.4 : 6.2) * dt)); this.y = suave(this.y, m.y, m.noAr ? 5.5 : 11, dt); let fov = 62;
     if (modo === 2 && modelo?.J && !m.caida) { const J = modelo.J, C = modelo.C, h = this.p.copy(J.H).addScaledVector(J.dir, .02).applyMatrix4(C); if (nv) this.al = m.arf; this.al = suave(this.al, m.arf * .55 - .09, 9, dt); const r = m.rumo + (atras ? Math.PI : limitar(-m.curva * 5, -.5, .5)); this.rol = suave(this.rol, m.rol * .62, 9, dt); this.a.set(Math.cos(r) * Math.cos(this.al), Math.sin(this.al), -Math.sin(r) * Math.cos(this.al)); c.position.copy(h).addScaledVector(this.a, .1); this.a.add(c.position); c.up.set(0, 1, 0); fov = 84 + 6 * passoSuave(v, 8, 32); this.fov = nv ? fov : suave(this.fov, fov, 4, dt); c.lookAt(this.a); c.rotateZ(-this.rol); }
     else if (modo === 3) this.beira(m, dt, pista, nv, prog); else {
@@ -19,7 +19,7 @@ export class Camera {
   }
   /* postos de filmagem espalhados pela pista; troca quando a moto passa */
   beira(m, dt, pista, nv, s) {
-    const c = this.c, K = 46, n = Math.max(1, Math.round(pista.total / K)), passo = pista.total / n, i = Math.floor(((s + 16) % pista.total) / passo) % n; if (nv || this.posto?.i !== i) { const se = i * passo + passo * .45, w = pista.lin(pista.larguras, se) / 2, lado = Math.sin(i * 2.7) > 0 ? 1 : -1, q = pista.ponto(se, lado * (w + 2.1 + Math.abs(Math.sin(i * 5.1)) * 1.6)); this.posto = { i, x: q.x, z: q.z, y: pista.altura(q.x, q.z) + 1 + 1.5 * Math.abs(Math.sin(i * 3.3)) }; this.cortou = true; this.a.set(m.x, m.y, m.z); }
+    const c = this.c, K = 46, n = Math.max(1, Math.round(pista.total / K)), passo = pista.total / n, i = Math.floor(((s + 16) % pista.total) / passo) % n; if (nv || this.posto?.i !== i) { const se = i * passo + passo * .45, w = pista.lin(pista.larguras, se) / 2, lado = Math.sin(i * 2.7) > 0 ? 1 : -1, q = pista.ponto(se, lado * (w + 2.1 + Math.abs(Math.sin(i * 5.1)) * 1.6)); this.posto = { i, x: q.x, z: q.z, y: Math.max(pista.altura(q.x, q.z), q.y ?? -1e9) + 2 + 1.5 * Math.abs(Math.sin(i * 3.3)) }; this.cortou = true; this.a.set(m.x, m.y, m.z); }
     const p = this.posto, d = Math.hypot(m.x - p.x, m.y - p.y, m.z - p.z); c.position.set(p.x, p.y, p.z); this.a.x = suave(this.a.x, m.x, 16, dt); this.a.y = suave(this.a.y, m.y + .1, 12, dt); this.a.z = suave(this.a.z, m.z, 16, dt); c.up.set(0, 1, 0); c.lookAt(this.a); this.fov = limitar(2 * Math.atan(2.1 / Math.max(d, 2)) * 57.3, 12, 74);
   }
 }

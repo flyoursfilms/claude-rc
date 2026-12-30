@@ -98,7 +98,7 @@ export class Moto {
     const vPonto = R => { const rx = R.x - this.x, rz = R.z - this.z, ry = R.y - this.y, ao = rx * cr - rz * sr; return [this.vx - this.wa * ry * cr + this.wr * rz, this.vy + this.wa * ao, this.vz + this.wa * ry * sr - this.wr * rx]; };
     const aplica = (R, r, F, d) => { const a = [F * d[0], F * d[1], F * d[2]]; fx += a[0]; fy += a[1]; fz += a[2]; const ao = (R.x - this.x) * cr - (R.z - this.z) * sr, ry = R.y - this.y - r * .98; torque += ao * a[1] - ry * (a[0] * cr - a[2] * sr); };
     const normal = R => { fx += R.N * R.nx; fy += R.N * R.ny; fz += R.N * R.nz; const ao = (R.x - this.x) * cr - (R.z - this.z) * sr, ry = R.y - this.y; torque += ao * R.N * R.ny - ry * R.N * (R.nx * cr - R.nz * sr); };
-    let freioT = freio * 330 * (this.noAr ? .8 : 1) + this.rola * T.N * p.rt * .6; this.patina = 0;
+    let freioT = freio * 330 * (this.noAr ? .8 : 1) + this.rola * T.N * p.rt * .6; this.patina = 0; if (this.assistencia && T.chao && !D.chao) freioT += limitar((empina - (c.corpo < -.3 ? .62 : .2)) * 4 + this.wa * .3, 0, 1) * 900 * Math.min(1, this.assistencia * 1.6); // toque no freio de trás: a frente desce
     if (T.chao && T.N > 0) {
       normal(T); const d = tang(T), vp = vPonto(T), vl = vp[0] * d[0] + vp[1] * d[1] + vp[2] * d[2], mu = this.mu * p.trator * 1.08, base = Math.max(Math.abs(vl), 2.4);
       const esc = (T.w * p.rt - vl) / base, k = .13, curva = esc / (Math.abs(esc) + k) * (1 + k), lateralUso = Math.min(.8, Math.abs(this.lateral) / (G * mu)), disp = mu * T.N * Math.sqrt(1 - lateralUso ** 2 * .55); // o que a curva usa falta para acelerar
@@ -121,8 +121,9 @@ export class Moto {
       this.wr = suave(this.wr, alvo, 8.5 * p.agil * (.12 + .88 * apoio), dt);
     }
     const ar = .5 * 1.2 * p.arraste * 1.5 * this.v; fx -= ar * this.vx; fy -= ar * this.vy * .4; fz -= ar * this.vz;
-    /* peso do piloto para a frente ou para trás */
-    const corpo = limitar(c.corpo + (this.assistencia && chao ? limitar(this.gas * .5 * passoSuave(12 - vf, 0, 8) + empina * 1.5, 0, .9) * (c.corpo < -.3 ? 0 : 1) : 0), -1, 1); this.peso = corpo; if (chao) torque -= corpo * 82 * G * .27 * passoSuave(N, 0, p.m * G); else this.noVoo(dt, corpo);
+    /* peso do piloto para a frente ou para trás; coice da traseira: com ajuda, ele segura jogando o corpo para trás */
+    const frenteBaixa = this.assistencia && chao ? Math.max(0, Math.atan((D.chao ? D : T).sobe ?? 0) - this.arf - .14) : 0;
+    const corpo = limitar(c.corpo + (this.assistencia && chao ? limitar(this.gas * .5 * passoSuave(12 - vf, 0, 8) + empina * 1.5, 0, .9) * (c.corpo < -.3 ? 0 : 1) - Math.min(1, frenteBaixa * 2.4) : 0), -1, 1); this.peso = corpo; if (frenteBaixa && this.wa < 0) torque -= this.wa * p.I * 16 * Math.min(1, this.assistencia * 1.4) * Math.min(1, frenteBaixa * 5); if (chao) torque -= corpo * 82 * G * .27 * passoSuave(N, 0, p.m * G); else this.noVoo(dt, corpo);
     if (this.noAr === false) torque -= this.wa * 24;
 
     this.vx += fx / p.m * dt; this.vy += fy / p.m * dt; this.vz += fz / p.m * dt; this.wa += torque / p.I * dt; this.wa = limitar(this.wa, -7, 7);
@@ -172,20 +173,28 @@ export class Moto {
   cair(motivo) { if (this.caida) return; this.caida = { motivo, t: 0, v: this.v }; this.eventos.push({ tipo: 'queda', motivo }); }
 }
 
+/* ajuda de pilotagem do jogador: guidão solto acompanha a pista, e quem chega rápido demais na curva ganha um pouco de freio */
+export function conduzir(m, s, t, forca = 1) {
+  const P = m.pista, c = m.cmd, v = Math.max(0, m.frente), w = P.def.largura / 2 - 1.4; if (m.noAr || v < 2.5 || !forca) return;
+  const q = P.ponto(s + 4 + v * .5, limitar(t * .92, -w, w)), dx = q.x - m.x, dz = q.z - m.z, erro = giroCurto(Math.atan2(-dz, dx) - m.rumo), kMax = Math.min(1 / 2.6, G * m.mu * 1.06 / Math.max(v * v, 9)), quer = limitar(-2 * Math.sin(erro) / Math.max(3, Math.hypot(dx, dz)) / kMax, -1, 1), d = c.dir;
+  c.dir = limitar(d + quer * .62 * forca * (1 - Math.abs(d) * (d * quer < 0 ? .35 : .5)), -1, 1);
+  const alvo = P.alvo[P.indice(s + v * .3)] * 1.06, f = limitar((v - alvo) * .2, 0, .8) * forca; if (f > 0) { c.gas *= 1 - Math.min(1, f * 2.2); c.freio = Math.max(c.freio, f * .8); }
+}
+
 /* ---------- piloto automático: rivais, tela de abertura e testes ----------
    nivel 0..1 muda a coragem, não a física. faixa = lado preferido da pista, em metros */
 export class Automatico {
   constructor(moto, { nivel = .85, faixa = 0, sorte = () => .5 } = {}) { Object.assign(this, { m: moto, nivel, faixa, sorte, s: null, t: 0, travado: 0, desvia: 0, humor: 0, fatores: new Map() }); }
   comando(dt) {
-    const m = this.m, P = m.pista, c = m.cmd, r = P.projetar(m.x, m.z, this.s); this.s = r.s; this.t = r.t; const v = Math.max(0, m.frente), w = P.lin(P.larguras, r.s) / 2;
+    const m = this.m, P = m.pista, c = m.cmd; let r = P.projetar(m.x, m.z, this.s); const pulou = this.s === null ? 0 : ((r.s - this.s) % P.total + P.total * 1.5) % P.total - P.total / 2; if (Math.abs(pulou) < 4) { this.s = r.s; this.t = r.t; } else r = { s: this.s, t: this.t }; /* saiu largo e caiu perto da faixa ao lado: volta para a dele, não corta caminho */ const v = Math.max(0, m.frente), w = P.lin(P.larguras, r.s) / 2;
     /* linha: por fora na entrada, no barranco durante a curva */
     const olha = 5 + v * .42, a = P.indice(r.s + olha), cu = P.cur[a], adiante = P.cur[P.indice(r.s + olha + 12)], alvoT = limitar(this.faixa * (1 - Math.min(1, Math.abs(cu) * 14)) + limitar(-cu * 26, -.55, .55) * w * (.6 + this.nivel * .3) - limitar(adiante * 8, -.2, .2) * w + this.desvia, -w + 1.1, w - 1.1);
     const q = P.ponto(r.s + olha, alvoT), rumo = Math.atan2(-(q.z - m.z), q.x - m.x), erro = giroCurto(rumo - m.rumo), kq = 2 * Math.sin(erro) / Math.max(3, Math.hypot(q.x - m.x, q.z - m.z));
     const aMax = G * m.mu * 1.0, kMax = Math.min(1 / 2.6, aMax / Math.max(v * v, 9)); c.dir = m.noAr ? 0 : limitar(-kq / kMax, -1, 1);
     /* velocidade: a do perfil da pista, com a coragem do piloto; na rampa, a que chega à descida */
-    let alvo = P.alvo[P.indice(r.s + v * .12)] * (.8 + .2 * this.nivel) + this.humor; const salto = P.saltos.find(j => { const d = (j.s - r.s + P.total) % P.total; return d < 34; }); this.salto = salto;
-    if (salto) { const d = (salto.s - r.s + P.total) % P.total, k = this.fatores.get(salto) ?? 1.04, quer = salto.v * k, chega = Math.sqrt(v * v + 2 * this.forca(v) * Math.max(0, d - .5)); if (chega < quer * .86 && salto.tipo !== 'mesa') alvo = Math.min(alvo, 7.2); else alvo = d < 14 ? quer : Math.max(Math.min(alvo, 30), quer); }
-    const e = alvo - v; c.gas = m.noAr ? .25 : limitar(e * .55 + .25, 0, 1); c.freio = e < -1 ? limitar(-e * .28, 0, 1) : 0; if (Math.abs(erro) > .7 && v > 7) { c.gas *= .3; c.freio = Math.max(c.freio, .4); } c.corpo = 0; c.pulo = 0;
+    let alvo = P.alvo[P.indice(r.s + v * .12)] * (.7 + .3 * this.nivel) + this.humor; const salto = P.saltos.find(j => { const d = (j.s + 2.5 - r.s + P.total) % P.total; return d < 36.5; }); this.salto = salto; const virando = Math.abs(P.cur[P.indice(r.s + v * .35)]) > .035; // na curva manda a curva; o salto vem depois
+    if (salto && !virando) { const d = Math.max(0, (salto.s + 2.5 - r.s + P.total) % P.total - 2.5), k = this.fatores.get(salto) ?? 1.04, quer = salto.v * k, chega = Math.sqrt(v * v + 2 * this.forca(v) * Math.max(0, d - .5)); if (chega < quer * .86 && salto.tipo !== 'mesa') alvo = Math.min(alvo, 7.2); else if (this.nivel < .42) alvo = salto.tipo === 'mesa' ? Math.min(alvo, quer * .85) : Math.min(alvo, 7.6); /* iniciante não arrisca o salto inteiro */ else alvo = d < 14 ? quer : Math.max(Math.min(alvo, 30), quer); }
+    if (Math.abs(pulou) >= 4 || Math.abs(erro) > 1.1) alvo = Math.min(alvo, 4.2); const e = alvo - v; c.gas = m.noAr ? .25 : limitar(e * .55 + .25, 0, 1); c.freio = e < -1 ? limitar(-e * .28, 0, 1) : 0; if (Math.abs(erro) > .7 && v > 7) { c.gas *= .3; c.freio = Math.max(c.freio, .4); } c.corpo = 0; c.pulo = 0;
     if (m.noAr) { c.freio = 0; if (this.salto0 === undefined && salto === undefined) this.salto0 = this.ultimo; } else if (salto) this.ultimo = salto;
     for (const ev of m.eventos) if (ev.tipo === 'pouso' && this.ultimo && ev.voo > .35) { const j = this.ultimo, onde = (r.s - j.s + P.total) % P.total, k = this.fatores.get(j) ?? 1.04; if (onde < 60) this.fatores.set(j, limitar(k * Math.sqrt(limitar(j.ate / Math.max(onde, 3), .8, 1.25)) ** .7, .75, 1.35)); } // aprende o salto a cada volta
     this.travado = v < 1.2 && !m.caida ? this.travado + dt : 0; return c;

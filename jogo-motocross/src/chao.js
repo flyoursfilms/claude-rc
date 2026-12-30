@@ -32,7 +32,7 @@ export class Chao {
     const mapa = d => { const t = new T.DataTexture(d, N, N, T.RGBAFormat); t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t; }; this.tA = mapa(pista.mapaA); this.tB = mapa(pista.mapaB);
     const faixa = new Float32Array(px * 2); for (let q = 0; q < px; q++) { faixa[q * 2] = pista.S1[q]; faixa[q * 2 + 1] = pista.D1[q] < 1e8 ? pista.T1[q] : 99; } this.tFaixa = new T.DataTexture(faixa, N, N, T.RGFormat, T.FloatType); this.tFaixa.needsUpdate = true;
     this.visual = visual; this.sujo = null;
-    this.u = { uAltura: { value: this.tAltura }, uMacro: { value: this.tMacro }, uMapaA: { value: this.tA }, uMapaB: { value: this.tB }, uFaixa: { value: this.tFaixa }, uCor: { value: null }, uRel: { value: null }, uRuido: comum.uRuido, uTempo: comum.uTempo, uOlho: { value: new T.Vector3() }, uAlcance: { value: new Float32Array(8) }, uEscala: { value: visual.escala ?? [.33, .4, .42, .4, .22] }, uTom: { value: (visual.tom ?? [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]).map(c => new T.Color(...c)) }, uMolhado: { value: visual.molhado ?? 0 }, uLargura: { value: pista.def.largura / 2 }, uSulco: { value: visual.sulco ?? 1 }, uReflexo: comum.uReflexo, uTemReflexo: comum.uTemReflexo, uTela: comum.uTela, uChuva: { value: visual.chuva ?? 0 }, uNivelAgua: { value: pista.agua?.nivel ?? -999 } };
+    this.u = { uAltura: { value: this.tAltura }, uMacro: { value: this.tMacro }, uMapaA: { value: this.tA }, uMapaB: { value: this.tB }, uFaixa: { value: this.tFaixa }, uCor: { value: null }, uRel: { value: null }, uRuido: comum.uRuido, uTempo: comum.uTempo, uOlho: { value: new T.Vector3() }, uAlcance: { value: new Float32Array(8) }, uEscala: { value: visual.escala ?? [.33, .4, .42, .4, .22] }, uTom: { value: (visual.tom ?? [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]]).map(c => new T.Color(...c)) }, uMolhado: { value: visual.molhado ?? 0 }, uLargura: { value: pista.def.largura / 2 }, uCorLama: { value: new T.Color(...(visual.lama ?? [.12, .065, .03])) }, uPedra: { value: visual.pedraMolhada ?? 0 }, uCopa: { value: new T.Vector3(0, 60, 90) }, uSulco: { value: visual.sulco ?? 1 }, uReflexo: comum.uReflexo, uTemReflexo: comum.uTemReflexo, uTela: comum.uTela, uChuva: { value: visual.chuva ?? 0 }, uNivelAgua: { value: pista.agua?.nivel ?? -999 } };
     this.geometria(); this.piramide(); this.material(); this.longe(visual); this.maxNos = 700;
   }
   calcularOclusao(H) { // baixada fica mais escura que crista: compara com a média em volta, em duas escalas
@@ -48,6 +48,8 @@ export class Chao {
       m[q] = meia(nx * l); m[q + 1] = meia(nz * l); m[q + 2] = meia(o); m[q + 3] = meia(limitar((H[j * N + a] + H[j * N + b] + H[c * N + i] + H[e * N + i]) / 4 - H[j * N + i], -.5, .5));
     }
   }
+  /* embaixo das copas chega menos luz do céu: a mesma oclusão das baixadas guarda isso */
+  copas(copa) { const { d, M } = this.oclusao; for (let i = 0; i < M * M; i++) d[i] *= 1 - .6 * copa[i]; this.normais(0, 0, N - 1, N - 1); this.tMacro.needsUpdate = true; }
   geometria() {
     const v = [], idx = [], id = (i, j) => j * (Q + 1) + i; for (let j = 0; j <= Q; j++) for (let i = 0; i <= Q; i++) v.push(i, 0, j);
     for (let j = 0; j < Q; j++) for (let i = 0; i < Q; i++) { const a = id(i, j), b = id(i + 1, j), c = id(i, j + 1), d = id(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
@@ -95,8 +97,8 @@ export class Chao {
       vec3 pontoChao(){ int l = int(aNo.w + .5); vec2 g = position.xz, impar = fract(g * .5) * 2.; vec2 p = aNo.xy + g / ${Q}. * aNo.z; float h0 = alturaEm(p), d = distance(uOlho, vec3(p.x, h0, p.y)), k = clamp((d / uAlcance[l] - .72) / .24, 0., 1.);
         if (k > 0.) { p = aNo.xy + (g - impar * k) / ${Q}. * aNo.z; h0 = alturaEm(p); } vNivel = float(l) + k; return vec3(p.x, h0 + position.y * (.15 + aNo.z * .012), p.y); }`;
     const aplica = s => { Object.assign(s.uniforms, u); s.vertexShader = vert + '\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = pontoChao(); vMundo = transformed;'); };
-    const m = this.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = { ...m.defines, CHAO: 1 }; this.ajustes = { SULCOS: 1, VARIA: 1, REFLETE: 1 }; Object.assign(m.defines, this.ajustes);
-    m.onBeforeCompile = s => { aplica(s); s.fragmentShader = CHAO_PARS + '\n' + s.fragmentShader.replace('#include <map_fragment>', CHAO_COR).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pChao.rug;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(pChao.nor, 0.)).xyz);').replace('#include <aomap_fragment>', /* glsl */`{ float o = pChao.ao; reflectedLight.indirectDiffuse *= o; reflectedLight.indirectSpecular *= o * o; reflectedLight.directDiffuse *= mix(1., o, .25); float se = mix(1., .22, pChao.seco); reflectedLight.directSpecular *= se; reflectedLight.indirectSpecular *= mix(1., .45, pChao.seco); }
+    const m = this.mat = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }); m.defines = { ...m.defines, CHAO: 1, TRILHA: this.pista.trilha ? 1 : 0 }; this.ajustes = { SULCOS: 1, VARIA: 1, REFLETE: 1 }; Object.assign(m.defines, this.ajustes);
+    m.onBeforeCompile = s => { aplica(s); s.fragmentShader = CHAO_PARS + '\n' + s.fragmentShader.replace('#include <map_fragment>', CHAO_COR).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = pChao.rug;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(pChao.nor, 0.)).xyz);').replace('#include <aomap_fragment>', /* glsl */`{ float o = pChao.ao; reflectedLight.indirectDiffuse *= o; reflectedLight.indirectSpecular *= o * o; reflectedLight.directDiffuse *= mix(1., o, .25 + uCopa.x * smoothstep(uCopa.y, uCopa.z, distance(vMundo, uOlho))); float se = mix(1., .22, pChao.seco); reflectedLight.directSpecular *= se; reflectedLight.indirectSpecular *= mix(1., .45, pChao.seco); }
         #if REFLETE
           if (uTemReflexo > .5 && pChao.agua > .02) { vec2 q = gl_FragCoord.xy / uTela + pChao.nor.xz * .045; vec3 r = texture2D(uReflexo, vec2(q.x, q.y)).rgb; float f = .03 + .97 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 5.); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, r * f, pChao.agua * .9); }
         #endif`); };
@@ -135,7 +137,7 @@ export class Chao {
 
 const CHAO_PARS = /* glsl */`
 precision highp sampler2DArray;
-uniform highp sampler2D uAltura, uFaixa; uniform sampler2D uMacro, uMapaA, uMapaB, uRuido, uReflexo; uniform sampler2DArray uCor, uRel; uniform float uEscala[5]; uniform vec3 uTom[5]; uniform vec3 uOlho; uniform float uMolhado, uLargura, uSulco, uTempo, uTemReflexo, uChuva, uNivelAgua; uniform vec2 uTela;
+uniform highp sampler2D uAltura, uFaixa; uniform sampler2D uMacro, uMapaA, uMapaB, uRuido, uReflexo; uniform sampler2DArray uCor, uRel; uniform float uEscala[5]; uniform vec3 uTom[5]; uniform vec3 uOlho; uniform vec3 uCorLama, uCopa; uniform float uPedra, uMolhado, uLargura, uSulco, uTempo, uTemReflexo, uChuva, uNivelAgua; uniform vec2 uTela;
 varying vec3 vMundo; varying float vNivel;
 struct PChao { vec3 cor; vec3 nor; float rug, ao, agua, seco; } pChao;
 /* duas leituras deslocadas por ruído: a foto não aparece repetida */
@@ -152,19 +154,44 @@ vec2 faixaEm(vec2 p){ vec2 g = (p + ${MEIO.toFixed(3)}) * ${(1 / CELULA).toFixed
 const CHAO_COR = /* glsl */`{
   vec2 p = vMundo.xz, uvT = p / ${LADO.toFixed(1)} + .5; vec4 A = texture2D(uMapaA, uvT), B = texture2D(uMapaB, uvT), M = texture2D(uMacro, uvT), z1 = texture2D(uRuido, p * .013), z2 = texture2D(uRuido, p * .11); float dist = distance(vMundo, uOlho);
   vec3 nM = vec3(M.x, sqrt(max(.04, 1. - dot(M.xy, M.xy))), M.y); float k = z1.r;
+  #if TRILHA
+  /* trilha estreita: a borda é calculada pela distância até o meio dela, não lida do mapa (que tem meio metro por ponto) */
+  vec2 st = vec2(0., 99.); float meiaL = max(B.r * 8., .3);
+  if (dist < 95. && B.r > .01) { st = faixaEm(p); float e = abs(st.y) - meiaL + (z2.r - .5) * .42 + (texture2D(uRuido, p * .63).g - .5) * .3, d = smoothstep(95., 60., dist) * smoothstep(4., 3., meiaL), dentro = (1. - smoothstep(-.1, .2, e)) * (1. - A.a); A.r = mix(A.r, dentro, d); A.b *= 1. - (1. - smoothstep(-.05, .45, e)) * d; A.g = max(A.g, smoothstep(-.42, -.06, e) * (1. - smoothstep(.12, .5, e)) * (1. - A.a) * .8 * d); }
+  #endif
   vec4 C, R; camada(0, p * uEscala[0], k, C, R);
-  if (A.a > .02) { vec2 q = abs(nM.x) > abs(nM.z) ? vec2(p.y, vMundo.y) : vec2(p.x, vMundo.y); junta(4, q * uEscala[4], z1.g, A.a * smoothstep(.0, .25, A.a + (z2.r - .5) * .4), C, R); }
+  if (A.a > .02) { vec2 q = nM.y > .8 ? p : abs(nM.x) > abs(nM.z) ? vec2(p.y, vMundo.y) : vec2(p.x, vMundo.y); junta(4, q * uEscala[4], z1.g, A.a * smoothstep(.0, .25, A.a + (z2.r - .5) * .4), C, R); }
   junta(3, p * uEscala[3], z1.g, clamp(A.b * 1.25 + (z2.g - .5) * .5 * step(.02, A.b), 0., 1.), C, R);
   junta(1, p * uEscala[1], z1.b, A.r, C, R); junta(2, p * uEscala[2], k, clamp(A.g * 1.15 + (z2.b - .5) * .6 * step(.03, A.g), 0., 1.), C, R);
   C.rgb *= mix(.72, 1.28, z1.b * .6 + z2.r * .4); vec2 nD = R.xy * 2. - 1.; float ao = mix(1., R.a, .85), rug = R.b, sulco = 0., umido = uMolhado;
   #if SULCOS
-  if (A.r > .05 && dist < 90.) { vec2 st = faixaEm(p); vec2 dir = normalize(B.gb * 2. - 1. + 1e-4), lat = vec2(-dir.y, dir.x); float some = smoothstep(90., 45., dist) * A.r * uSulco, incl = 0.;
-    for (int j = 0; j < 6; j++) { float fj = float(j), c = (fj - 2.5) / 3. * uLargura * .8 + (texture2D(uRuido, vec2(st.x * .0062 + fj * .37, fj * .173 + .1)).r - .5) * uLargura * 1.25, forca = smoothstep(.35, .62, texture2D(uRuido, vec2(st.x * .009 + fj * .21, fj * .31)).g), l = .085 + .04 * fract(fj * .618), x = (st.y - c) / l, g = exp(-x * x) * forca; sulco = max(sulco, g); incl += 2. * x * g * forca - 1.1 * (exp(-(x - 1.9) * (x - 1.9) * 2.) * (x - 1.9) - exp(-(x + 1.9) * (x + 1.9) * 2.) * (x + 1.9)) * forca; }
+  if (A.r > .05 && dist < 90.) {
+    #if TRILHA
+    float meiaW = meiaL;
+    #else
+    vec2 st = faixaEm(p); float meiaW = uLargura;
+    #endif
+    vec2 dir = normalize(B.gb * 2. - 1. + 1e-4), lat = vec2(-dir.y, dir.x); float some = smoothstep(90., 45., dist) * A.r * uSulco, incl = 0.;
+    for (int j = 0; j < 6; j++) { float fj = float(j);
+      #if TRILHA
+      if (fj > .5 + meiaW * 1.5) break; float c = (texture2D(uRuido, vec2(st.x * .0082 + fj * .37, fj * .173 + .1)).r - .5) * meiaW * 1.7,
+      #else
+      float c = (fj - 2.5) / 3. * meiaW * .8 + (texture2D(uRuido, vec2(st.x * .0062 + fj * .37, fj * .173 + .1)).r - .5) * meiaW * 1.25,
+      #endif
+      forca = smoothstep(.35, .62, texture2D(uRuido, vec2(st.x * .009 + fj * .21, fj * .31)).g), l = .085 + .04 * fract(fj * .618), x = (st.y - c) / l, g = exp(-x * x) * forca; sulco = max(sulco, g); incl += 2. * x * g * forca - 1.1 * (exp(-(x - 1.9) * (x - 1.9) * 2.) * (x - 1.9) - exp(-(x + 1.9) * (x + 1.9) * 2.) * (x + 1.9)) * forca; }
     float garra = sin(st.x * 52. + sin(st.y * 40.) * .5) * sulco * smoothstep(26., 8., dist); nD += (lat * incl * .5 + dir * garra * .35) * some * vec2(1., -1.); ao *= 1. - sulco * .3 * some; C.rgb *= 1. - sulco * .1 * some; rug = mix(rug, rug * .82, sulco * some); C.a = mix(C.a, C.a * .3, sulco * some); }
   #endif
   /* umidade e poças: a água ocupa primeiro o que é fundo */
-  float poca = B.a, fundo = clamp(M.a * 2.2, -.3, .3), agua = smoothstep(.42, .6, poca * 1.05 + (.5 - C.a) * .5 + fundo * .3 - .12) * step(.02, poca) * step(.5, uMolhado + .5); float beira = vMundo.y - uNivelAgua; umido = max(umido, smoothstep(.55, .02, beira)); umido = max(umido * (.75 + .5 * z2.a), agua);
+  float poca = B.a, fundo = clamp(M.a * 2.2, -.3, .3), agua = smoothstep(.42, .6, poca * 1.05 + (.5 - C.a) * .5 + fundo * .3 - .12) * step(.02, poca) * step(.5, uMolhado + .5); float beira = vMundo.y - uNivelAgua; umido = max(umido, smoothstep(.55, .02, beira));
+  #if TRILHA
+  /* lama: cobre o chão com uma pasta escura e lisa, com água parada nos rasgos */
+  float lama = smoothstep(.16, .6, B.a + (z2.g - .5) * .34 + (C.a - .5) * -.18); agua = lama * smoothstep(.5, .6, z2.a * .55 + (.5 - C.a) * .35 + .28 + sulco * .1); umido = max(umido, uPedra * smoothstep(.1, .7, A.a));
+  #endif
+  umido = max(umido * (.75 + .5 * z2.a), agua);
   float lum = dot(C.rgb, vec3(.3, .6, .1)); C.rgb = mix(C.rgb, mix(vec3(lum), C.rgb, 1.25) * .42, clamp(umido, 0., 1.)); rug = mix(max(rug, .84), max(.24, rug * .52), clamp(umido, 0., 1.) * .9); pChao.seco = 1. - clamp(umido, 0., 1.);
+  #if TRILHA
+  C.rgb = mix(C.rgb, uCorLama * (.62 + .75 * C.a) * (.85 + .3 * z1.g), lama * .9); rug = mix(rug, .2 + .3 * C.a, lama); nD *= 1. - lama * .25; pChao.seco *= 1. - lama;
+  #endif
   float perto = smoothstep(70., 18., dist); vec3 nor = normalize(nM + vec3(nD.x, 0., -nD.y) * mix(.45, 1.05, perto) * (1. - agua * .96));
   if (agua > .01) { vec2 o = vec2(0.); if (uChuva > .01) for (int j = 0; j < 2; j++) { vec2 g = p * (2.6 + float(j) * 1.7) + float(j) * 7.3, c = floor(g), f = fract(g) - .5; float h = fract(sin(dot(c, vec2(127.1, 311.7))) * 43758.5), t = fract(uTempo * 1.6 + h); vec2 e = f - (vec2(fract(h * 17.), fract(h * 31.)) - .5) * .5; float d = length(e); o += e / max(d, .02) * sin((d - t * .5) * 48.) * exp(-abs(d - t * .5) * 22.) * (1. - t); }
     o += (texture2D(uRuido, p * .35 + uTempo * .02).rg - .5) * .08; nor = normalize(mix(nor, normalize(vec3(o.x * .35, 1., o.y * .35)), agua)); C.rgb = mix(C.rgb, C.rgb * .55, agua); rug = mix(rug, .05, agua); ao = mix(ao, 1., agua); }

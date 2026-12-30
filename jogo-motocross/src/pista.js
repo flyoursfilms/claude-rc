@@ -30,6 +30,11 @@ const OBRAS = {
   /* costelas: lombadas curtas em série, atravessadas com a frente leve */
   costelas({ n = 9, passo = 3.6, h = .55 }) { return { comp: n * passo, y: d => h * (.5 - .5 * Math.cos(d / passo * TAU)), dura: true }; },
   rolos({ alturas = [1, 1.2, 1], passo = 8.5 }) { return { comp: alturas.length * passo, y: d => { const i = limitar(Math.floor(d / passo), 0, alturas.length - 1); return alturas[i] * (.5 - .5 * Math.cos((d / passo - i) * TAU)); } }; },
+  /* o que atravessa uma trilha: raízes, tronco caído, valeta e pedras. Tudo baixo: passa quem chega com a frente leve */
+  raizes({ n = 7, h = .075 }) { return { comp: n * 1.4, y: d => h * limitar(Math.sin(d * 4.49 - .6) * .75 + Math.sin(d * 7.3 + 1.3) * .45, 0, 1), dura: true, v: 10.5 }; },
+  tronco({ h = .26 }) { return { comp: 2, y: d => h * (.5 - .5 * Math.cos(d / 2 * TAU)) ** .8, dura: true, v: 7.5 }; },
+  valeta({ h = .28, comp = 3.4 }) { return { comp, y: d => -h * (.5 - .5 * Math.cos(d / comp * TAU)), dura: true, v: 9 }; },
+  pedras({ comp = 12, h = .12 }) { return { comp, y: d => h * limitar(Math.sin(d * 2.9) * .5 + Math.sin(d * 5.3 + 2) * .35 + Math.sin(d * 1.3 + 4) * .4, 0, 1), dura: true, v: 9 }; },
   /* dragão: costelas que crescem e acabam num salto */
   dragao({ n = 4, passo = 4.4, h = 1.8, topo = 6, desce = 24 }) {
     const L = n * passo, b = 1.5 * h / Math.tan(desce * GRAU);
@@ -43,7 +48,7 @@ function suavizar(v, raio, fecha = true) { // média com janela triangular
   for (let i = 0; i < n; i++) { let a = 0; for (let k = -raio; k <= raio; k++) { const j = fecha ? (i + k + n * 4) % n : limitar(i + k, 0, n - 1); a += v[j] * w[k + raio]; } f[i] = a / soma; }
   return f;
 }
-function tracar(pontos, alisa) {
+function tracar(pontos, alisa, op = {}) {
   const n = pontos.length, cru = [], cortes = [];
   for (let i = 0; i < n; i++) { // cada ponto é uma esquina arredondada com o raio pedido: retas de verdade ligadas por arcos
     const A = pontos[(i + n - 1) % n], B = pontos[i], C = pontos[(i + 1) % n], l1 = Math.hypot(B[0] - A[0], B[1] - A[1]), l2 = Math.hypot(C[0] - B[0], C[1] - B[1]);
@@ -60,15 +65,52 @@ function tracar(pontos, alisa) {
     return { X, Z, total };
   };
   let r = andar(cru); if (alisa) { r.X = suavizar(r.X, alisa); r.Z = suavizar(r.Z, alisa); r = andar([...r.X].map((x, i) => [x, r.Z[i]])); }
+  const { serpe, inicio } = op, perto = (x, z) => { let d = 1e9, m = 0; for (let i = 0; i < r.X.length; i++) { const e = (r.X[i] - x) ** 2 + (r.Z[i] - z) ** 2; if (e < d) { d = e; m = i; } } return m; };
+  if (inicio) { // a linha de largada pode ficar no meio de qualquer reta: [aresta, fração]
+    const [a, u] = inicio, A = pontos[a], B = pontos[(a + 1) % n], k = perto(A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u), roda = v => { const o = new Float32Array(v.length); for (let i = 0; i < v.length; i++) o[i] = v[(i + k) % v.length]; return o; }; r.X = roda(r.X); r.Z = roda(r.Z);
+  }
+  if (serpe) { // trilha de verdade não é reta: ela desvia das árvores. Perto da largada fica reta
+    const [amp, comp] = serpe, K = r.X.length, X = r.X.slice(), Z = r.Z.slice(); for (let i = 0; i < K; i++) { const a = (i + K - 1) % K, b = (i + 1) % K, dx = r.X[b] - r.X[a], dz = r.Z[b] - r.Z[a], l = Math.hypot(dx, dz), s = i * DS, L = K * DS, voltaN = Math.max(3, Math.round(L / comp)), f = s / L * TAU, o = Math.sin(f * voltaN + Math.sin(f * 3) * 1.7) * .62 + Math.sin(f * Math.round(voltaN * 1.7) + 2) * .38, k = passoSuave(Math.min(s, L - s), op.reta ?? 50, (op.reta ?? 50) + 45) * (op.calma?.(r.X[i], r.Z[i]) ?? 1); X[i] -= dz / l * o * amp * k; Z[i] += dx / l * o * amp * k; }
+    r = andar([...X].map((x, i) => [x, Z[i]]));
+  }
   r.meios = cortes.map(([, a], i) => { const b = cortes[(i + 1) % n][0]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }); return r; // meio de cada reta, para achar onde ela ficou
 }
 
+/* passa por todos os pontos [índice, valor] em volta fechada, monótona entre eles (Fritsch–Carlson): ladeira não vira lombada */
+function curvaFechada(L, K) {
+  const n = L.length, o = new Float32Array(K), d = [], m = []; for (let i = 0; i < n; i++) { const a = L[i], b = L[(i + 1) % n]; d.push((b[1] - a[1]) / (((b[0] - a[0] + K) % K) || K)); }
+  for (let i = 0; i < n; i++) { const p = d[(i + n - 1) % n], q = d[i]; m.push(p * q <= 0 ? 0 : 2 * p * q / (p + q)); }
+  for (let i = 0; i < n; i++) { const a = L[i], b = L[(i + 1) % n], c = ((b[0] - a[0] + K) % K) || K; for (let k = 0; k < c; k++) { const t = k / c, t2 = t * t, t3 = t2 * t; o[(a[0] + k) % K] = a[1] * (2 * t3 - 3 * t2 + 1) + m[i] * c * (t3 - 2 * t2 + t) + b[1] * (3 * t2 - 2 * t3) + m[(i + 1) % n] * c * (t3 - t2); } }
+  return o;
+}
+/* espalha pelo terreno a diferença entre a trilha pedida e o relevo natural: o morro se molda à trilha, sem corte nem aterro */
+function moldar(H, X, Z, falta) {
+  const M = 128, k = N / M, R = new Float32Array(M * M), W = new Float32Array(M * M); for (let i = 0; i < X.length; i++) { const u = limitar((X[i] + MEIO) / CELULA / k - .5, 0, M - 1), v = limitar((Z[i] + MEIO) / CELULA / k - .5, 0, M - 1), a = Math.round(u), b = Math.round(v), q = b * M + a; R[q] += falta[i]; W[q]++; }
+  const preso = new Uint8Array(M * M); for (let q = 0; q < M * M; q++) { const i = q % M, j = q / M | 0; if (W[q]) { R[q] /= W[q]; preso[q] = 1; } else if (Math.min(i, j, M - 1 - i, M - 1 - j) < 2) preso[q] = 1; }
+  for (let passo = 64; passo >= 1; passo >>= 1) for (let volta = 0; volta < (passo > 2 ? 40 : 90); volta++) for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) { const q = j * M + i; if (preso[q]) continue; const a = Math.max(0, i - passo), b = Math.min(M - 1, i + passo), c = Math.max(0, j - passo), d = Math.min(M - 1, j + passo); R[q] += ((R[j * M + a] + R[j * M + b] + R[c * M + i] + R[d * M + i]) / 4 - R[q]) * 1.25; }
+  const peso = f => [(1 - f) ** 3 / 6, (3 * f ** 3 - 6 * f * f + 4) / 6, (-3 * f ** 3 + 3 * f * f + 3 * f + 1) / 6, f ** 3 / 6], T = new Float32Array(N * M); // curva cúbica: sem degrau entre os quadrados
+  for (let i = 0; i < N; i++) { const u = i / k - .5, a = Math.floor(u), w = peso(u - a); for (let j = 0; j < M; j++) { let s = 0; for (let c = 0; c < 4; c++) s += w[c] * R[j * M + limitar(a - 1 + c, 0, M - 1)]; T[j * N + i] = s; } }
+  for (let j = 0; j < N; j++) { const v = j / k - .5, b = Math.floor(v), w = peso(v - b); for (let i = 0; i < N; i++) { let s = 0; for (let c = 0; c < 4; c++) s += w[c] * T[limitar(b - 1 + c, 0, M - 1) * N + i]; H[j * N + i] += s; } }
+}
+/* distância de cada ponto da grade até uma linha quebrada, só dentro do alcance: serve para rio e corrente */
+function perfilLinha(pontos, alcance) {
+  const D = new Float32Array(N * N).fill(1e9), S = new Float32Array(N * N); let ac = 0;
+  for (let k = 0; k < pontos.length - 1; k++) { const [x0, z0] = pontos[k], [x1, z1] = pontos[k + 1], ux = x1 - x0, uz = z1 - z0, L = Math.hypot(ux, uz) || 1e-6, G2 = v => limitar(Math.round((v + MEIO) / CELULA), 0, N - 1); for (let j = G2(Math.min(z0, z1) - alcance); j <= G2(Math.max(z0, z1) + alcance); j++) for (let i = G2(Math.min(x0, x1) - alcance); i <= G2(Math.max(x0, x1) + alcance); i++) { const px = i * CELULA - MEIO - x0, pz = j * CELULA - MEIO - z0, t = limitar((px * ux + pz * uz) / (L * L), 0, 1), d = Math.hypot(px - ux * t, pz - uz * t), q = j * N + i; if (d < D[q] && d < alcance) { D[q] = d; S[q] = ac + t * L; } } ac += L; }
+  return { D, S, total: ac };
+}
+/* arredonda uma linha quebrada (Catmull-Rom) */
+export function curvar(P, por = 8) { const o = [], n = P.length; for (let i = 0; i < n - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(n - 1, i + 2)]; for (let k = 0; k < por; k++) { const t = k / por, f = (a, b, c, d) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); o.push(b.map((_, e) => f(a[e] ?? 0, b[e], c[e], d[e] ?? 0))); } } o.push(P[n - 1]); return o; }
+
 export function criarPista(def) {
-  const ond = ondulacao(def.semente ?? 7), { X, Z, total, meios } = tracar(def.tracado, def.alisa ?? 7), K = X.length, ds = total / K;
+  const ond = ondulacao(def.semente ?? 7), { X, Z, total, meios } = tracar(def.tracado, def.alisa ?? 7, { serpe: def.serpe, inicio: def.inicio, reta: def.retaLargada, calma: def.calma }), K = X.length, ds = total / K, trilha = !!def.trilha;
   const DX = new Float32Array(K), DZ = new Float32Array(K), CU = new Float32Array(K);
   for (let i = 0; i < K; i++) { const a = (i + K - 1) % K, b = (i + 1) % K, x = X[b] - X[a], z = Z[b] - Z[a], l = Math.hypot(x, z); DX[i] = x / l; DZ[i] = z / l; }
   for (let i = 0; i < K; i++) { const a = (i + K - 2) % K, b = (i + 2) % K; CU[i] = Math.atan2(DX[a] * DZ[b] - DZ[a] * DX[b], DX[a] * DX[b] + DZ[a] * DZ[b]) / (4 * ds); } // positivo = curva para a direita (+z à direita de +x)
-  const cur = suavizar(CU, 8), larguras = new Float32Array(K).fill(def.largura ?? 9.5);
+  const cur = suavizar(CU, trilha ? 6 : 8), larguras = new Float32Array(K).fill(def.largura ?? 9.5);
+  /* o 4º número de cada esquina é a altura da trilha ali; o 5º, a largura. Entre uma e outra, curva suave sem passar do ponto */
+  const ondeFica = (x, z) => { let d = 1e9, m = 0; for (let i = 0; i < K; i++) { const e = (X[i] - x) ** 2 + (Z[i] - z) ** 2; if (e < d) { d = e; m = i; } } return m; }, naAresta = (i, u) => { const A = def.tracado[i], B = def.tracado[(i + 1) % def.tracado.length]; return ondeFica(A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u); };
+  const pelosNos = (k, extra = []) => { const L = def.tracado.map((p, i) => [ondeFica(p[0], p[1]), p[k]]).filter(p => p[1] !== undefined).concat(extra).sort((a, b) => a[0] - b[0]); return L.length > 1 ? curvaFechada(L, K) : null; };
+  if (trilha) { const w = pelosNos(4, (def.larguras ?? []).map(([a, u, v]) => [naAresta(a, u), v])); if (w) larguras.set(w); }
   const indice = s => { const i = Math.floor(s / ds) % K; return i < 0 ? i + K : i; };
 
   /* retas: trechos quase sem curva. As obras de cada reta são distribuídas nela, com espaço para acelerar e frear */
@@ -86,15 +128,33 @@ export function criarPista(def) {
     if (livre < -8) return; let s = R.de + entra + Math.min(0, livre); const vao = feitas.length > 1 ? Math.max(0, livre) / (feitas.length - 1 + .6) : Math.max(0, livre) * .45; if (feitas.length === 1) s += vao * .6;
     for (const f of feitas) { obras.push({ ...f, de: s, ate: s + f.comp, reta: r }); s += f.comp + vao; }
   });
-  for (const o of obras) for (let i = 0; i <= Math.ceil(o.comp / ds); i++) { const j = indice(o.de + i * ds), d = i * ds; if (d <= o.comp) EL[j] = Math.max(EL[j], o.y(d)); }
+  for (const [a, u, o] of def.postas ?? []) { const f = { ...o, ...OBRAS[o.tipo](o) }, s = (naAresta(a, u) * ds - f.comp / 2 + total) % total; obras.push({ ...f, de: s, ate: s + f.comp, reta: -1 }); }
+  for (const o of obras) for (let i = 0; i <= Math.ceil(o.comp / ds); i++) { const j = indice(o.de + i * ds), d = i * ds; if (d <= o.comp) { const y = o.y(d); EL[j] = y < 0 ? Math.min(EL[j], y) : Math.max(EL[j], y); } }
 
   /* ---------- relevo ---------- */
   const H = new Float32Array(N * N), natural = def.relevo(ond); natural.ond = ond;
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[j * N + i] = natural(i * CELULA - MEIO, j * CELULA - MEIO);
-  const naLinha = (x, z) => H[limitar(Math.round((z + MEIO) / CELULA), 0, N - 1) * N + limitar(Math.round((x + MEIO) / CELULA), 0, N - 1)];
+  let base = trilha ? pelosNos(3, (def.alturas ?? []).map(([a, u, v]) => [naAresta(a, u), v])) : null; const naLinha = (x, z) => H[limitar(Math.round((z + MEIO) / CELULA), 0, N - 1) * N + limitar(Math.round((x + MEIO) / CELULA), 0, N - 1)];
   /* a pista segue o morro, mas sem os solavancos dele: média ao longo do traçado */
-  let base = new Float32Array(K); for (let i = 0; i < K; i++) base[i] = naLinha(X[i], Z[i]); base = suavizar(suavizar(base, Math.round((def.alisaMorro ?? 16) / ds)), Math.round(6 / ds));
-  if (def.agua) { base = suavizar(base.map(y => Math.max(y, def.agua.nivel + .42)), Math.round(5 / ds)); for (const [f, l] of def.agua.vaus ?? []) for (let i = 0; i < K; i++) { const d = Math.abs(i * ds - f * total); base[i] = mistura(def.agua.nivel - .2, base[i], passoSuave(d, l * .4, l * .5 + 9)); } } // a pista beira a lagoa; no vau ela mergulha um palmo
+  if (base) { base = suavizar(base, Math.round(4 / ds)); moldar(H, X, Z, base.map((y, i) => y - naLinha(X[i], Z[i]))); }
+  /* rio: leito escavado, praia de um lado, barranco do outro. O que está longe dele fica acima da água */
+  const rio = def.rio ? { margem: 7, fundo: .9, vau: .24, ...def.rio, linha: curvar(def.rio.pontos) } : null, linhas = []; let DR = null;
+  if (rio) { const { D } = perfilLinha(rio.linha, rio.larg / 2 + rio.margem + 40), nv = def.agua.nivel, m = rio.larg / 2; DR = D; for (const [lx, lz, lr] of rio.lagos ?? []) for (let q = 0; q < N * N; q++) D[q] = Math.min(D[q], Math.max(0, Math.hypot(q % N * CELULA - MEIO - lx, (q / N | 0) * CELULA - MEIO - lz) - lr + rio.larg / 2)); for (let q = 0; q < N * N; q++) { const x = q % N * CELULA - MEIO, z = (q / N | 0) * CELULA - MEIO, d = D[q] + (D[q] < 1e8 ? (ond(x * .06, z * .06, 2) - .5) * rio.larg * .4 : 0), seco = Math.max(H[q], nv + .3 + .06 * Math.min(Math.max(d - m, 0), 30)); if (d > m + rio.margem) { H[q] = seco; continue; } const leito = d < m ? nv - rio.fundo * (1 - (d / m) ** 2) ** .7 : nv + (d - m) * .07; H[q] = mistura(leito, seco, passoSuave(d, m * .9, m + rio.margem)); } }
+  /* corrente: a água que desce o morro. Cava uma calha de pedra que só desce, do começo ao fim */
+  for (const c of def.correntes ?? []) {
+    let P = c.pontos, falta = 0; if (c.naTrilha) { const [a, u, b, v, t] = c.naTrilha, i0 = naAresta(a, u), i1 = naAresta(b, v), n = (i1 - i0 + K) % K; P = []; for (let k = 0; k <= n; k += 8) { const i = (i0 + k) % K; P.push([X[i] - DZ[i] * t, Z[i] + DX[i] * t]); } if (naLinha(...P[0]) < naLinha(...P.at(-1))) P.reverse(); } else P = curvar(P);
+    const q = []; for (let i = 0; i < P.length - 1; i++) { const [x0, z0] = P[i], [x1, z1] = P[i + 1], L = Math.hypot(x1 - x0, z1 - z0); while (falta < L) { q.push([x0 + (x1 - x0) * falta / L, z0 + (z1 - z0) * falta / L]); falta += .5; } falta -= L; }
+    const l = { ...c, q, larg: c.larg ?? 5, agua: c.agua ?? .08 }; linhas.push(l); if (c.naTrilha) continue;
+    let y = Float32Array.from(q, p => naLinha(...p)); for (let i = 1; i < y.length; i++) y[i] = Math.min(y[i], y[i - 1] - .006); if (c.alisa !== 0) y = suavizar(y, c.alisa ?? 2, false); const { D, S } = perfilLinha(q, l.larg / 2 + 3.2), m = l.larg / 2;
+    for (let k = 0; k < N * N; k++) { const d = D[k]; if (d > m + 3) continue; const i = limitar(Math.round(S[k] / .5), 0, y.length - 1); H[k] = mistura(y[i] - (c.fundo ?? .25) * Math.max(0, 1 - (d / m) ** 2), H[k], passoSuave(d, m * .85, m + 3)); }
+  }
+  if (!base) { base = new Float32Array(K); for (let i = 0; i < K; i++) base[i] = naLinha(X[i], Z[i]); base = suavizar(suavizar(base, Math.round((def.alisaMorro ?? 16) / ds)), Math.round(6 / ds)); }
+  if (rio) for (let i = 0; i < K; i++) { const q = limitar(Math.round((Z[i] + MEIO) / CELULA), 0, N - 1) * N + limitar(Math.round((X[i] + MEIO) / CELULA), 0, N - 1), d = DR[q]; base[i] = mistura(def.agua.nivel - rio.vau, Math.max(base[i], def.agua.nivel + .25), passoSuave(d, rio.larg * .5 - 1, rio.larg * .5 + 6)); }
+  /* laje: a trilha abre em pedra lisa, tombada para o lado que a água corre. Lama: um prato raso no caminho */
+  const LJ = new Float32Array(K), TB = new Float32Array(K), lajes = [], lamas = [], doMeio = (i, m) => ((i - m + K * 1.5) % K - K / 2) * ds;
+  for (const [a, u, comp, larg, tomba] of def.lajes ?? []) { const m = naAresta(a, u); lajes.push({ s: m * ds, comp, larg }); for (let i = 0; i < K; i++) { const d = Math.abs(doMeio(i, m)), k = 1 - passoSuave(d, comp / 2 - 1.5, comp / 2 + 1.5); if (d < comp / 2 + 10) larguras[i] = Math.max(larguras[i], mistura(larg, larguras[i], passoSuave(d, comp / 2, comp / 2 + 9))); LJ[i] = Math.max(LJ[i], k); TB[i] += (tomba ?? 0) * (1 - passoSuave(d, comp / 2 - 2, comp / 2 + 5)); } }
+  for (const [a, u, comp, larg, fundo, t0] of def.lamas ?? []) { const m = naAresta(a, u), y = base[m] - .03; lamas.push({ s: m * ds, m, comp, larg, fundo: fundo ?? .14, t: t0 ?? 0, y }); for (let i = 0; i < K; i++) { const d = Math.abs(doMeio(i, m)); if (d < comp / 2 + 7) base[i] = mistura(y + .03, base[i], passoSuave(d, comp / 2, comp / 2 + 6)); } }
+  if (def.agua) { base = suavizar(base.map((y, i) => { const alto = def.agua.nivel + .42; if (!rio) return Math.max(y, alto); const q = limitar(Math.round((Z[i] + MEIO) / CELULA), 0, N - 1) * N + limitar(Math.round((X[i] + MEIO) / CELULA), 0, N - 1); return Math.max(y, mistura(def.agua.nivel - rio.vau, alto, passoSuave(DR[q], rio.larg * .5 - 1, rio.larg * .5 + 6))); }), Math.round(5 / ds)); for (const [f, l] of def.agua.vaus ?? []) for (let i = 0; i < K; i++) { const d = Math.abs(i * ds - f * total); base[i] = mistura(def.agua.nivel - .2, base[i], passoSuave(d, l * .4, l * .5 + 9)); } } // a pista beira a lagoa; no vau ela mergulha um palmo
   const forcaBarranco = suavizar(Float32Array.from(cur, c => limitar((Math.abs(c) - .016) / .045, 0, 1)), Math.round(5 / ds)), lado = Float32Array.from(suavizar(cur, 14), Math.sign);
   /* ondas de frenagem antes da curva e de aceleração na saída: o chão gasto que se sente na suspensão */
   const onda = new Float32Array(K); for (let i = 0; i < K; i++) { const antes = forcaBarranco[(i + Math.round(14 / ds)) % K], depois = forcaBarranco[(i + K - Math.round(12 / ds)) % K]; onda[i] = limitar(Math.max(antes, depois * .8) - forcaBarranco[i] * .3, 0, 1); }
@@ -113,54 +173,65 @@ export function criarPista(def) {
     }
   }
   const lin = (v, s) => { const u = s / ds, i = Math.floor(u), f = u - i; return v[(i % K + K) % K] * (1 - f) + v[((i + 1) % K + K) % K] * f; };
-  const miudo = def.miudo ?? .045, barranco = def.barranco ?? 1.5, ombro = def.ombro ?? 7;
+  const miudo = def.miudo ?? .045, barranco = def.barranco ?? 1.5, ombro = def.ombro ?? 7, corte = def.corte ?? ombro, folga = trilha ? .15 : 1.2, canal = trilha ? def.canal ?? .09 : 0, [eb, ec, ba, bb] = trilha ? [.35, 1.5, .15, 1.7] : [-.2, 2.8, .4, 3.4];
   /* altura da faixa em (s, t): morro alisado + obra + barranco da curva + chão batido irregular */
   function faixa(s, t, x, z) {
     const w = lin(larguras, s) / 2, a = Math.abs(t), f = lin(forcaBarranco, s), fora = -t * lin(lado, s); // fora > 0 = lado de fora da curva
     let y = lin(base, s);
-    y += lin(EL, s) * (1 - passoSuave(a, w - .2, w + 2.8));
-    if (f > .01) { const u = limitar((fora / w - .02) / .98, 0, 1); y += f * barranco * u ** 1.9 * (fora > w ? 1 - passoSuave(fora, w + .4, w + 3.4) : 1); }
+    y += lin(EL, s) * (1 - passoSuave(a, w + eb, w + ec)); const laje = lajes.length ? lin(LJ, s) : 0;
+    if (f > .01) { const u = limitar((fora / w - .02) / .98, 0, 1); y += f * barranco * (1 - laje) * u ** 1.9 * (fora > w ? 1 - passoSuave(fora, w + ba, w + bb) : 1); }
+    if (canal && w < 2.4) { const e = canal * (1 - passoSuave(w, 1.4, 2.4)) * (1 - laje); y += e * ((a < w ? -(1 - (a / w) ** 2) : 0) + .45 * Math.exp(-(((a - w - .14) / .25) ** 2))); } // chão gasto no meio, terra jogada na beira
+    if (laje) { const q = s / 2.7 + .35 * Math.sin(t * .7 + s * .21), e = q - Math.floor(q); y += laje * (limitar(t, -w - 2, w + 2) * lin(TB, s) + .075 * (e - passoSuave(e, .78, 1)) + .1 * (ond(x * .45, z * .45, 2) - .5)); }
     const gasto = lin(ondas, s) * (1 - passoSuave(a, w * .55, w)); if (gasto > .01) y += gasto * (def.ondas ?? .075) * Math.sin(s / 1.75 * TAU + Math.sin(t * .9 + s * .05) * 1.2) * (.6 + .8 * ond(x * .3, z * .3, 1));
     return y + miudo * (ond(x * .27, z * .27, 2) - .5) * 2;
   }
-  const mapaA = new Uint8Array(N * N * 4), mapaB = new Uint8Array(N * N * 4), agua = def.agua ?? null, Hn = H.slice();
+  /* mapaC fica só na memória do jogo: laje, lama (fundo), corrente (fundo) e copa das árvores */
+  const mapaA = new Uint8Array(N * N * 4), mapaB = new Uint8Array(N * N * 4), mapaC = new Uint8Array(N * N * 4), agua = def.agua ?? null, Hn = H.slice(), pedra = new Float32Array(N * N);
+  for (const l of linhas) { const m = l.larg / 2, { D } = perfilLinha(l.q, m + 2.6); for (let q = 0; q < N * N; q++) if (D[q] < m + 2.4) { pedra[q] = Math.max(pedra[q], 1 - passoSuave(D[q], m + .3, m + 2.4)); if (D[q] < m) mapaC[q * 4 + 2] = Math.max(mapaC[q * 4 + 2], l.agua * (1 - (D[q] / m) ** 2) ** .6 / .5 * 255); } }
   for (let q = 0; q < N * N; q++) {
-    const i = q % N, j = q / N | 0, x = i * CELULA - MEIO, z = j * CELULA - MEIO; let pista = 0, solto = 0, t = 0, dx = 1, dz = 0;
+    const i = q % N, j = q / N | 0, x = i * CELULA - MEIO, z = j * CELULA - MEIO; let pista = 0, solto = 0, t = 0, dx = 1, dz = 0, meia = 0;
     if (D1[q] < RAIO) {
       const s = S1[q], w = lin(larguras, s) / 2, a = Math.abs(T1[q]); t = T1[q];
-      let y = faixa(s, t, x, z), k = 1 - passoSuave(a, w + 1.2, w + ombro);
+      let y = faixa(s, t, x, z), k = 1 - passoSuave(a, w + folga, w + (Hn[q] > y ? corte : ombro)); meia = w;
       if (D2[q] < RAIO) { // entre duas faixas: cada uma pesa conforme a distância da borda dela
-        const s2 = S2[q], w2 = lin(larguras, s2) / 2, a2 = Math.abs(T2[q]), k2 = 1 - passoSuave(a2, w2 + 1.2, w2 + ombro);
-        const p1 = 1 / (.05 + Math.max(0, a - w)) ** 2, p2 = 1 / (.05 + Math.max(0, a2 - w2)) ** 2, y2 = faixa(s2, T2[q], x, z), m = p2 / (p1 + p2); y = mistura(y, y2, a2 < w2 && a >= w ? 1 : a < w ? 0 : m); k = Math.max(k, k2);
+        const s2 = S2[q], w2 = lin(larguras, s2) / 2, a2 = Math.abs(T2[q]), y2 = faixa(s2, T2[q], x, z), k2 = 1 - passoSuave(a2, w2 + folga, w2 + (Hn[q] > y2 ? corte : ombro));
+        const p1 = 1 / (.05 + Math.max(0, a - w)) ** 2, p2 = 1 / (.05 + Math.max(0, a2 - w2)) ** 2, m = p2 / (p1 + p2); y = mistura(y, y2, a2 < w2 && a >= w ? 1 : a < w ? 0 : m); k = Math.max(k, k2);
       }
       H[q] = mistura(Hn[q], y, k);
-      pista = 1 - passoSuave(a + (ond(x * .35, z * .35, 2) - .5) * 1.5, w - .1, w + 1.3);
+      pista = trilha && w < 3 ? 1 - passoSuave(a + (ond(x * .5, z * .5, 2) - .5) * .4, w - .05, w + .5) : 1 - passoSuave(a + (ond(x * .35, z * .35, 2) - .5) * 1.5, w - .1, w + 1.3);
       solto = pista * limitar(passoSuave(a, w * .45, w) * .8 + lin(forcaBarranco, s) * passoSuave(-t * lin(lado, s), 0, w) * .7 + (ond(x * .12, z * .12, 2) - .45) * .8, 0, 1);
-      const n = indice(s); dx = DX[n]; dz = DZ[n];
+      const n = indice(s); dx = DX[n]; dz = DZ[n]; const laje = lajes.length ? lin(LJ, s) * (1 - passoSuave(a + (ond(x * .4, z * .4, 2) - .5) * 1.6, w - .2, w + 1.5)) : 0; pedra[q] = Math.max(pedra[q], laje); mapaC[q * 4] = laje * 255;
+      for (const l of lamas) { const e = Math.hypot(doMeio(s / ds, l.m) / (l.comp / 2), (t - l.t) / (l.larg / 2)) + (ond(x * .8, z * .8, 2) - .5) * .5; if (e < 1.1) { const m = 1 - passoSuave(e, .74, 1.02); H[q] = mistura(H[q], l.y, m); mapaC[q * 4 + 1] = Math.max(mapaC[q * 4 + 1], m * l.fundo / .4 * 255); mapaB[q * 4 + 3] = Math.max(mapaB[q * 4 + 3], (1 - passoSuave(e, .8, 1.08)) * 255); } }
+      if (pedra[q] > .02) { pista *= 1 - pedra[q]; solto *= 1 - pedra[q]; }
     }
-    mapaA[q * 4] = pista * 255; mapaA[q * 4 + 1] = solto * 255; mapaB[q * 4] = limitar(t / 12 * .5 + .5, 0, 1) * 255; mapaB[q * 4 + 1] = (dx * .5 + .5) * 255; mapaB[q * 4 + 2] = (dz * .5 + .5) * 255;
+    mapaA[q * 4] = pista * 255; mapaA[q * 4 + 1] = solto * 255; mapaB[q * 4] = limitar(meia / 8, 0, 1) * 255; // meia largura da pista ali: o chão desenha os sulcos e a borda com ela
+     mapaB[q * 4 + 1] = (dx * .5 + .5) * 255; mapaB[q * 4 + 2] = (dz * .5 + .5) * 255;
   }
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { // mato: some na pista, na encosta e perto da água
     const q = j * N + i, x = i * CELULA - MEIO, z = j * CELULA - MEIO, a = Math.max(0, i - 2), b = Math.min(N - 1, i + 2), c = Math.max(0, j - 2), d = Math.min(N - 1, j + 2);
     const inc = Math.hypot(H[j * N + b] - H[j * N + a], H[d * N + i] - H[c * N + i]) / (4 * CELULA), perto = D1[q] < RAIO ? Math.abs(T1[q]) - lin(larguras, S1[q]) / 2 : 20;
-    let mato = (def.mato ?? 1) * passoSuave(ond(x * .035, z * .035, 3) + (ond(x * .3, z * .3, 2) - .5) * .35, .3, .55) * passoSuave(perto, .8, 3.5) * (1 - passoSuave(inc, .45, .8));
+    let mato = (def.mato ?? 1) * passoSuave(ond(x * .035, z * .035, 3) + (ond(x * .3, z * .3, 2) - .5) * .35, .3, .55) * (trilha ? passoSuave(perto, .1, 1.1) * (1 - pedra[q]) * (1 - passoSuave(inc, .8, 1.3)) : passoSuave(perto, .8, 3.5) * (1 - passoSuave(inc, .45, .8)));
     if (agua) mato *= passoSuave(H[q], agua.nivel + .1, agua.nivel + .7);
-    mapaA[q * 4 + 2] = limitar(mato, 0, 1) * 255; mapaA[q * 4 + 3] = passoSuave(inc, .5, .95) * 255;
+    mapaA[q * 4 + 2] = limitar(mato, 0, 1) * 255; mapaA[q * 4 + 3] = Math.max(passoSuave(inc, ...(def.rocha ?? [.5, .95])), pedra[q]) * 255;
     /* poça: onde a pista faz bacia (altura abaixo da média em volta) e o tempo é de chuva */
     let poca = 0; if (def.pocas) { let m = 0; for (const [u, v] of [[-7, 0], [7, 0], [0, -7], [0, 7], [-5, -5], [5, 5], [-5, 5], [5, -5]]) m += H[limitar(j + v, 0, N - 1) * N + limitar(i + u, 0, N - 1)]; const fundo = m / 8 - H[q]; poca = passoSuave(fundo + (ond(x * .16, z * .16, 2) - .5) * .16 * def.pocas, .03, .1) * (1 - passoSuave(inc, .1, .22)) * (1 - passoSuave(perto, 1, 9) * .85); }
-    mapaB[q * 4 + 3] = poca * 255;
+    if (def.pocas || !trilha) mapaB[q * 4 + 3] = Math.max(mapaB[q * 4 + 3], poca * (1 - pedra[q]) * 255);
   }
 
   /* ---------- velocidade ideal ---------- */
   const pega = def.solo?.pista?.mu ?? .95, V = new Float32Array(K).fill(40), saltos = [];
-  for (let i = 0; i < K; i++) { const c = Math.abs(cur[i]); V[i] = Math.min(V[i], Math.sqrt(G * (pega * .8 + forcaBarranco[i] * .42) / Math.max(c, .004))); }
+  for (let i = 0; i < K; i++) { const c = Math.abs(cur[i]); V[i] = Math.min(V[i], Math.sqrt(G * (trilha ? pega * .6 + forcaBarranco[i] * .15 : pega * .8 + forcaBarranco[i] * .42) / Math.max(c, .004))); }
+  if (trilha) for (let i = 0; i < K; i++) { // caminho estreito, ladeira abaixo, pedra molhada e água pedem calma
+    const w = larguras[i], sobe = (base[(i + 8) % K] - base[(i + K - 8) % K]) / (16 * ds); V[i] = Math.min(V[i], mistura(def.vMin ?? 9.5, def.vMax ?? 20, passoSuave(w, .8, 6)), sobe < 0 ? mistura(40, 8, passoSuave(-sobe, .08, .42)) : 40); if (LJ[i] > .1) V[i] = Math.min(V[i], def.vLaje ?? 5.2);
+    for (const l of lamas) if (Math.abs(doMeio(i, l.m)) < l.comp / 2 + 2) V[i] = Math.min(V[i], 8.5);
+  }
   for (const o of obras) {
     if (o.lancha) {
       const { s, ang, ate, cai } = o.lancha, i = indice(o.de + s), i2 = indice(o.de + s + ate), desce = base[i2] - base[i] + cai, inc = Math.atan((base[(i + 4) % K] - base[(i + K - 8) % K]) / (12 * ds)), a = ang * .9 + inc;
       const v = Math.sqrt(G * ate * ate / (2 * Math.cos(a) ** 2 * Math.max(.6, ate * Math.tan(a) - desce))); saltos.push({ s: o.de + s, ate, v, tipo: o.tipo, de: o.de, fim: o.ate }); for (let k = -6; k <= 1; k++) V[(i + k + K) % K] = Math.min(V[(i + k + K) % K], v);
-    } else if (o.dura) for (let d = 0; d < o.comp; d += ds) { const i = indice(o.de + d); V[i] = Math.min(V[i], 13.5); }
+    } else if (o.dura) for (let d = 0; d < o.comp; d += ds) { const i = indice(o.de + d); V[i] = Math.min(V[i], o.v ?? 13.5); }
   }
-  const alvo = V.slice(); for (let volta = 0; volta < 2; volta++) for (let k = K - 1; k >= 0; k--) { const n = (k + 1) % K; alvo[k] = Math.min(alvo[k], Math.sqrt(alvo[n] ** 2 + 2 * 4.6 * pega * ds)); }
+  const alvo = V.slice(); for (let volta = 0; volta < 2; volta++) for (let k = K - 1; k >= 0; k--) { const n = (k + 1) % K; const freia = trilha ? Math.max(1.5, 3.7 * pega + G * .8 * Math.min(0, (base[(k + 6) % K] - base[k]) / (6 * ds))) : 4.6 * pega; alvo[k] = Math.min(alvo[k], Math.sqrt(alvo[n] ** 2 + 2 * freia * ds)); }
 
   const h = (i, j) => H[(j < 0 ? 0 : j >= N ? N - 1 : j) * N + (i < 0 ? 0 : i >= N ? N - 1 : i)];
   /* altura exata da malha desenhada (mesma diagonal dos triângulos): a roda não flutua nem afunda */
@@ -170,7 +241,7 @@ export function criarPista(def) {
     const D = h(i + 1, j + 1); return D + (C - D) * (1 - a) + (B - D) * (1 - b);
   }
   const pista = {
-    def, nome: def.nome, total, K, ds, X, Z, DX, DZ, cur, larguras, base, forcaBarranco, lado, retas: daAresta, obras, saltos, V, alvo, H, mapaA, mapaB, altura, natural, agua, S1, T1, D1,
+    def, nome: def.nome, trilha, rio, correntes: linhas, lajes, lamas, mapaC, LJ, total, K, ds, X, Z, DX, DZ, cur, larguras, base, forcaBarranco, lado, retas: daAresta, obras, saltos, V, alvo, H, mapaA, mapaB, altura, natural, agua, S1, T1, D1,
     indice, lin: (v, s) => lin(v, s),
     ponto(s, t = 0) { const x = lin(X, s), z = lin(Z, s), dx = lin(DX, s), dz = lin(DZ, s), l = Math.hypot(dx, dz); return { x: x - dz / l * t, z: z + dx / l * t, dx: dx / l, dz: dz / l }; }, // t > 0 = direita
     /* onde a moto está na pista: s ao longo, t para o lado (direita positiva). dica = último s, para não pular de faixa num cruzamento */
@@ -182,7 +253,11 @@ export function criarPista(def) {
       if (dica !== null) { [m, d] = perto(dica); if (d > 200 && s >= 0) { const [m2, d2] = perto(s); if (d2 < d * .3) m = m2; } } else if (s >= 0) [m] = perto(s); else { d = 1e9; for (let n = 0; n < K; n += 4) { const e = (X[n] - x) ** 2 + (Z[n] - z) ** 2; if (e < d) { d = e; m = n; } } }
       const ao = (x - X[m]) * DX[m] + (z - Z[m]) * DZ[m]; return { s: (m * ds + ao + total) % total, t: (z - Z[m]) * DX[m] - (x - X[m]) * DZ[m] };
     },
-    piso(x, z, r = {}) { const i = limitar(Math.round((x + MEIO) / CELULA), 0, N - 1), j = limitar(Math.round((z + MEIO) / CELULA), 0, N - 1), q = (j * N + i) * 4; r.pista = mapaA[q] / 255; r.solto = mapaA[q + 1] / 255; r.mato = mapaA[q + 2] / 255; r.poca = mapaB[q + 3] / 255; r.agua = agua ? Math.max(0, agua.nivel - H[q / 4]) : 0; return r; },
+    piso(x, z, r = {}) { const i = limitar(Math.round((x + MEIO) / CELULA), 0, N - 1), j = limitar(Math.round((z + MEIO) / CELULA), 0, N - 1), q = (j * N + i) * 4; r.pista = mapaA[q] / 255; r.solto = mapaA[q + 1] / 255; r.mato = mapaA[q + 2] / 255; r.poca = mapaB[q + 3] / 255; r.laje = mapaC[q] / 255; r.lama = mapaC[q + 1] / 637.5; r.corrente = mapaC[q + 2] / 510; r.agua = Math.max(agua ? agua.nivel - H[q / 4] : 0, r.corrente); return r; },
+    /* para onde a água corre ali (vetor unitário), ou null */
+    fluxo(x, z) { let m = null, d = 1e9; for (const l of linhas) { const q = l.q, a = l.larg / 2 + .5; for (let i = 0; i < q.length - 4; i += 4) { const e = (q[i][0] - x) ** 2 + (q[i][1] - z) ** 2; if (e < d && e < (a + 2) ** 2) { d = e; m = [q[i + 4][0] - q[i][0], q[i + 4][1] - q[i][1]]; } } } if (!m) return null; const k = Math.hypot(...m) || 1; return [m[0] / k, m[1] / k]; },
+    /* quanto a lama cede embaixo da roda, em metros (interpolado: a moto entra macia) */
+    fundoLama(x, z) { const u = limitar((x + MEIO) / CELULA, 0, N - 1.001), v = limitar((z + MEIO) / CELULA, 0, N - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j, q = (j * N + i) * 4 + 1, p = q + N * 4; return ((mapaC[q] * (1 - a) + mapaC[q + 4] * a) * (1 - b) + (mapaC[p] * (1 - a) + mapaC[p + 4] * a) * b) / 637.5; },
   };
   return pista;
 }

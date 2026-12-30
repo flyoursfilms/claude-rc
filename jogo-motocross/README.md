@@ -91,6 +91,16 @@ O jogo foi testado em navegador sem placa de vídeo, que confere imagem, regras,
 - Letra Barlow Condensed (OFL), licença em `fontes/`.
 - As marcas citadas pertencem aos seus donos. O jogo não é oficial nem tem ligação com os fabricantes, e não usa os logotipos deles. Os anunciantes das placas são inventados.
 
+## Referências de jogos
+
+- [MX Bikes](https://www.allkeyshop.com/blog/best-motocross-games-top-v/), citado como o mais fiel na física. Daqui vieram o peso do piloto separado do guidão e a pilotagem sem ajuda.
+- MXGP 26 ([Gematsu](https://www.gematsu.com/2026/07/mxgp-26-the-official-game-announced-for-ps5-xbox-series-and-pc), [Traxion](https://traxion.gg/mxgp-26-review/), [GameSpew](https://www.gamespew.com/2026/09/mxgp-26-the-official-game-review/)). Daqui vieram a pista que se deforma com as passadas e as ajudas que podem ser desligadas.
+- Som: a ordem de ignição de cada motor segue [Motorcycle Mojo](https://motorcyclemojo.com/2014/09/crankshafts-and-firing-orders/) e [Cycle World](https://www.cycleworld.com/pleasure-motorcycle-sounds).
+
+## Imagens do Lovable
+
+O Lovable gerou 20 imagens de perfil, uma por moto, antes de acabarem os créditos. A prévia do projeto exige login, então elas ainda não puderam ser baixadas: os modelos 3D foram feitos pelas fichas técnicas. Falta comparar cada modelo com a imagem dele.
+
 ## Fontes das fichas
 
 Tornado: [Motonline](https://motonline.com.br/guia-de-motos/honda/xr-300l-tornado-flex), [La Moto](https://lamoto.com.ar/motos/honda-xr300l-tornado/). XRE e Lander: [Motonline](https://motonline.com.br/noticia/comparativo-honda-xre-300-e-yamaha-lander-250/). Ibex 450: [Motorcycle.com](https://www.motorcycle.com/specs/cfmoto/on-off-road/2026/ibex/450/detail.html). Africa Twin: [Honda](https://powersports.honda.com/motorcycle/adventure/africa-twin/2024/features), [Bennetts](https://www.bennetts.co.uk/bikesocial/reviews/bikes/honda/crf1100l-africa-twin-2024-review). R 1250 GS: [Ultimate Specs](https://www.ultimatespecs.com/motorcycles-specs/bmw/bmw-r-1250-gs-2023). Ténéré 700 e DesertX: [1000PS](https://www.1000ps.com/en-gb/comparison/241959/yamaha-tenere-700-2019-vs-ducati-desertx-2022). CRF 450R: [Honda](https://powersports.honda.com/motorcycle/motocross/crf450r/2025/crf450r). Himalayan: [ZigWheels](https://www.zigwheels.com/bike-comparison/royal-enfield-himalayan-vs-triumph-2027-tiger-1200). Tiger 900: [BikeJunction](https://bikes.tractorjunction.com/en/compare-bikes/triumph-tiger-900-2024-vs-royal-enfield-himalayan-450). CG e Bros: [Motonline](https://motonline.com.br/guia-de-motos/honda/cg-160-titan). Biz: [Garagem 360](https://garagem360.com.br/honda-biz-125-es-2025). Pop: [Motonline](https://motonline.com.br/guia-de-motos/honda/pop-110i-es). MT-03 e MT-07: [Yamaha](https://cdn2.yamaha-motor.eu/prod/product-assets/2022/MT320/Factsheets/2022-MT320_pt-PT.pdf), [Yamaha](https://cdn2.yamaha-motor.eu/prod/product-assets/2020/MT07/Factsheets/2020-MT07_pt-PT.pdf). CB 1000R: [SoyMotero](https://soymotero.net/motos/honda/cb1000r-2020/).

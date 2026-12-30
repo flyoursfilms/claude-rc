@@ -8,6 +8,11 @@ import { limitar, mistura, passoSuave, suave, TAU } from './util.js';
 export const DETALHES = [1, .5, .24]; // nível de cada malha: perto, médio, longe
 const cache = new Map(), folhas = new Map(), Y = new T.Vector3(0, 1, 0), Xe = new T.Vector3(1, 0, 0), Ze = new T.Vector3(0, 0, 1);
 export function geoMoto(r, l) { const k = r.id + l; if (!cache.has(k)) cache.set(k, montarMoto(r, DETALHES[l])); return cache.get(k); }
+/* junta os níveis de detalhe num buffer só: a tela, a sombra e o reflexo desenham cada um a sua faixa */
+function juntar(nome, gs) {
+  const chave = 'junto:' + nome; if (cache.has(chave)) return cache.get(chave); const g = new T.BufferGeometry(), N = gs.reduce((a, x) => a + x.attributes.position.count, 0), I = new Uint32Array(gs.reduce((a, x) => a + x.index.count, 0)); for (const n in gs[0].attributes) { const k = gs[0].attributes[n].itemSize, a = new Float32Array(N * k); let o = 0; for (const x of gs) { a.set(x.attributes[n].array, o); o += x.attributes[n].array.length; } g.setAttribute(n, new T.BufferAttribute(a, k)); }
+  let o = 0, b = 0; const faixas = []; for (const x of gs) { const ix = x.index.array; for (let j = 0; j < ix.length; j++) I[o + j] = ix[j] + b; faixas.push([o, ix.length]); o += ix.length; b += x.attributes.position.count; } g.setIndex(new T.BufferAttribute(I, 1)); g.userData.faixas = faixas; cache.set(chave, g); return g;
+}
 export function folhaMoto(r, W = 1024) { const k = r.id; let f = folhas.get(k); if (!f || f.W < W) { f?.t.dispose(); folhas.set(k, f = { t: pintura(r, W), W }); } return f.t; }
 
 export const UNIFORMES = [ // cores do piloto: camisa, detalhe, calça, luva, bota, preto, capacete, lente
@@ -17,24 +22,25 @@ export const UNIFORMES = [ // cores do piloto: camisa, detalhe, calça, luva, bo
 export class Modelo {
   constructor(motor, ficha, { numero = 7, uniforme = 0, jogador = false, lods = [0, 1, 2] } = {}) {
     this.motor = motor; this.jogador = jogador; this.lods = lods; this.grupo = new T.Group(); this.grupo.name = 'moto'; const c = motor.comum; this.mm = materialMoto(c, { folha: folhaMoto(ficha, jogador ? 2048 : 1024) }); this.mp = materialMoto(c, { piloto: true });
-    this.moto = lods.map(() => new T.Mesh(undefined, this.mm.m)); this.pil = lods.map(l => new T.Mesh(montarPiloto(DETALHES[l]).geo, this.mp.m)); for (const [l, k] of [[this.moto, this.mm], [this.pil, this.mp]]) for (const e of l) { e.customDepthMaterial = k.d; e.frustumCulled = false; e.castShadow = e.receiveShadow = true; e.visible = false; this.grupo.add(e); }
+    this.esf = new T.Sphere(new T.Vector3(), 1.7); this.esfP = new T.Sphere(new T.Vector3(), 1.7); this.solto = false; this.nTela = this.nSombra = this.nLonge = 0; const malha = (k, esf) => { const e = new T.Mesh(undefined, k.m); e.customDepthMaterial = k.d; e.castShadow = e.receiveShadow = true; e.visible = false; e.boundingSphere = esf; const usa = l => { const f = e.geometry.userData.faixas, i = f[Math.min(l, f.length - 1)]; e.geometry.setDrawRange(i[0], i[1]); }; e.onBeforeRender = (r, c, cam) => usa(cam === motor.reflexo.cam ? this.nLonge : this.nTela); e.onBeforeShadow = (r, o, c, cs) => usa(motor.qualCascata(cs) ? this.nLonge : this.nSombra); this.grupo.add(e); return e; };
+    this.moto = [malha(this.mm, this.esf)]; this.pil = [malha(this.mp, this.esfP)]; this.pil[0].geometry = juntar('piloto' + lods, lods.map(l => montarPiloto(DETALHES[l]).geo));
     this.C = new T.Matrix4(); this.Fr = new T.Matrix4(); this.antes = new T.Matrix4(); this.ossos = [...Array(24)].map(() => new T.Matrix4()); this.giroD = this.giroT = this.corre = 0; this.e = { sobe: 0, px: 0, q: 0, vq: 0, dir: 0, rol: 0, perna: 0, lado: 1, olha: 0, guia: 0, pivo: 0, para: 0, vyA: 0, cab: 0, pf: 0 }; this.sujo = 0; this.lod = 0; this.trocar(ficha); this.vestir(uniforme, numero); this.par = { agora: new T.Matrix4(), antes: new T.Matrix4() };
   }
-  trocar(ficha) { this.ficha = ficha; const g = this.lods.map(l => geoMoto(ficha, l)); this.moto.forEach((e, i) => { e.geometry = g[i].geo; }); this.g = g[0]; this.md = g[0].m; this.mm.u.uFolha.value = folhaMoto(ficha, this.jogador ? 2048 : 1024); this.inv = montarPiloto(DETALHES[this.lods[0]]).inv; const r = ficha.rodaT / 2; this.passoCorrente = 48 / (TAU * 2); return this; }
+  trocar(ficha) { this.ficha = ficha; const g = this.lods.map(l => geoMoto(ficha, l)); this.moto[0].geometry = juntar(ficha.id + this.lods, g.map(x => x.geo)); this.g = g[0]; this.md = g[0].m; this.mm.u.uFolha.value = folhaMoto(ficha, this.jogador ? 2048 : 1024); this.inv = montarPiloto(DETALHES[this.lods[0]]).inv; const r = ficha.rodaT / 2; this.passoCorrente = 48 / (TAU * 2); return this; }
   vestir(u, numero) { const c = UNIFORMES[u % UNIFORMES.length]; c.forEach((h, i) => this.mp.u.uCores.value[i].set(h)); const d = String(numero).split('').map(Number), n = d.length === 1 ? [-1, d[0], -1] : d.length === 2 ? [d[0], d[1], -1] : d; for (const k of [this.mm, this.mp]) k.u.uNum.value.set(...n); const cl = new T.Color(c[0]), l = cl.r * .3 + cl.g * .6 + cl.b * .1; this.mp.u.uCorNum.value.set(l > .22 ? 0x101114 : 0xf4f2ea); const placa = this.ficha.visual.cor.placa ?? 0xf4f3ee; this.mm.u.uCorNum.value.set(new T.Color(placa).g > .3 ? 0x101114 : 0xf4f2ea); this.numero = numero; }
   sujeira(v, cor, molhado = 0) { this.sujo = v; for (const k of [this.mm, this.mp]) { k.u.uSujo.value = v; if (cor) k.u.uCorLama.value.copy(cor); k.u.uMolhado.value = molhado; } }
 
   /* m = Moto da física. Calcula todos os ossos deste quadro */
   posar(m, dt) {
     const p = m.p, g = this.md, e = this.e, A = this._a ??= new T.Matrix4(), B = this._b ??= new T.Matrix4(), v = m.v, vf = m.frente, chao = m.D.chao || m.T.chao, dtt = Math.max(dt, 1e-4);
-    e.pivo = suave(e.pivo, m.noAr ? p.h * .8 : 0, 6, dt); e.para = suave(e.para, v < 1.6 && chao && !m.caida ? 1 : 0, 5, dt); const rol = m.rol - e.para * .13;
+    e.pivo = suave(e.pivo, m.noAr ? p.h * .8 : 0, 6, dt); e.para = suave(e.para, v < 1.6 && chao && !m.caida && !this.noCavalete ? 1 : 0, 5, dt); const rol = m.rol - e.para * .13;
     const C = this.C; if (m.caida?.M) C.copy(m.caida.M); else { C.makeRotationY(m.rumo).multiply(A.makeRotationZ(m.arf)).setPosition(m.x, m.y, m.z); C.multiply(A.makeTranslation(0, -p.h + e.pivo, 0)).multiply(A.makeRotationX(rol)).multiply(A.makeTranslation(0, -e.pivo, 0)); }
     /* guidão: raio da curva, mais o contraesterço quando a traseira escorrega */
     const deriva = v > 3 ? limitar(Math.atan2(-(m.vx * Math.sin(m.rumo) + m.vz * Math.cos(m.rumo)), Math.max(vf, 1)), -.5, .5) : 0, guia = limitar(m.noAr ? (m.cmd?.dir ?? 0) * -.28 : Math.atan(p.L * m.curva * (v < 6 ? 1 : .72)) + deriva * .7, -.62, .62); e.guia = suave(e.guia, guia, 14, dt);
     const E = g.eixo, Fr = this.Fr.copy(C).multiply(A.makeTranslation(E[0], E[1], 0)).multiply(A.makeRotationAxis(B.elements && (this._ax ??= new T.Vector3()).set(g.ax[0], g.ax[1], 0), e.guia)).multiply(A.makeTranslation(-E[0], -E[1], 0)); const O = this.ossos; O[0].copy(C); O[1].copy(Fr);
     const cd = limitar(m.D.c, 0, p.curD * 1.05) - p.x0D, ct = limitar(m.T.c, 0, p.curT * 1.05) - p.x0T, k = cd / Math.cos(g.k); O[2].copy(Fr).multiply(A.makeTranslation(g.ax[0] * k, g.ax[1] * k, 0)); this.giroD = (this.giroD + m.D.w * dt) % TAU; this.giroT = (this.giroT + m.T.w * dt) % TAU; this.corre = (this.corre + m.T.w * dt * this.passoCorrente) % 1;
     O[3].copy(O[2]).multiply(A.makeTranslation(g.lf, g.Rd, 0)).multiply(A.makeRotationZ(-this.giroD)).multiply(A.makeTranslation(-g.lf, -g.Rd, 0)); const d0 = g.Rt - g.pivo[1], a = Math.asin(limitar(d0 / g.Lb, -1, 1)) - Math.asin(limitar((d0 + ct) / g.Lb, -1, 1)); O[4].copy(C).multiply(A.makeTranslation(g.pivo[0], g.pivo[1], 0)).multiply(A.makeRotationZ(a)).multiply(A.makeTranslation(-g.pivo[0], -g.pivo[1], 0)); O[5].copy(O[4]).multiply(A.makeTranslation(-g.lr, g.Rt, 0)).multiply(A.makeRotationZ(-this.giroT)).multiply(A.makeTranslation(g.lr, -g.Rt, 0));
-    if (m.boneco) this.boneco(m.boneco); else this.corpo(m, dtt, v, vf, chao, rol);
+    this.solto = !!m.boneco; if (m.boneco) { this.boneco(m.boneco); this.esfP.center.setFromMatrixPosition(m.boneco[6]); } else this.corpo(m, dtt, v, vf, chao, rol);
     for (let i = 0; i < 6; i++) gravaOsso(this.mm.u, i, O[i]); for (let i = 6; i < 22; i++) gravaOsso(this.mp.u, i, O[i]); this.mm.u.uCorre.value = this.corre; this.mm.u.uFreio.value = suave(this.mm.u.uFreio.value, (m.cmd?.freio ?? 0) > .05 ? 1 : 0, 18, dt); this.par.antes.copy(this.antes); this.par.agora.copy(C); this.antes.copy(C);
   }
   corpo(m, dt, v, vf, chao, rol) {
@@ -53,7 +59,12 @@ export class Modelo {
   /* boneco caído: ossos vêm direto dos pontos simulados, já no mundo */
   boneco(b) { for (let i = 6; i < 22; i++) this.ossos[i].copy(b[i]).multiply(this.inv[i]); }
 
-  /* escolhe a malha pela distância; some se estiver fora da vista ou atrás de um morro */
-  escolher(camera, chao, det, forca) { const o = camera.position, c = this.C.elements, d = Math.hypot(c[12] - o.x, c[13] - o.y, c[14] - o.z), M = this.motor, F = chao?.fru, esf = this.esf ??= new T.Sphere(new T.Vector3(), 1.7); esf.center.set(c[12], c[13] + .9, c[14]); let ve = true; if (F && !forca) ve = (!M.corteVisao || F.intersectsSphere(esf)) && !(M.corteOclusao && d > 25 && chao.oculto(c[12], c[14], 1.7, c[13] + 2)); this.visto = ve; const f = 50 / camera.fov, l = !M.usarLod || forca ? 0 : d < (this.jogador ? 16 : 8.5) * det * f ? 0 : d < 34 * det * f ? 1 : 2, i = Math.max(0, this.lods.indexOf(l) < 0 ? 0 : this.lods.indexOf(l)); this.lod = l; const some = !ve && d > 14; this.moto.forEach((x, k) => { x.visible = k === i && !some; }); this.pil.forEach((x, k) => { x.visible = k === i && !some && !this.semPiloto; }); if (this.primeira !== undefined) this.pil[i].visible = !some; return ve ? 1 : 0; }
+  /* escolhe o detalhe pela distância; some se estiver fora da vista ou atrás de um morro. vez = ordem de proximidade entre as motos */
+  escolher(camera, chao, det, forca, vez = 0) {
+    const o = camera.position, c = this.C.elements, d = Math.hypot(c[12] - o.x, c[13] - o.y, c[14] - o.z), M = this.motor, F = chao?.fru, esf = this.esf; esf.center.set(c[12], c[13] + .9, c[14]); if (!this.solto) this.esfP.center.copy(esf.center); let ve = true; if (F && !forca) ve = (!M.corteVisao || F.intersectsSphere(esf)) && !(M.corteOclusao && d > 25 && chao.oculto(c[12], c[14], 1.7, c[13] + 2)); this.visto = ve;
+    const f = 50 / camera.fov, l = !M.usarLod || forca ? 0 : d < (this.jogador ? 16 : 7.5) * det * f && vez < 4 ? 0 : d < 26 * det * f ? 1 : 2, i = Math.max(0, this.lods.indexOf(l)), n = this.lods.length - 1; this.lod = l; this.nTela = i; this.nSombra = M.usarLod ? Math.min(n, this.jogador ? 1 : 2) : 0; this.nLonge = M.usarLod ? n : 0; const some = !ve && d > 14;
+    /* rival colado na câmera fica pontilhado até sumir, para não tapar a pista */
+    const perto = this.jogador || forca ? 1 : passoSuave(d, 1.5, 3.1); for (const k of [this.mm, this.mp]) k.u.uSome.value = perto; for (const x of [this.moto[0], this.pil[0]]) { x.visible = !some; x.frustumCulled = M.corteVisao; } if (this.semPiloto) this.pil[0].visible = false; return ve ? 1 : 0;
+  }
   liberar() { for (const k of [this.mm, this.mp]) { k.m.dispose(); k.d.dispose(); } }
 }

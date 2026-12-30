@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Terra Solta Motocross</title>
+<meta name="claude:search" content="Jogo de motocross 3D para navegador, no celular ou no computador. A pessoa escolhe uma de 20 motos (trail, big trail, cross e motos de rua adaptadas para a terra), escolhe uma de cinco pistas e corre contra outros pilotos, contra o relógio ou em treino livre. Visual realista: terra que marca, lama, poeira, chuva, estádio à noite. Parecido com jogos de motocross, supercross e enduro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120e">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
+</head>
+<body data-modo="menu">
+<canvas id="tela" aria-label="Cena do jogo"></canvas>
+<div id="area"></div>
+<div id="manche" aria-hidden="true"><i></i></div>
+
+<main id="menu">
+  <button id="correr" class="forte" type="button">Correr</button>
+  <header><h1>Terra Solta <small>motocross</small></h1><div class="cantos"><button id="abreAjustes" type="button">Ajustes</button><button id="botSom" type="button" aria-pressed="true">Som</button></div></header>
+  <div id="vitrine" aria-hidden="true"></div>
+  <section id="ficha" aria-live="polite">
+    <p id="marca"></p><h2 id="nome"></h2><p id="tipo"></p>
+    <dl id="numeros"></dl>
+    <div class="troca"><button id="menos" type="button" aria-label="Moto anterior">‹</button><button id="mais" type="button" aria-label="Próxima moto">›</button><button id="ronco" type="button">Ouvir o motor</button></div>
+  </section>
+  <section id="lista"><div id="classes" role="group" aria-label="Categoria"></div><div id="motos" class="rolo"></div></section>
+  <section id="prova">
+    <div id="pistas" role="group" aria-label="Pista"></div>
+    <h3 id="pistaNome"></h3><p id="sobre"></p>
+    <div class="opcao"><span>Prova</span><div class="opcoes" id="opModo" role="group" aria-label="Tipo de prova"></div></div>
+    <div class="opcao" id="linhaRival"><span>Rivais</span><div class="opcoes" id="opRival" role="group" aria-label="Nível dos rivais"></div></div>
+    <div class="opcao"><span>Ajuda</span><div class="opcoes" id="opAjuda" role="group" aria-label="Ajuda de pilotagem"></div></div>
+  </section>
+</main>
+
+<div id="painel" hidden>
+  <div id="placa"><b id="pos">1</b><span id="de">de 8</span></div>
+  <div id="tempos"><span id="volta">Volta 1 de 2</span><b id="tempo">0:00,000</b><span id="melhor"></span></div>
+  <canvas id="mapa" width="300" height="300" aria-hidden="true"></canvas>
+  <div id="veloc"><b id="kmh">0</b><span>km/h</span><i id="marcha">1</i><div id="giro"><i></i></div></div>
+  <p id="aviso" role="status"></p><p id="contagem" aria-live="assertive"></p>
+  <div id="cabos"><button data-acao="camera" type="button" aria-label="Trocar câmera"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button data-acao="pausa" type="button" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <pre id="contas" hidden></pre>
+</div>
+<div id="toque" hidden><button data-acao="freio" type="button">Freio</button><button data-acao="pulo" type="button">Impulso</button><button data-acao="gas" type="button">Gás</button><button data-acao="voltar" type="button">Voltar à pista</button></div>
+
+<section id="pausa" class="folha" hidden><h2>Pausado</h2><button id="segue" class="forte" type="button">Continuar</button><button id="recomeca" type="button">Recomeçar a prova</button><button id="ajustes2" type="button">Ajustes</button><button id="sai" type="button">Trocar moto ou pista</button><p class="teclas">Setas ou WASD: guiar, gás e freio. Espaço: impulso na rampa. Q e E: peso para trás e para a frente. C: câmera. V: olhar para trás. R: voltar à pista.</p></section>
+<section id="fim" class="folha" hidden><h2 id="fimTitulo"></h2><p id="fimTexto"></p><ol id="tabela"></ol><div class="linha"><button id="deNovo" class="forte" type="button">Correr de novo</button><button id="fimSai" type="button">Trocar moto ou pista</button></div></section>
+<section id="ajustes" class="folha" hidden><h2>Ajustes</h2><h3>Qualidade da imagem</h3><div class="opcoes" id="opNivel"></div><h3>Efeitos</h3><div id="efeitos"></div><p id="custo"></p><button id="fechaAjustes" class="forte" type="button">Pronto</button></section>
+<div id="carga"><p id="cargaTexto">Abrindo a garagem</p><div><i></i></div></div>
+<noscript>Este jogo precisa de JavaScript e WebGL 2.</noscript>
+<script type="module" src="src/jogo.js"></script>
+</body>
+</html>

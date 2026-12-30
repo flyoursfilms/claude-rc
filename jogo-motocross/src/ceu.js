@@ -19,8 +19,8 @@ export function texturaRuido(lado = 256, semente = 3) {
 }
 
 export class Ceu {
-  constructor(motor) {
-    this.motor = motor; this.sol = new T.Vector3(0, 1, 0);
+  constructor(motor, cena) {
+    this.motor = motor; this.cena = cena ?? motor.cena; this.sol = new T.Vector3(0, 1, 0);
     this.u = { uBase: { value: null }, uGanho: { value: null }, uCorte: { value: .54 }, uK: { value: 6 }, uGiro: { value: 0 }, uForca: { value: 1 }, uChao: { value: new T.Color() }, uTinta: { value: new T.Color(1, 1, 1) }, uTeto: { value: 60 } };
     const vert = /* glsl */`varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.); gl_Position = vec4(p.xy, p.w * .9999995, p.w); }`;
     const frag = /* glsl */`uniform sampler2D uBase, uGanho; uniform float uCorte, uK, uGiro, uForca, uTeto; uniform vec3 uChao, uTinta; varying vec3 vDir;
@@ -38,6 +38,7 @@ export class Ceu {
     this.luz.position.copy(this.sol); this.luz.color.setRGB(...(c.cor ?? [1, .95, .88])); this.luz.intensity = c.sol ?? 3; u.uChao.value.setRGB(...(c.rebate ?? [.12, .09, .06]));
     /* luz de todos os lados: a foto sem o disco do sol, que já é a luz direta */
     const g = this.motor.renderer, pm = new T.PMREMGenerator(g), s = new T.Scene(); u.uTeto.value = c.tetoIbl ?? 5; s.add(this.malha); this.alvo?.dispose(); this.alvo = pm.fromScene(s, .01, .1, 100); s.remove(this.malha); u.uTeto.value = 60; pm.dispose(); u.uChao.value.multiplyScalar(.8);
-    const cena = this.motor.cena; cena.environment = this.alvo.texture; cena.environmentIntensity = c.ambiente ?? 1; cena.add(this.malha, this.luz); return this;
+    const cena = this.cena; cena.environment = this.alvo.texture; cena.environmentIntensity = c.ambiente ?? 1; cena.add(this.malha, this.luz); return this;
   }
+  liberar() { this.u.uBase.value?.dispose(); this.u.uGanho.value?.dispose(); this.alvo?.dispose(); this.malha.geometry.dispose(); this.mat.dispose(); this.luz.dispose?.(); }
 }

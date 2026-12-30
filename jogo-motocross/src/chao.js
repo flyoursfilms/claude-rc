@@ -53,7 +53,9 @@ export class Chao {
     for (let j = 0; j < Q; j++) for (let i = 0; i < Q; i++) { const a = id(i, j), b = id(i + 1, j), c = id(i, j + 1), d = id(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
     const saia = (lista, vira) => { let ant = -1; for (const [i, j] of lista) { const n = v.length / 3; v.push(i, -1, j); if (ant >= 0) { const [pi, pj] = lista[lista.indexOf(lista.find(p => p[0] === i && p[1] === j)) - 1], a = id(pi, pj), b = id(i, j); vira ? idx.push(a, b, ant, b, n, ant) : idx.push(a, ant, b, b, ant, n); } ant = n; } };
     const L = [...Array(Q + 1).keys()]; saia(L.map(i => [i, 0]), true); saia(L.map(i => [i, Q]), false); saia(L.map(j => [0, j]), false); saia(L.map(j => [Q, j]), true); // saia: tampa qualquer fresta entre níveis
-    const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(v.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(idx); this.nos = new T.InstancedBufferAttribute(new Float32Array(700 * 4), 4).setUsage(T.DynamicDrawUsage); g.setAttribute('aNo', this.nos); g.instanceCount = 0; g.boundingSphere = new T.Sphere(new T.Vector3(), 1e5); this.geo = g;
+    /* segunda faixa: a mesma grade com metade dos pontos, para o reflexo e a sombra de longe */
+    this.fTudo = [0, idx.length]; { const L2 = L.filter(i => i % 2 === 0), pares = (lista, vira) => { for (let k = 1; k < lista.length; k++) { const [pi, pj] = lista[k - 1], [i, j] = lista[k], a = id(pi, pj), b = id(i, j), n0 = v.length / 3; v.push(pi, -1, pj, i, -1, j); vira ? idx.push(a, b, n0, b, n0 + 1, n0) : idx.push(a, n0, b, b, n0, n0 + 1); } }; for (let j = 0; j < Q; j += 2) for (let i = 0; i < Q; i += 2) { const a = id(i, j), b = id(i + 2, j), c = id(i, j + 2), d = id(i + 2, j + 2); idx.push(a, c, b, b, c, d); } pares(L2.map(i => [i, 0]), true); pares(L2.map(i => [i, Q]), false); pares(L2.map(j => [0, j]), false); pares(L2.map(j => [Q, j]), true); this.fMeia = [this.fTudo[1], idx.length - this.fTudo[1]]; }
+    const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(v.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(idx); this.nos = new T.InstancedBufferAttribute(new Float32Array(700 * 4), 4).setUsage(T.DynamicDrawUsage); g.setAttribute('aNo', this.nos); g.instanceCount = 0; g.boundingSphere = new T.Sphere(new T.Vector3(), 1e5); g.setDrawRange(...this.fTudo); this.geo = g;
   }
   piramide() { // altura mínima e máxima de cada bloco, do menor ao maior
     const H = this.pista.H; this.pir = []; for (let l = 0; l < NIVEIS_LOD; l++) { const n = N / Q >> l, mi = new Float32Array(n * n).fill(1e9), ma = new Float32Array(n * n).fill(-1e9); if (!l) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) for (let b = 0; b <= Q; b++) for (let a = 0; a <= Q; a++) { const h = H[Math.min(N - 1, j * Q + b) * N + Math.min(N - 1, i * Q + a)], q = j * n + i; if (h < mi[q]) mi[q] = h; if (h > ma[q]) ma[q] = h; } else { const p = this.pir[l - 1]; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const q = j * n + i, r = (j * 2 + b) * p.n + i * 2 + a; mi[q] = Math.min(mi[q], p.mi[r]); ma[q] = Math.max(ma[q], p.ma[r]); } } this.pir.push({ n, mi, ma }); }
@@ -62,21 +64,21 @@ export class Chao {
   /* escolhe os blocos do quadro: LOD pela distância, corte pelo campo de visão, depois pela linha do horizonte */
   escolher(camera, detalhe, alcanceSombra) {
     const o = camera.position, F = (this.fru ??= new T.Frustum()).setFromProjectionMatrix((this.mvp ??= new T.Matrix4()).multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)), cx = (this.cx ??= new T.Box3()), alc = this.u.uAlcance.value; this.u.uOlho.value.copy(o);
-    for (let l = 0; l < 8; l++) alc[l] = 16 * 2 ** l * 2.1 * detalhe; const ver = this.listaV ??= [], sombra = this.listaS ??= []; ver.length = sombra.length = 0; let fora = 0;
+    for (let l = 0; l < 8; l++) alc[l] = 16 * 2 ** l * 2.1 * detalhe; const ver = this.listaV ??= [], Fs = this.motor.cascatas(camera), S = this.sombras; ver.length = 0; let fora = 0; for (const z of S) z.n = 0;
     const visita = (l, i, j) => {
       const p = this.pir[l], q = j * p.n + i, lado = 16 * 2 ** l, x0 = i * lado - MEIO, z0 = j * lado - MEIO, y0 = p.mi[q], y1 = p.ma[q], dx = Math.max(x0 - o.x, 0, o.x - x0 - lado), dz = Math.max(z0 - o.z, 0, o.z - z0 - lado), dy = Math.max(y0 - o.y, 0, o.y - y1), d = Math.hypot(dx, dy, dz);
       if (l > 0 && d < alc[l - 1]) { for (let b = 0; b < 2; b++) for (let a = 0; a < 2; a++) visita(l - 1, i * 2 + a, j * 2 + b); return; }
-      cx.min.set(x0, y0 - .5, z0); cx.max.set(x0 + lado, y1 + .3, z0 + lado); const no = { x0, z0, lado, l, y0, y1, d }; if (F.intersectsBox(cx)) ver.push(no); else { fora++; if (d < alcanceSombra) sombra.push(no); }
+      cx.min.set(x0, y0 - .5, z0); cx.max.set(x0 + lado, y1 + .3, z0 + lado); for (let q = 0; q < Fs.length; q++) { const z = S[q]; if (z.n < 300 && Fs[q].intersectsBox(cx)) z.a.array.set([x0, z0, lado, l], z.n++ * 4); } if (!this.motor.corteVisao || F.intersectsBox(cx)) ver.push({ x0, z0, lado, l, y0, y1, d }); else fora++;
     };
     const R = this.pir[NIVEIS_LOD - 1].n; for (let j = 0; j < R; j++) for (let i = 0; i < R; i++) visita(NIVEIS_LOD - 1, i, j); ver.sort((a, b) => a.d - b.d);
     /* oclusão: cada bloco sobe a linha do horizonte por direção; quem fica inteiro abaixo dela não é desenhado */
     const hz = this.horizonte ??= { n: 256, v: new Float32Array(256), d: new Float32Array(256) }; hz.v.fill(-9); hz.d.fill(1e9); hz.o = o.clone?.() ?? o; let ocultos = 0, k = 0; const a = this.nos.array;
     for (const n of ver) {
-      if (n.d > 24 && this.motor.corteOclusao && this.oculto(n.x0 + n.lado / 2, n.z0 + n.lado / 2, n.lado * .71, n.y1 + .4)) { ocultos++; if (n.d < alcanceSombra) sombra.push(n); continue; }
+      if (n.d > 24 && this.motor.corteOclusao && this.oculto(n.x0 + n.lado / 2, n.z0 + n.lado / 2, n.lado * .71, n.y1 + .4)) { ocultos++; continue; }
       if (k < 700) { a[k * 4] = n.x0; a[k * 4 + 1] = n.z0; a[k * 4 + 2] = n.lado; a[k * 4 + 3] = n.l; k++; }
       if (n.d > 6) this.erguer(n);
     }
-    this.nVis = k; for (const n of sombra) if (k < 700) { a[k * 4] = n.x0; a[k * 4 + 1] = n.z0; a[k * 4 + 2] = n.lado; a[k * 4 + 3] = n.l; k++; } this.nTudo = k; this.nos.needsUpdate = true; this.geo.instanceCount = this.nVis; this.contagem = { blocos: this.nVis, foraDaVista: fora, ocultos }; return this.contagem;
+    this.nVis = k; this.nos.needsUpdate = true; this.geo.instanceCount = k; for (const z of S) z.a.needsUpdate = z.n > 0; this.contagem = { blocos: this.nVis, foraDaVista: fora, ocultos }; return this.contagem;
   }
   erguer(n) { // o bloco é maciço até a altura mínima dele: nada baixo atrás aparece
     const { v, d, n: B, o } = this.horizonte, cx = n.x0 + n.lado / 2 - o.x, cz = n.z0 + n.lado / 2 - o.z, dc = Math.hypot(cx, cz), dentro = n.lado * .5; if (dc < dentro * 1.6) return; const longe = dc + dentro, sobe = (n.y0 - o.y) / (n.y0 > o.y ? longe : dc - dentro * .2 > 1 ? dc + dentro : longe), meio = Math.atan2(cz, cx), ab = Math.asin(Math.min(1, dentro / dc)) * .96, i0 = Math.ceil((meio - ab) / 6.2831853 * B), i1 = Math.floor((meio + ab) / 6.2831853 * B);
@@ -99,8 +101,10 @@ export class Chao {
           if (uTemReflexo > .5 && pChao.agua > .02) { vec2 q = gl_FragCoord.xy / uTela + pChao.nor.xz * .045; vec3 r = texture2D(uReflexo, vec2(q.x, q.y)).rgb; float f = .03 + .97 * pow(1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.), 5.); reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, r * f, pChao.agua * .9); }
         #endif`); };
     m.customProgramCacheKey = () => 'chao' + JSON.stringify(m.defines);
-    const malha = this.malha = new T.Mesh(this.geo, m); malha.frustumCulled = false; malha.receiveShadow = malha.castShadow = true; malha.name = 'relevo';
-    const dep = new T.MeshDepthMaterial({ depthPacking: T.BasicDepthPacking }); dep.onBeforeCompile = aplica; dep.side = T.DoubleSide; malha.customDepthMaterial = dep; malha.onBeforeShadow = () => { this.geo.instanceCount = this.nTudo; }; malha.onAfterShadow = () => { this.geo.instanceCount = this.nVis; };
+    const malha = this.malha = new T.Mesh(this.geo, m); malha.frustumCulled = false; malha.receiveShadow = true; malha.name = 'relevo'; malha.onBeforeRender = (r, c, cam) => this.geo.setDrawRange(...(cam === this.motor.reflexo.cam ? this.fMeia : this.fTudo));
+    /* sombra: uma malha por cascata, só com os blocos que ela enxerga; a de longe usa meia grade, um palmo mais baixa para não manchar */
+    const dep = new T.MeshDepthMaterial({ depthPacking: T.BasicDepthPacking }); dep.onBeforeCompile = aplica; dep.side = T.DoubleSide;
+    this.sombras = [0, 1].map(k => { const g = new T.InstancedBufferGeometry(); g.index = this.geo.index; for (const n of ['position', 'normal']) g.setAttribute(n, this.geo.attributes[n]); const z = { n: 0, a: new T.InstancedBufferAttribute(new Float32Array(300 * 4), 4).setUsage(T.DynamicDrawUsage) }; g.setAttribute('aNo', z.a); g.instanceCount = 0; g.boundingSphere = this.geo.boundingSphere; const e = new T.Mesh(g, m); e.layers.set(4); e.frustumCulled = false; e.castShadow = true; e.customDepthMaterial = dep; e.name = 'sombraRelevo'; e.position.y = k ? -.07 : -.012; e.onBeforeShadow = (r, o, c, cs) => { g.instanceCount = this.motor.qualCascata(cs) === k ? z.n : 0; g.setDrawRange(...(k || this.motor.nivel === 0 ? this.fMeia : this.fTudo)); }; this.grupo.add(e); z.g = g; return z; });
     this.grupo.add(malha);
   }
   /* montanhas ao longe: anéis quadrados que continuam o relevo até 2,4 km */

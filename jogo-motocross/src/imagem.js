@@ -93,7 +93,7 @@ export class Imagem {
   /* visual da pista: névoa, exposição e correção de cor */
   estilo(v, sol, corSol) {
     const a = this.ar, n = v.nevoa ?? {}, c = v.cor ?? {}, f = this.mFinal.uniforms, on = this.ligado.cor; a.uSol.value.copy(sol); a.uCorSol.value.copy(corSol).multiplyScalar(n.sol ?? 1); a.uNevoa.value.setRGB(...(n.cor ?? [.5, .6, .7])); a.uDens.value = n.dens ?? .002; a.uPiso.value = n.piso ?? 0; a.uAlt.value = n.alt ?? 30; a.uG.value = n.g ?? .72;
-    f.uExpo.value = v.expo ?? 1; f.uSat.value = on ? c.sat ?? 1.05 : 1; f.uContraste.value = on ? c.contraste ?? 1.06 : 1; f.uSombraC.value.set(...(on ? c.sombra ?? [0, 0, 0] : [0, 0, 0])); f.uMeioC.value.set(...(on ? c.meio ?? [1, 1, 1] : [1, 1, 1])); f.uAltaC.value.set(...(on ? c.alta ?? [1, 1, 1] : [1, 1, 1])); f.uVinheta.value = on ? v.vinheta ?? .55 : 0; f.uGrao.value = v.grao ?? .022; f.uBrilho.value = this.ligado.bloom ? v.brilho ?? .1 : 0; f.uPingos.value = v.pingos ?? 0;
+    f.uExpo.value = v.expo ?? 1; f.uSat.value = on ? c.sat ?? 1.05 : 1; f.uContraste.value = on ? c.contraste ?? 1.06 : 1; f.uSombraC.value.set(...(on ? c.sombra ?? [0, 0, 0] : [0, 0, 0])); f.uMeioC.value.set(...(on ? c.meio ?? [1, 1, 1] : [1, 1, 1])); f.uAltaC.value.set(...(on ? c.alta ?? [1, 1, 1] : [1, 1, 1])); f.uVinheta.value = on ? v.vinheta ?? .55 : 0; f.uGrao.value = v.grao ?? .013; f.uBrilho.value = this.ligado.bloom ? v.brilho ?? .1 : 0; f.uPingos.value = v.pingos ?? 0;
   }
   desenhar(cena, camera, dt, saida = null) {
     const g = this.motor.renderer, W = this.w, H = this.h, p = this.prof, F = this.mFinal.uniforms; this.passes = 0; g.setRenderTarget(this.cena); g.render(cena, camera); this.infoCena = { chamadas: g.info.render.calls, triangulos: g.info.render.triangles };

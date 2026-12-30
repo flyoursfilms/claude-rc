@@ -26,14 +26,14 @@ export class Moto {
   constructor(ficha, pista) {
     this.trocar(ficha); this.pista = pista; this.piso = {}; this.pisoD = {};
     this.assistencia = 1; // 1 = ajuda a pousar e a não empinar; 0 = simulação
-    this.cmd = { gas: 0, freio: 0, dir: 0, corpo: 0, pulo: 0, marcha: 0 }; // corpo: -1 = peso atrás, 1 = peso na frente
+    this.cmd = { gas: 0, freio: 0, dir: 0, corpo: 0, pulo: 0, empina: 0, marcha: 0 }; // corpo: -1 = peso atrás, 1 = peso na frente; empina: botão de empinar
     this.D = { c: 0, N: 0, x: 0, y: 0, z: 0, nx: 0, ny: 1, nz: 0, chao: true, giro: 0, w: 0, seco: 0 }; this.T = { ...this.D };
     this.mu = 1; this.rola = .02; this.curva = 0; this.eventos = []; this.colocar(0, 0, 0);
   }
   trocar(ficha) { this.ficha = ficha; this.p = preparar(ficha); }
   /* põe a moto em (x, z) apontada para o rumo, parada ou andando, já apoiada nas molas */
   colocar(x, z, rumo, v = 0) {
-    const p = this.p; Object.assign(this, { x, z, rumo, vx: Math.cos(rumo) * v, vy: 0, vz: -Math.sin(rumo) * v, wa: 0, wr: 0, wl: 0, rol: 0, marcha: v > 6 ? 2 : 1, troca: 0, rpm: p.lenta, gas: 0, ar: 0, noAr: false, lat: 0, patina: 0, carga: 0, whip: 0, impacto: 0, caida: null, puxa: 0, empurra: 0, afunda: 1, liso: 0, naLama: 0, solta: 0, fora: 0, tempoAr: 0, girado: 0, vs: 0, vento: 0, lateral: 0, saiuEm: null, dist: 0 });
+    const p = this.p; Object.assign(this, { x, z, rumo, vx: Math.cos(rumo) * v, vy: 0, vz: -Math.sin(rumo) * v, wa: 0, wr: 0, wl: 0, rol: 0, marcha: v > 6 ? 2 : 1, troca: 0, rpm: p.lenta, gas: 0, ar: 0, noAr: false, lat: 0, patina: 0, carga: 0, whip: 0, impacto: 0, caida: null, puxa: 0, empurra: 0, afunda: 1, liso: 0, naLama: 0, solta: 0, fora: 0, tempoAr: 0, girado: 0, vs: 0, vento: 0, lateral: 0, saiuEm: null, dist: 0, alvoE: null, tE: 0, baixa: 0, roda1: null });
     const f = [Math.cos(rumo), -Math.sin(rumo)], hd = this.pista.altura(x + f[0] * p.lf, z + f[1] * p.lf), ht = this.pista.altura(x - f[0] * p.lr, z - f[1] * p.lr);
     this.arf = Math.atan2(hd - ht, p.L); this.y = (hd * p.lr + ht * p.lf) / p.L + p.h * Math.cos(this.arf);
     this.D.w = v / p.rd; this.T.w = v / p.rt; this.D.c = p.x0D; this.T.c = p.x0T; this.D.N = this.T.N = 0; if (v) this.vy = v * Math.sin(this.arf); return this;
@@ -59,7 +59,16 @@ export class Moto {
     /* quanto a curva pode fechar: guidão no devagar, aderência e barranco no rápido */
     const s = limitar(c.dir, -1, 1), n = this.D.chao ? this.D : this.T, rx = Math.sin(this.rumo), rz = Math.cos(this.rumo), banca = limitar((n.nx * rx + n.nz * rz) / Math.max(.4, n.ny) * Math.sign(s || 1), -.5, 1.1); // barranco que segura a moto na curva
     const aMax = G * limitar((this.mu * .93 + banca) / Math.max(.4, 1 - this.mu * .8 * Math.max(0, banca)), .35, 1.75), kMax = Math.min(1 / 2.6, aMax * 1.06 / Math.max(v * v, 9)); this.curva = -s * kMax * p.agil ** .3 + this.puxa; // rumo positivo = esquerda
-    this.preparo(dt);
+    this.preparo(dt); this.empinar(dt);
+  }
+  /* empinar: o ângulo que o piloto procura quando puxa o guidão. Com ajuda ele para antes do ponto de equilíbrio e segura; peso para trás sobe mais, freio baixa.
+     Sem ajuda não há ponto seguro: o gás levanta, o freio de trás baixa, e quem passa do equilíbrio cai de costas */
+  empinar(dt) {
+    const p = this.p, c = this.cmd, v = this.frente, sobe = this.T.chao ? Math.atan(this.T.sobe ?? 0) : 0, eq = Math.atan2(p.lr, p.h), tinha = this.alvoE; this.baixa = Math.max(0, this.baixa - dt); this.tE = tinha === null ? 0 : this.tE + dt;
+    if (c.empina && !this.noAr && (this.T.chao || tinha !== null) && (v > 1.6 || this.gas > .25)) {
+      if (this.assistencia >= 1) this.alvoE = limitar(Math.max(sobe + .2, Math.min(eq * mistura(.86, .62, passoSuave(v, 14, 32)) - c.corpo * .2 - limitar(c.freio, 0, 1) * .5, sobe + .8)), sobe + .1, eq + .06);
+      else this.alvoE = (tinha ?? Math.max(this.arf, sobe + .34)) + dt * (this.gas * .56 - limitar(c.freio, 0, 1) * 1.9 - c.corpo * .8 - .22);
+    } else { if (tinha !== null) this.baixa = 1.3; this.alvoE = null; }
   }
   /* pedra molhada, lama e correnteza. Devagar e reto passa; rápido, virando ou freando forte, a moto escorrega */
   terreno(P, dt) {
@@ -102,7 +111,7 @@ export class Moto {
     if (this.troca > 0) tm = -p.torque(rpmRoda) * .05;
     else if (rpmRoda < embreia) tm = p.torque(embreia) * this.gas * .95; // embreagem patinando na arrancada
     else tm = rpmRoda > p.lim ? -.25 * p.torque(p.lim) : p.torque(rpmRoda) * this.gas - (1 - this.gas) * p.torque(p.lim) * (.05 + .13 * rpmRoda / p.lim);
-    const empina = this.arf - (T.chao ? Math.atan(T.sobe ?? 0) : this.arf); if (this.assistencia && T.chao && D.N < 250 && tm > 0) tm *= limitar(1.1 - this.assistencia * (Math.max(0, empina - (c.corpo < -.3 ? .5 : .05)) * 6 + Math.max(0, this.wa) * .42), .04, 1); // embreagem dosada: a frente sobe um palmo, não vira
+    const sobeT = T.chao ? Math.atan(T.sobe ?? 0) : this.arf, empina = this.arf - sobeT, folga = this.alvoE !== null ? this.alvoE - sobeT + .12 : c.corpo < -.3 ? .5 : .05; if (this.assistencia && T.chao && D.N < 250 && tm > 0) tm *= limitar(1.1 - this.assistencia * (Math.max(0, empina - folga) * 6 + (this.alvoE === null ? Math.max(0, this.wa) * .42 : 0)), .04, 1); // embreagem dosada: a frente sobe um palmo, não vira
     const rpmAlvo = Math.max(p.lenta, this.troca > 0 ? rpmRoda * .92 : rpmRoda < embreia ? mistura(p.lenta, embreia, passoSuave(this.gas, 0, .4)) : rpmRoda); this.rpm = suave(this.rpm, Math.min(rpmAlvo, p.lim * 1.02), 38, dt); this.cortando = rpmRoda > p.lim;
     const J = p.Jr + p.Je * g * g * (this.troca > 0 ? 0 : 1), torqueRoda = tm * g * .9;
 
@@ -110,7 +119,7 @@ export class Moto {
     const vPonto = R => { const rx = R.x - this.x, rz = R.z - this.z, ry = R.y - this.y, ao = rx * cr - rz * sr; return [this.vx - this.wa * ry * cr + this.wr * rz, this.vy + this.wa * ao, this.vz + this.wa * ry * sr - this.wr * rx]; };
     const aplica = (R, r, F, d) => { const a = [F * d[0], F * d[1], F * d[2]]; fx += a[0]; fy += a[1]; fz += a[2]; const ao = (R.x - this.x) * cr - (R.z - this.z) * sr, ry = R.y - this.y - r * .98; torque += ao * a[1] - ry * (a[0] * cr - a[2] * sr); };
     const normal = R => { fx += R.N * R.nx; fy += R.N * R.ny; fz += R.N * R.nz; const ao = (R.x - this.x) * cr - (R.z - this.z) * sr, ry = R.y - this.y; torque += ao * R.N * R.ny - ry * R.N * (R.nx * cr - R.nz * sr); };
-    let freioT = freio * 330 * (this.noAr ? .8 : 1) + this.rola * T.N * p.rt * .6; this.patina = 0; if (this.assistencia && T.chao && !D.chao) freioT += limitar((empina - (c.corpo < -.3 ? .62 : .2)) * 4 + this.wa * .3, 0, 1) * 900 * Math.min(1, this.assistencia * 1.6); // toque no freio de trás: a frente desce
+    let freioT = freio * 330 * (this.noAr ? .8 : 1) + this.rola * T.N * p.rt * .6; this.patina = 0; if (this.assistencia && T.chao && !D.chao) freioT += limitar((empina - (this.alvoE !== null ? folga + .15 : c.corpo < -.3 ? .62 : .2)) * 4 + (this.alvoE === null ? this.wa * .3 : 0), 0, 1) * 900 * Math.min(1, this.assistencia * 1.6); // toque no freio de trás: a frente desce
     if (T.chao && T.N > 0) {
       normal(T); const d = tang(T), vp = vPonto(T), vl = vp[0] * d[0] + vp[1] * d[1] + vp[2] * d[2], mu = this.mu * p.trator * 1.08, base = Math.max(Math.abs(vl), 2.4);
       const esc = (T.w * p.rt - vl) / base, k = .13, curva = esc / (Math.abs(esc) + k) * (1 + k), lateralUso = Math.min(.8, Math.abs(this.lateral) / (G * mu)), disp = mu * T.N * Math.sqrt(1 - lateralUso ** 2 * .55); // o que a curva usa falta para acelerar
@@ -124,22 +133,25 @@ export class Moto {
       let F = -Math.sign(vl) * Math.min(this.rola * D.N + freio * 520 / p.rd * (this.assistencia ? limitar(1 + (this.arf - Math.atan(D.sobe)) * 6, .15, 1) : 1), this.mu * 1.05 * D.N, Math.abs(vl) * p.m * .45 / dt); aplica(D, p.rd, F, d);
     } else D.w *= 1 - .15 * dt;
 
+    /* empinando: os braços e a embreagem dão o giro que falta para a frente chegar ao ângulo e parar nele. Ao soltar, a frente desce macia */
+    if (T.chao && (this.alvoE !== null || (this.baixa > 0 && !D.chao && this.assistencia))) { const cai = this.alvoE !== null && this.alvoE > Math.atan2(p.lr, p.h) + .3, wq = this.alvoE !== null ? limitar((this.alvoE - this.arf) * 3.4, -1.8, Math.min(1.9, .5 + this.tE * 5)) : -1.5, teto = p.m * G * p.lr * 1.7; if (!cai) torque += limitar(p.I * (wq - this.wa) * 24 - torque, this.alvoE === null ? 0 : -teto, teto); }
+
     /* aderência lateral: puxa a velocidade para onde a moto aponta, até o limite do chão */
     const N = this.Nm = suave(this.Nm ?? 0, D.N + T.N, 22, dt), vlat = this.vx * sr + this.vz * cr, chao = D.chao || T.chao, vf = this.frente;
     if (chao) {
       const solta = 1 - .42 * this.patina * passoSuave(this.gas, .3, .9) - .3 * passoSuave(freio, .5, 1) * (T.chao ? 1 : 0), lim = this.mu * 1.12 * N * solta, F = limitar(-vlat * p.m * 13, -lim, lim), en = (D.chao ? D : T), e = en.nx * sr + en.nz * cr;
       fx += F * (sr - en.nx * e); fy += F * -en.ny * e; fz += F * (cr - en.nz * e);
-      const apoio = passoSuave(N, 0, p.m * G * .5) * (D.chao ? 1 : .35), escapa = -Math.sign(this.curva) * 0 + this.curva * vf * .5 * this.patina, alvo = this.curva * Math.max(vf, 0) + escapa; // patinando, a traseira escorrega e fecha a curva
+      const apoio = passoSuave(N, 0, p.m * G * .5) * (D.chao ? 1 : this.alvoE !== null ? (this.assistencia < 1 ? .72 : 1.15) : .35), escapa = -Math.sign(this.curva) * 0 + this.curva * vf * .5 * this.patina, alvo = this.curva * Math.max(vf, 0) + escapa; // patinando, a traseira escorrega e fecha a curva
       this.wr = suave(this.wr, alvo, 8.5 * p.agil * (.12 + .88 * apoio) * (1 - .42 * (this.naLama ?? 0)), dt); // na lama a moto demora a obedecer
     }
     if (this.empurra && chao) { const l = this.pista.fluxo(this.x, this.z); if (l) { fx += l[0] * this.empurra * p.m; fz += l[1] * this.empurra * p.m; } }
     const ar = .5 * 1.2 * p.arraste * 1.5 * this.v; fx -= ar * this.vx; fy -= ar * this.vy * .4; fz -= ar * this.vz;
     /* peso do piloto para a frente ou para trás; coice da traseira: com ajuda, ele segura jogando o corpo para trás */
     const frenteBaixa = this.assistencia && chao ? Math.max(0, Math.atan((D.chao ? D : T).sobe ?? 0) - this.arf - .14) : 0;
-    const corpo = limitar(c.corpo + (this.assistencia && chao ? limitar(this.gas * .5 * passoSuave(12 - vf, 0, 8) + empina * 1.5, 0, .9) * (c.corpo < -.3 ? 0 : 1) - Math.min(1, frenteBaixa * 2.4) : 0), -1, 1); this.peso = corpo; if (frenteBaixa && this.wa < 0) torque -= this.wa * p.I * 16 * Math.min(1, this.assistencia * 1.4) * Math.min(1, frenteBaixa * 5); if (chao) torque -= corpo * 82 * G * .27 * passoSuave(N, 0, p.m * G); else this.noVoo(dt, corpo);
+    const corpo = this.alvoE !== null ? 0 : limitar(c.corpo + (this.assistencia && chao ? limitar(this.gas * .5 * passoSuave(12 - vf, 0, 8) + empina * 1.5, 0, .9) * (c.corpo < -.3 ? 0 : 1) - Math.min(1, frenteBaixa * 2.4) : 0), -1, 1); this.peso = this.alvoE !== null ? -.85 : corpo; if (frenteBaixa && this.wa < 0) torque -= this.wa * p.I * 16 * Math.min(1, this.assistencia * 1.4) * Math.min(1, frenteBaixa * 5); if (chao) torque -= corpo * 82 * G * .27 * passoSuave(N, 0, p.m * G); else this.noVoo(dt, corpo);
     if (this.noAr === false) torque -= this.wa * 24;
 
-    this.vx += fx / p.m * dt; this.vy += fy / p.m * dt; this.vz += fz / p.m * dt; this.wa += torque / p.I * dt; this.wa = limitar(this.wa, -7, 7);
+    this.vx += fx / p.m * dt; this.vy += fy / p.m * dt; this.vz += fz / p.m * dt; this.wa += torque / p.I * dt; this.wa = limitar(this.wa, -7, 7); if (this.assistencia >= 1 && this.wa > 0 && (this.alvoE !== null || T.chao)) this.wa = Math.min(this.wa, Math.max(.15, ((this.alvoE ?? sobeT + .5) + .25 - this.arf) * 9)); // um buraco não joga a frente para além do ponto seguro
     this.x += this.vx * dt; this.y += this.vy * dt; this.z += this.vz * dt; this.arf += this.wa * dt; this.rumo += this.wr * dt;
     /* fim de curso: o que sobrou vira pancada, não mola */
     const fundo = Math.max(D.chao ? D.dentro : 0, T.chao ? T.dentro : 0); if (fundo > .02) { const R = (D.chao ? D.dentro : 0) > (T.chao ? T.dentro : 0) ? D : T, vn = this.vx * R.nx + this.vy * R.ny + this.vz * R.nz; if (vn < 0) { this.vx -= vn * R.nx * .5; this.vy -= vn * R.ny * .5; this.vz -= vn * R.nz * .5; } this.y += (fundo - .02) * .35; }
@@ -153,11 +165,11 @@ export class Moto {
   }
   /* no ar: peso do corpo gira a moto; direção dá o whip; a ajuda alinha com a descida que vem */
   noVoo(dt, corpo) {
-    const p = this.p, c = this.cmd, dir = limitar(c.dir, -1, 1); this.whip = suave(this.whip, dir * .8, 3.6, dt); const v = Math.atan2(-this.vz, this.vx), alvo = v - this.whip * .62; this.wr = suave(this.wr, limitar(giroCurto(alvo - this.rumo) * 5, -3, 3), 7, dt);
+    const p = this.p, c = this.cmd, puxa = c.empina ? 1 : 0; if (puxa && !this.assistencia) corpo = Math.min(corpo, -.55); const dir = limitar(c.dir, -1, 1); this.whip = suave(this.whip, dir * .8, 3.6, dt); const v = Math.atan2(-this.vz, this.vx), alvo = v - this.whip * .62; this.wr = suave(this.wr, limitar(giroCurto(alvo - this.rumo) * 5, -3, 3), 7, dt);
     let a = -corpo * 5.2; const mexe = Math.abs(corpo) + Math.abs(c.gas > .9 || c.freio > .1 ? .35 : 0);
     if (this.assistencia) { // onde vou cair? inclina para a moto pousar com as duas rodas na descida
       const vh = Math.hypot(this.vx, this.vz), A = this.pista.altura; let t = .1; for (; t < 2.4; t += .1) if (this.y + this.vy * t - 4.9 * t * t - p.h < A(this.x + this.vx * t, this.z + this.vz * t)) break;
-      const cx = this.x + this.vx * t, cz = this.z + this.vz * t, u = 1 / (vh || 1), e = 1.1, inc = Math.atan((A(cx + this.vx * u * e, cz + this.vz * u * e) - A(cx - this.vx * u * e, cz - this.vz * u * e)) / (2 * e)), quer = limitar(inc + .05, -.7, .6), k = this.assistencia * limitar(1.25 - mexe, .25, 1) * limitar(1.2 / Math.max(t, .16), 1, 5);
+      const cx = this.x + this.vx * t, cz = this.z + this.vz * t, u = 1 / (vh || 1), e = 1.1, inc = Math.atan((A(cx + this.vx * u * e, cz + this.vz * u * e) - A(cx - this.vx * u * e, cz - this.vz * u * e)) / (2 * e)), quer = limitar(inc + .05 + .42 * puxa, -.7, .6 + .15 * puxa), k = this.assistencia * limitar(1.25 - mexe, .25, 1) * limitar(1.2 / Math.max(t, .16), 1, 5);
       a += limitar((quer - this.arf) * 9 * k - this.wa * 4.2 * Math.sqrt(k), -16, 16); }
     this.wa += a * dt; this.wa *= 1 - .7 * dt;
   }
@@ -173,6 +185,8 @@ export class Moto {
   }
   depois(dt) {
     const p = this.p; this.impacto = Math.max(0, this.impacto - dt * 2.2); this.dist += this.v * dt;
+    /* quanto andou só na roda de trás */
+    const uma = this.T.chao && !this.D.chao && !this.noAr && this.arf - Math.atan(this.T.sobe ?? 0) > .2; if (uma) { const r = this.roda1 ??= { dist: 0, t: 0, falta: 0 }; r.dist += this.v * dt; r.t += dt; r.falta = 0; } else if (this.roda1 && (this.roda1.falta += dt) > .14) { if (this.roda1.t > .7 && this.roda1.dist > 4 && !this.noAr) this.eventos.push({ tipo: 'empinada', dist: this.roda1.dist, t: this.roda1.t }); this.roda1 = null; }
     const T = this.T.chao ? this.T : this.D, sobe = this.T.chao || this.D.chao ? Math.atan(T.sobe ?? 0) : null; if (sobe !== null) { if (this.arf - sobe > 1.25) return this.cair('empinou demais'); if (this.arf - sobe < -1.05) return this.cair('capotou para a frente'); }
     /* a frente foi embora: ângulo de escorregada grande por tempo demais em piso liso */
     if ((this.liso > .4 || this.naLama > .4) && this.T.chao) { const vl = Math.abs(this.vx * Math.sin(this.rumo) + this.vz * Math.cos(this.rumo)), vf = Math.max(1, this.frente); this.solta = vf > 4 && vl / vf > .34 ? this.solta + dt : Math.max(0, this.solta - dt * 2); if (this.solta > .22 + .3 * this.assistencia) return this.cair(this.liso > .4 ? 'escorregou na pedra molhada' : 'escorregou na lama'); } else this.solta = 0;
@@ -198,7 +212,7 @@ export function conduzir(m, s, t, forca = 1) {
   const livre = d + quer * .62 * mao * (1 - Math.abs(d) * (d * quer < 0 ? .35 : .5));
   /* na trilha estreita o toque desloca a moto dentro do caminho em vez de virar tudo: quem não vira ainda sai na curva, quem vira na hora certa fica no trilho */
   const fio = P.trilha ? mao * (.4 + .6 * passoSuave(larg, 4.6, 2.2)) * passoSuave(Math.abs(t), w + 3.2, w + 1.4) : 0; c.dir = limitar(mistura(livre, quer * .42 + d * (.22 + (d * quer > 0 ? .65 : .3) * Math.abs(quer)), Math.min(1, fio)), -1, 1);
-  /* modo trilha das motos potentes: entrega menos motor no caminho estreito e alivia quando a frente sai do chão, senão ela não vira */ if (P.trilha && larg < 3.2 && c.gas > 0) c.gas *= limitar(.24 * m.p.m / m.p.f.cv, .45, 1) * (!m.D.chao && m.gas > .3 && m.T.chao ? .4 : 1);
+  /* modo trilha das motos potentes: entrega menos motor no caminho estreito e alivia quando a frente sai do chão, senão ela não vira */ if (P.trilha && larg < 3.2 && c.gas > 0) c.gas *= limitar(.24 * m.p.m / m.p.f.cv, .45, 1) * (!m.D.chao && m.gas > .3 && m.T.chao && !c.empina ? .4 : 1);
   /* escapou da trilha estreita: a ajuda segura a velocidade para dar tempo de voltar */ const escapou = P.trilha && larg < 3 && Math.abs(t) < 14 ? Math.abs(t) - P.lin(P.larguras, s) / 2 : 0;
   const alvo = Math.min(escapou > .4 ? mistura(7.6, 4.8, passoSuave(escapou, .4, 1.8)) : 99, P.alvo[P.indice(s + v * .3)] * 1.06 * (P.trilha ? jeito(m.p.agil) * mistura(1, limitar(.6 + .4 * m.p.agil, .88, 1), passoSuave(larg, 3, 1.6)) : P.def.areia ? naAreia(m.p.agil) : 1)), f = limitar((v - alvo) * (P.trilha ? .36 : .2), 0, .8) * forca; if (f > 0) { c.gas *= 1 - Math.min(1, f * 2.2); c.freio = Math.max(c.freio, f * .8); }
 }
@@ -216,7 +230,7 @@ export class Automatico {
     /* velocidade: a do perfil da pista, com a coragem do piloto; na rampa, a que chega à descida */
     let alvo = P.alvo[P.indice(r.s + v * .12)] * (.7 + .3 * this.nivel) * (P.trilha ? jeito(m.p.agil) : P.def.areia ? naAreia(m.p.agil) : 1) + this.humor; const salto = P.saltos.find(j => { const d = (j.s + 2.5 - r.s + P.total) % P.total; return d < 36.5; }); this.salto = salto; const virando = Math.abs(P.cur[P.indice(r.s + v * .35)]) > .035; // na curva manda a curva; o salto vem depois
     if (salto && !virando) { const d = Math.max(0, (salto.s + 2.5 - r.s + P.total) % P.total - 2.5), k = this.fatores.get(salto) ?? 1.04, quer = salto.v * k, chega = Math.sqrt(v * v + 2 * this.forca(v) * Math.max(0, d - .5)); if (chega < quer * .86 && salto.tipo !== 'mesa') alvo = Math.min(alvo, 7.2); else if (this.nivel < .42) alvo = salto.tipo === 'mesa' ? Math.min(alvo, quer * .85) : Math.min(alvo, 7.6); /* iniciante não arrisca o salto inteiro */ else alvo = d < 14 ? quer : Math.max(Math.min(alvo, 30), quer); }
-    if (this.limite < alvo) alvo = this.limite; if (Math.abs(pulou) >= 4 || Math.abs(erro) > 1.1) alvo = Math.min(alvo, 4.2); if (P.trilha && Math.abs(r.t) > w + 1) alvo = Math.min(alvo, 5.4); const e = alvo - v; c.gas = m.noAr ? .25 : limitar(e * .55 + .25, 0, 1); c.freio = e < -1 ? limitar(-e * .28, 0, 1) : 0; if (Math.abs(erro) > .7 && v > 7) { c.gas *= .3; c.freio = Math.max(c.freio, .4); } c.corpo = 0; c.pulo = 0;
+    if (this.limite < alvo) alvo = this.limite; if (Math.abs(pulou) >= 4 || Math.abs(erro) > 1.1) alvo = Math.min(alvo, 4.2); if (P.trilha && Math.abs(r.t) > w + 1) alvo = Math.min(alvo, 5.4); const e = alvo - v; c.gas = m.noAr ? .25 : limitar(e * .55 + .25, 0, 1); c.freio = e < -1 ? limitar(-e * .28, 0, 1) : 0; if (Math.abs(erro) > .7 && v > 7) { c.gas *= .3; c.freio = Math.max(c.freio, .4); } c.corpo = 0; c.pulo = 0; c.empina = 0;
     if (m.noAr) { c.freio = 0; if (this.salto0 === undefined && salto === undefined) this.salto0 = this.ultimo; } else if (salto) this.ultimo = salto;
     for (const ev of m.eventos) if (ev.tipo === 'pouso' && this.ultimo && ev.voo > .35) { const j = this.ultimo, onde = (r.s - j.s + P.total) % P.total, k = this.fatores.get(j) ?? 1.04; if (onde < 60) this.fatores.set(j, limitar(k * Math.sqrt(limitar(j.ate / Math.max(onde, 3), .8, 1.25)) ** .7, .75, 1.35)); } // aprende o salto a cada volta
     this.travado = v < 1.2 && !m.caida ? this.travado + dt : 0; return c;

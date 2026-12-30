@@ -17,11 +17,14 @@ cd jogo-motocross && python3 -m http.server 8000
 | Guiar | Setas ou A e D | arrastar o dedo esquerdo | alavanca esquerda |
 | Gás e freio | Setas ou W e S | botões à direita | gatilhos |
 | Impulso no salto | Espaço: segure na subida, solte na crista | botão Impulso | botão A |
+| Empinar | F: segure para andar na roda de trás, solte para baixar | botão Empinar (o polegar escorrega do gás para ele) | X ou RB |
 | Peso para trás e para a frente | Q e E | arrastar para baixo e para cima | alavanca direita |
 | Câmera, olhar para trás, voltar à pista | C, V, R | botão da câmera | Y, LB, B |
 | Pausa e som | Esc e M | botão de pausa | Start |
 
-"Ajuda ligada" segura a empinada, alinha o pouso, acompanha a pista quando o guidão está solto e freia um pouco na entrada da curva. Na trilha estreita, um toque curto desloca a moto dentro do caminho e as motos fortes entregam menos potência. Na lama e na pedra molhada ela solta a mão: ali o controle é do piloto. "Desligada" deixa quase tudo por conta do piloto.
+"Tela cheia" fica no topo do menu e na pausa; o jogo lembra a escolha e volta para ela ao correr. Onde o aparelho não permite (iPhone), um aviso explica.
+
+"Ajuda ligada" segura a empinada no ponto certo (sem ajuda, o gás levanta, o freio baixa e quem passa do equilíbrio cai de costas), alinha o pouso, acompanha a pista quando o guidão está solto e freia um pouco na entrada da curva. Na trilha estreita, um toque curto desloca a moto dentro do caminho e as motos fortes entregam menos potência. Na lama e na pedra molhada ela solta a mão: ali o controle é do piloto. "Desligada" deixa quase tudo por conta do piloto.
 
 Provas: corrida com 7 rivais (5 no nível Leve, 4 nas trilhas), relógio e treino livre.
 

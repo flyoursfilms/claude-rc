@@ -74,7 +74,7 @@ const LUAR = { deserto: .34, dunas: .36, pedreira: .42, barro: .75, monte: .62 }
 export function noturno(v, id) {
   if (v.noite) return v; const n = v.nevoa ?? {}, seco = v.vento ? 1 : 0, k = LUAR[id] ?? 1;
   return { ...v, noite: true, farois: k < .5 ? .62 : 1,
-    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: .12, tinta: [.6, .82, 1.2], estrelas: 1, ambiente: 5.6 * Math.sqrt(k), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
+    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: v.chuva ? .07 : .12, tinta: [.6, .82, 1.2], estrelas: v.chuva ? 0 : 1, ambiente: 5.6 * Math.sqrt(k), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
     nevoa: { ...n, cor: [.0098, .0142, .0225], dens: Math.min(.0085, Math.max(.0034, (n.dens ?? .002) * 1.1)), g: .6, sol: 1 },
     expo: 1.42, luar: .85, cor: { sat: 1.02, contraste: 1.05, sombra: [-.001, .001, .007], alta: [1.02, 1, .97] }, brilho: .2, vinheta: .5, agua: v.agua && { ...v.agua, luz: 1.4 }, poeira: seco ? .8 : 1 };
 }

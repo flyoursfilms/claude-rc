@@ -6,10 +6,11 @@ import { TAU } from './util.js';
 const V = T.Vector3, cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t), sg = Math.sign;
 /* curva suave que passa por uma lista de medidas; k de 0 a 1 */
 export function trilho(est) { const n = est.length - 1; return k => { const f = Math.min(n - 1e-6, Math.max(0, k * n)), i = f | 0, t = f - i, A = est[Math.max(0, i - 1)], B = est[i], C = est[i + 1], D = est[Math.min(n, i + 2)]; return B.map((b, j) => cr(A[j], b, C[j], D[j], t)); }; }
-export const TIPO = { liso: 0, folha: 1, luz: 2, tecido: 3, pneu: 4, corrente: 5, numero: 6, lente: 7, colmeia: 8, led: 13, ledLuz: 14 };
+/* tipo + 20 = peça que some na visão em primeira pessoa (a cabine desenha outra mais detalhada) */
+export const TIPO = { liso: 0, folha: 1, luz: 2, tecido: 3, pneu: 4, corrente: 5, numero: 6, lente: 7, colmeia: 8, led: 13, ledLuz: 14, tela: 15, luva: 17, baixa: 20 };
 
 export class Malha {
-  constructor(q = 1) { this.q = q; for (const k of 'pnucmoi') this[k] = []; this.tinta(0xffffff); this.osso = [0, 0, 0]; this.M = null; this.esp = false; this.par = o => o; this.plano = null; }
+  constructor(q = 1) { this.q = q; for (const k of 'pnucmoi') this[k] = []; this.tinta(0xffffff); this.osso = [0, 0, 0]; this.M = null; this.esp = false; this.par = o => o; this.plano = null; this.extra = 0; this.ret = null; }
   tinta(cor, rug = .5, metal = 0, suja = 1, tipo = 0) { this.cor = typeof cor === 'number' ? new T.Color(cor).toArray() : cor; this.mat = [rug, metal, suja, tipo]; return this; }
   em(a, b = a, w = 0) { this.osso = [a, b, w]; return this; }
   seg(n, min = 3) { return Math.max(min, Math.round(n * this.q)); }
@@ -17,18 +18,18 @@ export class Malha {
   com(M, f) { const a = this.M; this.M = a ? a.clone().multiply(M) : M; f(); this.M = a; return this; }
   /* grava uma peça; no modo espelho grava também a do outro lado */
   poe(P, N, U, I, O, C) {
-    const v = new V(), n = new V(), nm = this.M && new T.Matrix3().getNormalMatrix(this.M), L = this.plano, folha = this.mat[3] === TIPO.folha;
-    for (const s of this.esp ? [1, -1] : [1]) {
+    const v = new V(), n = new V(), nm = this.M && new T.Matrix3().getNormalMatrix(this.M), L = this.plano, folha = this.mat[3] === TIPO.folha, R = this.ret;
+    for (const s of this.esp === -1 ? [-1] : this.esp ? [1, -1] : [1]) {
       const b = this.p.length / 3; for (let k = 0; k < P.length / 3; k++) {
         v.set(P[k * 3], P[k * 3 + 1], P[k * 3 + 2]); n.set(N[k * 3], N[k * 3 + 1], N[k * 3 + 2]); if (this.M) { v.applyMatrix4(this.M); n.applyMatrix3(nm).normalize(); } this.p.push(v.x, v.y, v.z * s); this.n.push(n.x, n.y, n.z * s);
-        if (folha && L) { const lado = v.z * s >= 0 ? .5 : 0; this.u.push((v.x - L[0]) / (L[1] - L[0]), lado + .5 * Math.min(.998, Math.max(.002, (v.y - L[2]) / (L[3] - L[2])))); } else this.u.push(s < 0 ? 1 - U[k * 2] : U[k * 2], U[k * 2 + 1]);
-        const o = O?.[k] ?? this.osso; this.o.push(s < 0 ? this.par(o[0]) : o[0], s < 0 ? this.par(o[1]) : o[1], o[2]); this.c.push(...(C?.[k] ?? this.cor)); this.m.push(...this.mat); }
+        if (folha && L) { const lado = v.z * s >= 0 ? .5 : 0; this.u.push((v.x - L[0]) / (L[1] - L[0]), lado + .5 * Math.min(.998, Math.max(.002, (v.y - L[2]) / (L[3] - L[2])))); } else { const a = s < 0 && this.mat[3] !== TIPO.luva ? 1 - U[k * 2] : U[k * 2], b = U[k * 2 + 1]; R ? this.u.push(R[0] + a * (R[2] - R[0]), R[1] + b * (R[3] - R[1])) : this.u.push(a, b); }
+        const o = O?.[k] ?? this.osso; this.o.push(s < 0 ? this.par(o[0]) : o[0], s < 0 ? this.par(o[1]) : o[1], o[2]); this.c.push(...(C?.[k] ?? this.cor)); this.m.push(this.mat[0], this.mat[1], this.mat[2], this.mat[3] + this.extra); }
       for (let k = 0; k < I.length; k += 3) s > 0 ? this.i.push(b + I[k], b + I[k + 1], b + I[k + 2]) : this.i.push(b + I[k], b + I[k + 2], b + I[k + 1]); }
     return this;
   }
   /* superfície paramétrica: f(u, v) dá o ponto. As normais saem da própria forma */
-  grade(nu, nv, f, { fu = false, fv = false, vira = false, auto = false, osso = null, cor = null } = {}) {
-    const W = nu + 1, P = [], N = [], U = [], I = [], O = osso && [], C = cor && []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = f(i / nu, j / nv); P.push(p[0], p[1], p[2]); U.push(i / nu, j / nv); osso && O.push(osso(i / nu, j / nv, p)); cor && C.push(cor(i / nu, j / nv, p)); }
+  grade(nu, nv, f, { fu = false, fv = false, vira = false, auto = false, osso = null, cor = null, uv = null } = {}) {
+    const W = nu + 1, P = [], N = [], U = [], I = [], O = osso && [], C = cor && []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = f(i / nu, j / nv); P.push(p[0], p[1], p[2]); uv ? U.push(...uv(i / nu, j / nv)) : U.push(i / nu, j / nv); osso && O.push(osso(i / nu, j / nv, p)); cor && C.push(cor(i / nu, j / nv, p)); }
     const g = (i, j, c) => P[(j * W + i) * 3 + c], fraco = []; let soma = 0; const cen = []; if (auto) for (let j = 0; j <= nv; j++) { const c = [0, 0, 0]; for (let i = 0; i < nu; i++) for (let k = 0; k < 3; k++) c[k] += g(i, j, k) / nu; cen.push(c); }
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
       const a = i ? i - 1 : fu ? nu - 1 : 0, b = i < nu ? i + 1 : fu ? 1 : nu, c = j ? j - 1 : fv ? nv - 1 : 0, d = j < nv ? j + 1 : fv ? 1 : nv, ux = g(b, j, 0) - g(a, j, 0), uy = g(b, j, 1) - g(a, j, 1), uz = g(b, j, 2) - g(a, j, 2), vx = g(i, d, 0) - g(i, c, 0), vy = g(i, d, 1) - g(i, c, 1), vz = g(i, d, 2) - g(i, c, 2); let x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; const l = Math.hypot(x, y, z); if (l < 1e-10) { fraco.push([i, j]); N.push(0, 0, 0); continue; } x /= l; y /= l; z /= l; N.push(x, y, z); if (auto) soma += x * (g(i, j, 0) - cen[j][0]) + y * (g(i, j, 1) - cen[j][1]) + z * (g(i, j, 2) - cen[j][2]); }

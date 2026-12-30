@@ -34,7 +34,7 @@ void main(){ float z = texture(uProf, uv).r; vec3 P = daVista(uv, min(z, .999999
   if (z < 1. && -P.z < 140.) { vec2 t = uPx; vec3 dx1 = daVista(uv + vec2(t.x, 0.), texture(uProf, uv + vec2(t.x, 0.)).r) - P, dx2 = P - daVista(uv - vec2(t.x, 0.), texture(uProf, uv - vec2(t.x, 0.)).r), dy1 = daVista(uv + vec2(0., t.y), texture(uProf, uv + vec2(0., t.y)).r) - P, dy2 = P - daVista(uv - vec2(0., t.y), texture(uProf, uv - vec2(0., t.y)).r);
     vec3 N = normalize(cross(abs(dx1.z) < abs(dx2.z) ? dx1 : dx2, abs(dy1.z) < abs(dy2.z) ? dy1 : dy2)); float s = 0., raio = .85, rt = min(.16, raio * uProj / -P.z); 
     for (int i = 0; i < AO; i++) { float a = (float(i) + n) / float(AO), g = 6.2831853 * (a * 3. + n); vec2 q = uv + vec2(cos(g) * uPx.x / uPx.y, sin(g)) * a * rt; float zq = texture(uProf, q).r; vec3 v = daVista(q, zq) - P; float vv = dot(v, v), vn = dot(v, N) - .012 - .0015 * -P.z, f = max(raio * raio - vv, 0.); s += f * f * f * max(vn / (vv + .02), 0.); }
-    float ao = max(0., 1. - s * 5. / (pow(raio, 6.) * float(AO)) * raio); sai.a = mix(1., pow(ao, 1.15), smoothstep(140., 60., -P.z)); }
+    float ao = max(0., 1. - s * 5. / (pow(raio, 6.) * float(AO)) * raio); sai.a = mix(1., pow(ao, 1.15), smoothstep(140., 60., -P.z) * mix(.42, 1., smoothstep(.8, 2.2, -P.z))); }
 #endif
 #if VOLUME
   { vec3 W = (uInvV * vec4(P, 1.)).xyz, rd = W - uOlho; float L = length(rd); rd /= L; float fim = min(L, 130.), t0 = 0.; vec3 soma = vec3(0.); float somaF = 0.; float c = dot(rd, uSol), fase = mix((1. - uG * uG) / pow(1. + uG * uG - 2. * uG * c, 1.5), 1., .32) * .0796, T = 1.;

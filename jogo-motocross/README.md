@@ -1,0 +1,98 @@
+# Terra Solta Motocross
+
+Jogo de motocross 3D para navegador (computador e celular), feito em three.js, sem instalar nada. São 20 motos, 5 pistas, rivais, som próprio para cada motor e quatro níveis de imagem.
+
+## Como abrir
+
+Sirva a pasta por HTTP e abra `index.html` (os módulos não carregam por `file://`):
+
+```
+cd jogo-motocross && python3 -m http.server 8000
+```
+
+## Como jogar
+
+| | Teclado | Celular | Controle |
+|---|---|---|---|
+| Guiar | Setas ou A e D | arrastar o dedo esquerdo | alavanca esquerda |
+| Gás e freio | Setas ou W e S | botões à direita | gatilhos |
+| Impulso no salto | Espaço: segure na subida, solte na crista | botão Impulso | botão A |
+| Peso para trás e para a frente | Q e E | arrastar para baixo e para cima | alavanca direita |
+| Câmera, olhar para trás, voltar à pista | C, V, R | botão da câmera | Y, LB, B |
+| Pausa e som | Esc e M | botão de pausa | Start |
+
+"Ajuda ligada" segura a empinada, alinha o pouso, acompanha a pista quando o guidão está solto e freia um pouco na entrada da curva. "Desligada" deixa quase tudo por conta do piloto.
+
+Pistas: Barro Vermelho (fim de tarde), Arena Noturna (estádio), Dunas e Lagoas, Mata Atlântica (chuva) e Pedreira. Provas: corrida com 7 rivais (5 no nível Leve), relógio e treino livre.
+
+## Motos
+
+As motos de rua entram modificadas para a terra: suspensão mais longa, roda dianteira maior, pneu com cravos, guidão alto, protetor de motor e escape alto. O curso da tabela já é o da versão adaptada.
+
+| Moto | Classe | Motor | cv | Nm | Peso | Curso |
+|---|---|---|---|---|---|---|
+| Honda Tornado 300 | Trail | 294 cc, 1 cil. | 24,8 | 26,9 | 153 kg | 25 cm |
+| Honda XRE 300 | Trail | 292 cc, 1 cil. | 26,1 | 27,6 | 156 kg | 25 cm |
+| CFMOTO Ibex 450 | Trail | 450 cc, 2 cil. | 44,6 | 44 | 188 kg | 22 cm |
+| Honda Africa Twin 1100 | Big trail | 1084 cc, 2 cil. | 102 | 112 | 231 kg | 24 cm |
+| BMW R 1250 GS | Big trail | 1254 cc, 2 cil. | 136 | 143 | 249 kg | 21 cm |
+| Yamaha Ténéré 700 | Big trail | 689 cc, 2 cil. | 73,4 | 68 | 205 kg | 24 cm |
+| Yamaha Lander 250 | Trail | 249 cc, 1 cil. | 20,9 | 20,5 | 155 kg | 24 cm |
+| Ducati DesertX | Big trail | 937 cc, 2 cil. | 110 | 92 | 223 kg | 24 cm |
+| Honda CRF 450R | Cross | 450 cc, 1 cil. | 56 | 50 | 113 kg | 31 cm |
+| KTM 450 SX-F | Cross | 450 cc, 1 cil. | 63 | 50 | 109 kg | 31 cm |
+| Honda Bros 160 | Urbana adaptada | 163 cc, 1 cil. | 14,7 | 15,7 | 134 kg | 21 cm |
+| Royal Enfield Himalayan 450 | Trail | 452 cc, 1 cil. | 40 | 40 | 196 kg | 22 cm |
+| Triumph Tiger 900 Rally | Big trail | 888 cc, 3 cil. | 108 | 90 | 228 kg | 24 cm |
+| Honda CB 1000R | Naked adaptada | 998 cc, 4 cil. | 145 | 104 | 208 kg | 26 cm |
+| Honda CG 160 Titan | Urbana adaptada | 163 cc, 1 cil. | 14,7 | 14 | 124 kg | 22 cm |
+| Honda Biz 125 | Urbana adaptada | 124 cc, 1 cil. | 9,5 | 10,2 | 101 kg | 18 cm |
+| Yamaha MT-03 | Naked adaptada | 321 cc, 2 cil. | 42 | 29,6 | 165 kg | 25 cm |
+| Yamaha MT-07 | Naked adaptada | 689 cc, 2 cil. | 73,4 | 67 | 180 kg | 26 cm |
+| Yamaha MT-09 | Naked adaptada | 890 cc, 3 cil. | 119 | 93 | 190 kg | 27 cm |
+| Honda Pop 110i | Urbana adaptada | 110 cc, 1 cil. | 8,4 | 9,3 | 90 kg | 17 cm |
+
+**Em espera, para a próxima geração de imagens no Lovable:** Kawasaki Z900, Ducati Panigale V4, BMW S 1000 RR, Harley-Davidson Sportster 883, Yamaha NMAX 160. A lista fica em `EM_ESPERA`, em `src/motos.js`, e aparece no fim da fila de motos na garagem. Para liberar uma delas: gere a imagem de perfil, escreva a ficha e o `visual` em `MOTOS` e refaça `motos/cartela.webp`.
+
+## Imagem
+
+| Recurso | Onde está | Como funciona |
+|---|---|---|
+| Frustum culling | `motor.js`, `chao.js`, `flora.js`, `modelo.js` | corte por objeto e por bloco na câmera, em cada cascata de sombra e no reflexo |
+| Occlusion culling | `chao.js`, `flora.js` | linha do horizonte do relevo: o que está atrás do morro não é desenhado |
+| LOD | `chao.js`, `flora.js`, `modelo.js` | relevo em níveis contínuos; árvores em duas malhas e uma figura plana; motos e pilotos em três malhas |
+| Ruído procedural | `util.js`, `pista.js`, `material3d.js` | relevo, mistura de solos, desgaste, lama e vento |
+| Normais, rugosidade e altura | `texturas/`, `chao.js` | solos com relevo, rugosidade e mistura pela altura |
+| Oclusão de ambiente | `imagem.js` | calculada na tela, com filtro que respeita as bordas |
+| Céu HDRI | `ceu/`, `ceu.js` | fotos de céu em alta faixa de luz, que iluminam e refletem na cena |
+| Sombra suave | `motor.js` | sol com duas cascatas e filtro |
+| Reflexo planar | `motor.js`, `efeitos.js`, `garagem.js` | lagoas, poças e piso da garagem |
+| Dispersão e luz volumétrica | `imagem.js` | névoa com direção do sol e feixes marchados pela sombra |
+| Partículas | `efeitos.js`, `palco.js` | poeira, torrões, respingos, chuva e marcas de pneu; o sulco também afunda o chão |
+| Desfoque de movimento | `imagem.js` | pela velocidade de cada ponto; as motos têm desfoque próprio |
+| Correção de cor | `imagem.js`, `visuais.js` | sombras, meios e altas ajustados por pista |
+
+Todos podem ser ligados e desligados em Ajustes. O jogo mede os quadros e baixa a resolução ou o nível sozinho quando o aparelho não acompanha.
+
+## Som
+
+Nada é gravado. `som-motor.worklet.js` calcula cada explosão do motor a partir da ordem de ignição, do número de cilindros, do comprimento do escape e do giro. Por isso o boxer da GS, o bicilíndrico de 270 graus da Ténéré, o tricilíndrico da MT-09 e o monocilíndrico da CRF soam diferentes.
+
+## Testes
+
+`window.cena` expõe o jogo para testes: `cena.manual(true)`, `cena.passo(n)`, `cena.desenhar(dt)`, `cena.robo(true)`, `cena.estado()`, `cena.medir()`. Na URL, `?nivel=0` a `3` fixa a qualidade e `?so` não carrega a pista antes da hora.
+
+O jogo foi testado em navegador sem placa de vídeo, que confere imagem, regras, toque, som e memória, mas não mede quadros por segundo. A fluidez em aparelho real ainda precisa ser vista.
+
+## Créditos e licenças
+
+- [three.js](https://threejs.org) (MIT) e [ez-tree](https://github.com/dgreenheck/ez-tree) (MIT), licenças em `lib/`.
+- Céus e solos da [Poly Haven](https://polyhaven.com) (CC0): Autumn Field, Kloofendal 48d Partly Cloudy, Kloppenheim 06, Overcast Soil e Qwantani Moon Noon, nas versões "puresky".
+- Letra Barlow Condensed (OFL), licença em `fontes/`.
+- As marcas citadas pertencem aos seus donos. O jogo não é oficial nem tem ligação com os fabricantes, e não usa os logotipos deles. Os anunciantes das placas são inventados.
+
+## Fontes das fichas
+
+Tornado: [Motonline](https://motonline.com.br/guia-de-motos/honda/xr-300l-tornado-flex), [La Moto](https://lamoto.com.ar/motos/honda-xr300l-tornado/). XRE e Lander: [Motonline](https://motonline.com.br/noticia/comparativo-honda-xre-300-e-yamaha-lander-250/). Ibex 450: [Motorcycle.com](https://www.motorcycle.com/specs/cfmoto/on-off-road/2026/ibex/450/detail.html). Africa Twin: [Honda](https://powersports.honda.com/motorcycle/adventure/africa-twin/2024/features), [Bennetts](https://www.bennetts.co.uk/bikesocial/reviews/bikes/honda/crf1100l-africa-twin-2024-review). R 1250 GS: [Ultimate Specs](https://www.ultimatespecs.com/motorcycles-specs/bmw/bmw-r-1250-gs-2023). Ténéré 700 e DesertX: [1000PS](https://www.1000ps.com/en-gb/comparison/241959/yamaha-tenere-700-2019-vs-ducati-desertx-2022). CRF 450R: [Honda](https://powersports.honda.com/motorcycle/motocross/crf450r/2025/crf450r). Himalayan: [ZigWheels](https://www.zigwheels.com/bike-comparison/royal-enfield-himalayan-vs-triumph-2027-tiger-1200). Tiger 900: [BikeJunction](https://bikes.tractorjunction.com/en/compare-bikes/triumph-tiger-900-2024-vs-royal-enfield-himalayan-450). CG e Bros: [Motonline](https://motonline.com.br/guia-de-motos/honda/cg-160-titan). Biz: [Garagem 360](https://garagem360.com.br/honda-biz-125-es-2025). Pop: [Motonline](https://motonline.com.br/guia-de-motos/honda/pop-110i-es). MT-03 e MT-07: [Yamaha](https://cdn2.yamaha-motor.eu/prod/product-assets/2022/MT320/Factsheets/2022-MT320_pt-PT.pdf), [Yamaha](https://cdn2.yamaha-motor.eu/prod/product-assets/2020/MT07/Factsheets/2020-MT07_pt-PT.pdf). CB 1000R: [SoyMotero](https://soymotero.net/motos/honda/cb1000r-2020/).
+
+Vieram de conhecimento geral, sem fonte conferida: KTM 450 SX-F, MT-09, entre-eixos de Tiger, Africa Twin e CB 1000R, e torque de R 1250 GS, CB 1000R e Africa Twin.

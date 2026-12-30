@@ -26,7 +26,17 @@ export class Motor {
     const w = this.larguraFixa ?? innerWidth, h = this.alturaFixa ?? innerHeight, n = this.n, r = Math.min(this.razaoFixa ?? devicePixelRatio ?? 1, n.razao, Math.sqrt(n.pixels / (w * h))) * this.escalaDin, W = Math.max(2, Math.round(w * r)), H = Math.max(2, Math.round(h * r)); if (!forca && this.W === W && this.H === H) return; this.W = W; this.H = H; this.renderer.setPixelRatio(1); this.renderer.setSize(W, H, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.imagem.tamanho(W, H, n); this.reflexo.tamanho(Math.max(64, Math.round(W * n.reflexo)), Math.max(64, Math.round(H * n.reflexo))); this.comum.uTela.value.set(W, H); this.comum.uReflexo.value = this.reflexo.alvo.texture;
   }
   /* resolução dinâmica: se o aparelho não acompanha, reduz os pixels antes de o jogo engasgar */
-  vigiar(ms) { if (this.fixo) return; const t = this.tempos; t.push(ms); if (t.length < 50) return; t.sort((a, b) => a - b); const m = t[35]; t.length = 0; let e = this.escalaDin; if (m > 21) e = Math.max(.55, e * .9); else if (m < 14 && e < 1) e = Math.min(1, e * 1.06); if (Math.abs(e - this.escalaDin) > .02) { this.escalaDin = e; this.ajustar(); } else if (m > 26 && e <= .56 && this.nivel > 0 && !this.nivelManual) { this.escalaDin = .8; this.mudarNivel(this.nivel - 1); this.aoCair?.(this.n); } }
+  /* olha os últimos quadros: baixa a resolução aos poucos, cai de nível de uma vez se estiver sofrendo, tenta recuperar quando sobra folga.
+     paz = ms a ignorar logo depois de abrir uma pista (efeitos ainda compilando); trinta = aparelho preso em 30 quadros (economia de energia): não adianta piorar a imagem */
+  vigiar(ms) {
+    if (this.fixo) return; if (this.paz > 0) { this.paz -= ms; this.tempos.length = 0; return; }
+    const t = this.tempos; t.push(ms); if (t.length < 50 && !(t.length >= 24 && t.reduce((a, b) => a + b) > 1300)) return; t.sort((a, b) => a - b); const m = t[Math.floor(t.length * .7)], k = this.trinta ? 2 : 1; t.length = 0; let e = this.escalaDin; this.teto ??= 1;
+    this.iguais = m > 31 && m < 36 && Math.abs(m - (this.mAntes ?? 0)) < 1.2 ? (this.iguais ?? 0) + 1 : 0; this.mAntes = m; if (!this.trinta && this.iguais >= 3) { this.trinta = true; this.teto = 1; this.escalaDin = 1; this.ajustar(); return; }
+    const cair = d => { this.escalaDin = d; this.folga = 0; this.teto = 1; this.mudarNivel(this.nivel - 1); this.aoCair?.(this.n); }, pode = this.nivel > 0 && !this.nivelManual;
+    if (m > (k > 1 ? 58 : 42) && pode) return cair(.85);
+    if (m > 21 * k) { if (this.subiu) this.teto = e / 1.08; this.folga = 0; e = Math.max(.55, e * (m > 32 * k ? .8 : .9)); } else if (e < this.teto) { this.folga = (this.folga ?? 0) + (m < 14 * k ? 3 : m < 18 * k ? 1 : 0); if (this.folga >= 6) { this.folga = 0; e = Math.min(this.teto, e * 1.08); } }
+    this.subiu = e > this.escalaDin; if (Math.abs(e - this.escalaDin) > .005) { this.escalaDin = e; this.ajustar(); } else if (m > 26 * k && e <= .56 && pode) cair(.8);
+  }
   desenhar(dt) {
     const g = this.renderer, c = this.camera; g.info.reset(); c.updateMatrixWorld(); for (const f of this.antes) f(dt, c);
     const temPlano = this.planoAgua !== null && this.reflexoLigado !== false && this.reflexoVisivel !== false; this.comum.uTemReflexo.value = 0; if (temPlano && this.sol?.shadow.map) { const u = this.comum.uReflexo, alvo = u.value; u.value = this.comum.uRuido.value; const ok = this.reflexo.desenhar(this.cena, c, this.planoAgua); u.value = alvo; this.comum.uTemReflexo.value = ok ? 1 : 0; } // o espelho não pode ler a si mesmo

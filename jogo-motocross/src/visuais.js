@@ -13,9 +13,9 @@ export const VISUAIS = {
   },
   dunas: {
     agua: { turva: .26, cor: [.016, .085, .095], raso: [.15, .24, .2] },
-    ceu: { azimute: 130, altura: 42, sol: 4.3, cor: [1, .95, .86], ceu: 1.25, ambiente: 1.7, rebate: [.34, .27, .17] },
+    ceu: { azimute: 130, altura: 42, sol: 4.3, cor: [1, .95, .86], ceu: 1.25, ambiente: 2.4, rebate: [.35, .28, .18] },
     camadas: ['dense_sand', 'damp_sand', 'dirt_floor', 'sparse_grass', 'sand_01'], escala: [.24, .34, .36, .4, .22], tom: [[1.15, 1.1, 1], [1.25, 1.25, 1.35], [.78, .92, 1], [1.5, 1.9, 1.8], [.95, .93, .92]],
-    nevoa: { cor: [.6, .7, .82], dens: .0013, piso: 0, alt: 30, g: .7, sol: .8 }, expo: .82, cor: { sat: 1.12, contraste: 1.05, sombra: [-.003, .003, .012], alta: [1.02, 1, .97] }, brilho: .1, montanhas: .12, verdeLonge: .5, mataLonge: .1, corMata: [.09, .12, .05],
+    nevoa: { cor: [.6, .7, .82], dens: .0013, piso: 0, alt: 30, g: .7, sol: .8 }, expo: .82, cor: { sat: 1.12, contraste: 1.035, sombra: [.002, .005, .012], alta: [1.02, 1, .97] }, brilho: .1, montanhas: .12, verdeLonge: .5, mataLonge: .1, corMata: [.09, .12, .05],
     flora: [{ e: 'coqueiro', n: 120, margem: 5, agrupa: .3, seco: .35, agua: 5, tom: [1.25, .74, 1.05] }, { e: 'coqueiro', n: 34, margem: 5, tom: [1.35, .76, 1] }, { e: 'moita', n: 280, margem: 3, tom: [1.15, .86, .85] }, { e: 'arbusto', n: 120, margem: 4, agrupa: .3, tom: [1.05, .84, .8] }], capim: { altura: .5, raiz: [.12, .11, .05], ponta: [.34, .38, .16], seca: [.6, .48, .24], qSeca: .7, dens: 1.5 }, pedras: { n: 30, k: .5, tom: [1, .95, .85] },
   },
   mata: {
@@ -25,9 +25,9 @@ export const VISUAIS = {
     flora: [{ e: 'gigante', n: 190, margem: 7, tom: [.6, .72, .5] }, { e: 'copada', n: 260, margem: 5, tom: [.62, .75, .5] }, { e: 'jatoba', n: 130, margem: 6, tom: [.6, .7, .5] }, { e: 'palmito', n: 230, margem: 3.4, tom: [.8, .68, .66] }, { e: 'arbusto', n: 420, margem: 2.2, tom: [.62, .8, .5] }, { e: 'moita', n: 380, margem: 1.8, tom: [.62, .8, .5] }], capim: { altura: .42, raiz: [.012, .022, .006], ponta: [.075, .13, .03], seca: [.13, .12, .05], qSeca: .15, dens: 1.2 }, pedras: { n: 140, k: .6, tom: [.55, .6, .5] },
   },
   pedreira: {
-    ceu: { azimute: 20, altura: 33, sol: 5, cor: [1, .92, .8], ceu: 1.05, ambiente: 2.1, rebate: [.3, .2, .12] },
+    ceu: { azimute: 20, altura: 48, sol: 5, cor: [1, .92, .8], ceu: 1.05, ambiente: 3.2, rebate: [.32, .22, .14] },
     camadas: ['dry_ground_rocks', 'gravelly_sand', 'brown_mud_dry', 'withered_grass', 'cliff_side'], escala: [.28, .36, .4, .3, .13], tom: [[.85, .82, .8], [.95, .92, .88], [1.15, 1, .9], [.7, .72, .62], [1.2, 1.15, 1.05]],
-    nevoa: { cor: [.66, .6, .52], dens: .0022, piso: 0, alt: 34, g: .74, sol: .8 }, expo: .95, cor: { sat: 1.04, contraste: 1.09, sombra: [0, 0, .008], alta: [1.03, 1, .95] }, brilho: .1, montanhas: .75, verdeLonge: .35, mataLonge: .05, corMata: [.12, .11, .06],
+    nevoa: { cor: [.66, .6, .52], dens: .0022, piso: 0, alt: 34, g: .74, sol: .8 }, expo: .93, cor: { sat: 1.04, contraste: 1.06, sombra: [.004, .004, .009], alta: [1.03, 1, .95] }, brilho: .1, montanhas: .75, verdeLonge: .35, mataLonge: .05, corMata: [.12, .11, .06],
     flora: [{ e: 'seca', n: 60, margem: 6, tom: [1, 1, 1] }, { e: 'moita', n: 210, margem: 2.6, tom: [1.25, 1.05, .6] }, { e: 'arbusto', n: 60, margem: 4, agrupa: .4, tom: [1.1, 1, .6] }, { e: 'copada', n: 26, margem: 12, agrupa: .6, tom: [1, 1, .65] }], capim: { altura: .26, raiz: [.12, .09, .04], ponta: [.42, .34, .16], seca: [.62, .47, .23], qSeca: .9, dens: 1 }, pedras: { n: 420, k: 1, tom: [1.05, 1, .92] },
   },
 
@@ -63,19 +63,19 @@ export const VISUAIS = {
     flora: [{ e: 'pinheiro', n: 780, margem: 1.05, beira: 32, ate: 52, tom: [.61, .68, .48] }, { e: 'pinheirofino', n: 420, margem: 1, beira: 28, ate: 62, tom: [.63, .68, .49] }, { e: 'pinheiro', n: 700, margem: 14, ate: 46, tom: [.58, .65, .46] }, { e: 'pinheironovo', n: 260, margem: 1.2, beira: 26, de: 20, ate: 78, tom: [.68, .72, .52] }, { e: 'seca', n: 60, margem: 2, beira: 26, de: 40, tom: [1, .95, .85] }, { e: 'troncao', n: 26, margem: .8, beira: 12, ate: 60 }, { e: 'caido', n: 50, margem: .6, beira: 14, ate: 60 }, { e: 'toco', n: 40, margem: .7, beira: 12, ate: 64 }, { e: 'samambaia', n: 900, margem: .18, beira: 13, agrupa: .55, ate: 50, tom: [.95, 1, .7] }, { e: 'moita', n: 620, margem: .5, beira: 26, de: 24, escala: .62, tom: [1.05, 1, .58] }, { e: 'arbusto', n: 160, margem: 1, beira: 22, escala: .7, tom: [.95, 1, .58] }], capim: { altura: .26, raiz: [.06, .055, .02], ponta: [.3, .27, .1], seca: [.56, .42, .19], qSeca: .72, dens: 1.15 }, pedras: { n: 420, beira: 420, k: .62, tom: [.72, .68, .62] },
   },
   deserto: {
-    ceu: { foto: 'deserto', azimute: 205, altura: 34, sol: 5.4, cor: [1, .9, .74], ceu: .95, ambiente: 2.1, rebate: [.4, .23, .11] },
+    ceu: { foto: 'deserto', azimute: 225, altura: 40, sol: 5.4, cor: [1, .9, .74], ceu: .95, ambiente: 3.4, rebate: [.42, .26, .14] },
     camadas: ['red_sand', 'gravelly_sand', 'sand_01', 'mud_cracked_dry_03', 'sandstone_cracks'], escala: [.24, .36, .34, .26, .12], tom: [[2.4, 2.75, 2.4], [1.5, 1.32, 1.06], [1.3, 1.1, .86], [.92, .9, .8], [.95, .86, .84]],
-    nevoa: { cor: [.78, .6, .42], dens: .0021, piso: 0, alt: 40, g: .76, sol: 1.05 }, expo: .9, cor: { sat: 1, contraste: 1.05, sombra: [.001, 0, .006], alta: [1.04, 1, .93] }, brilho: .11, montanhas: .8, verdeLonge: 0, mataLonge: 0, corMata: [.2, .13, .07], vento: 1,
+    nevoa: { cor: [.78, .6, .42], dens: .0021, piso: 0, alt: 40, g: .76, sol: 1.05 }, expo: .88, cor: { sat: 1, contraste: 1.03, sombra: [.006, .004, .006], alta: [1.04, 1, .93] }, brilho: .11, montanhas: .8, verdeLonge: 0, mataLonge: 0, corMata: [.2, .13, .07], vento: 1,
     flora: [{ e: 'seca', n: 46, margem: 5, tom: [1.05, .95, .8] }, { e: 'moita', n: 330, margem: 2.8, escala: .75, tom: [1.7, 1.25, .8] }, { e: 'arbusto', n: 60, margem: 4, agrupa: .4, escala: .7, tom: [1.5, 1.2, .8] }], capim: { altura: .3, raiz: [.2, .14, .06], ponta: [.52, .4, .2], seca: [.68, .5, .26], qSeca: .95, dens: .7 }, pedras: { n: 520, k: 1.15, tom: [1.25, .92, .7] },
   },
 };
 
 /* a mesma pista de noite: céu de lua, sombra azulada e névoa escura, para o farol aparecer no ar */
-const LUAR = { deserto: .34, dunas: .36, pedreira: .42, barro: .75, monte: .62 }, COPA = { encosta: 1.9, pinhal: 1.35, cachoeira: 1.45, rio: 1.25 }; // chão claro devolve luar demais; mata fechada precisa de um pouco mais de luz solta
+const LUAR = { deserto: .34, dunas: .36, pedreira: .42, barro: .75, monte: .62 }, COPA = { encosta: 1.75, pinhal: 1.3, cachoeira: 1.35, rio: 1.2, pedreira: 1.45, mata: 1.35, dunas: 1.15 }; // chão claro devolve luar demais; mata fechada precisa de um pouco mais de luz solta
 export function noturno(v, id) {
   if (v.noite) return v; const n = v.nevoa ?? {}, seco = v.vento ? 1 : 0, k = LUAR[id] ?? 1;
   return { ...v, noite: true, farois: k < .5 ? .62 : 1,
-    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: v.chuva ? .07 : .12, tinta: [.6, .82, 1.2], estrelas: v.chuva ? 0 : 1, ambiente: 5.6 * Math.sqrt(k) * (COPA[id] ?? 1), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
+    ceu: { foto: 'arena', azimute: v.ceu.azimute, altura: 57, sol: 1.5 * k, cor: [.5, .7, 1], ceu: v.chuva ? .07 : .12, tinta: [.6, .82, 1.2], estrelas: v.chuva ? 0 : 1, ambiente: 7.8 * Math.sqrt(k) * (COPA[id] ?? 1), rebate: v.ceu.rebate.map(x => x * .05), tetoIbl: 3 },
     nevoa: { ...n, cor: [.0098, .0142, .0225], dens: Math.min(.0085, Math.max(.0034, (n.dens ?? .002) * 1.1)), g: .6, sol: 1 },
-    expo: 1.42, luar: .85, cor: { sat: 1.02, contraste: 1.05, sombra: [-.001, .001, .007], alta: [1.02, 1, .97] }, brilho: .2, vinheta: .5, agua: v.agua && { ...v.agua, luz: 1.4 }, poeira: seco ? .8 : 1 };
+    expo: 1.42, luar: .85, cor: { sat: 1.02, contraste: 1.03, sombra: [.003, .006, .015], alta: [1.02, 1, .97] }, brilho: .2, vinheta: .5, agua: v.agua && { ...v.agua, luz: 1.4 }, poeira: seco ? .8 : 1 };
 }

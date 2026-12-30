@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prompts motos e quadriciclos</title>
+<meta name="claude:search" content="Página com prompts prontos para gerar fotos de 13 veículos em uma IA de imagem: cinco motos de rua transformadas para motocross e oito quadriciclos. Para cada um há um prompt com 12 ângulos numa folha só e um prompt separado para cada ângulo, com botão de copiar, troca de cor e versão em inglês. Fundo vermelho no topo, com fotos de um quadriciclo visto de todos os lados. Também: gerador de prompts, folha de referência, turnaround.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fontes/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fontes/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fontes/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151312);--ink:light-dark(#171412,#f4f1ec);--suave:light-dark(#5b534d,#b5aca4);--linha:light-dark(#d9d3cd,#3a3431);--papel:light-dark(#f1f0ee,#221e1c);--forte:#d12f14;--link:light-dark(#b32610,#ff8a70);--estudio:#d6d8da}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(30px,3.6vw,40px)}h3{font-size:clamp(28px,3.2vw,36px)}
+p{margin:0;max-width:66ch}a{color:var(--link)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+
+/* abertura */
+.topo{background:var(--forte);color:#fff}
+.topo :focus-visible{outline-color:#fff}
+.topo>div{display:grid;gap:22px 44px;align-items:center}
+.topo p,.topo ol{margin-top:14px}
+.topo ol{padding-left:1.3em;margin-bottom:0;display:grid;gap:8px;max-width:62ch}
+.folha{margin:0}
+.folha>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--estudio)}
+.folha figcaption{font-size:15px;margin-top:8px}
+.f{display:block;aspect-ratio:3/2;background-color:var(--estudio);background-size:400% 300%}
+.quad{background-image:url(angulos-quadriciclo.webp)}.moto{background-image:url(angulos-moto.webp)}
+
+/* lista e idioma */
+.lista>div{display:grid;gap:26px 44px}
+.lista h2{font-size:26px}
+.lista p{color:var(--suave);margin-top:4px}
+.lista ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));column-gap:26px}
+.lista li{border-top:1px solid var(--linha)}
+.lista a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;color:var(--ink);text-decoration:none;font-weight:600}
+.lista a:hover{color:var(--link)}
+.lista small{font-size:14px;font-weight:400;color:var(--suave);white-space:nowrap}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+legend{float:left;padding:0;font-weight:600;margin-right:4px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--ink);color:var(--bg);font-weight:600}
+.seg label:has(:focus-visible){outline:3px solid var(--link);outline-offset:-5px}
+
+/* veículo */
+.grupo{padding-bottom:0}
+.grupo p{color:var(--suave);margin-top:6px}
+.v>div{display:grid;gap:22px 44px;align-items:start;border-top:2px solid var(--ink);padding-top:22px}
+.ficha{font-weight:600;margin-top:8px}
+.porque{color:var(--suave);margin-top:2px}
+.cor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:16px}
+.cor label{font-weight:600}
+.cor input{flex:1 1 220px;min-height:46px;font-size:16px;padding:0 12px;border:1.5px solid var(--linha);border-radius:8px;background:var(--bg)}
+.liso{background:none;border:0;padding:0 2px;min-height:44px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.texto{margin-top:14px;background:var(--papel);border-radius:10px;padding:14px 16px 6px}
+.texto pre{margin:0;font:400 16px/1.5 Barlow,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:10.5em;overflow:hidden;mask-image:linear-gradient(#000 62%,transparent)}
+.texto.aberto pre{max-height:none;mask-image:none}
+.copia{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;padding:8px 18px;border:0;border-radius:10px;background:var(--forte);color:#fff;font-weight:600;font-size:18px}
+.copia:hover{background:#b8270f}
+.lado h4{font-size:19px;line-height:1.25;margin:0}
+.lado h4+p{color:var(--suave);margin-top:4px}
+.lado h4+p i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--forte)}
+.angs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:14px;align-items:start}
+.ang{position:relative;display:block;padding:0;border:0;background:none;text-align:left}
+.ang .f{border-radius:8px;outline:2px solid transparent;outline-offset:-2px}
+.ang:hover .f{outline-color:var(--forte)}
+.ang[aria-pressed=true] .f{outline:3px solid var(--forte);outline-offset:-3px}
+.ang b{display:block;font-weight:400;font-size:14px;line-height:1.25;padding:6px 0 2px}
+.ang.um b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--forte);margin-right:5px}
+.ang svg{display:none;position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:#171412;color:#fff;padding:5px}
+.feito svg{display:block}
+.perto{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-top:12px;border:1.5px solid var(--ink);border-radius:10px;background:none;font-weight:600}
+.perto:hover,.perto[aria-pressed=true]{border-color:var(--forte);color:var(--link)}
+.perto svg{display:none;width:20px;height:20px}
+.perto.feito svg{display:block}
+
+.volta{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+
+/* fim */
+.fim{background:var(--papel)}
+.fim>div{display:grid;gap:34px 44px}
+.fim dl{margin:14px 0 0;display:grid;gap:14px}
+.fim dt{font-weight:600}.fim dd{margin:2px 0 0;max-width:62ch}
+.fim ul{margin:14px 0 0;padding:0;list-style:none;font-size:16px}
+.fim li{padding:7px 0;border-top:1px solid var(--linha)}
+.fim li a{display:inline-block;padding:3px 0;margin-right:12px}
+#aviso{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);max-width:min(92vw,520px);width:max-content;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;box-shadow:0 6px 24px #0005;opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility 0s .16s;z-index:5}
+#aviso.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+
+@media(min-width:620px){.folha>div,.angs{grid-template-columns:repeat(4,minmax(0,1fr))}.ang b{font-size:15px}}
+@media(min-width:1000px){.topo>div{grid-template-columns:5fr 7fr}.v>div{grid-template-columns:5fr 7fr}.lista>div{grid-template-columns:5fr 7fr}.fim>div{grid-template-columns:1fr 1fr}.lado h4{margin-top:4px}#veiculos .v>div>div:first-child .texto:not(.aberto) pre{max-height:14.5em}}
+@media(prefers-reduced-motion:reduce){#aviso{transition:none}}
+</style>
+</head>
+<body>
+<header class="band topo"><div>
+  <div>
+    <h1>Prompts das motos e quadriciclos</h1>
+    <p>São 13 veículos. Embaixo de cada um está o prompt que pede todos os ângulos, pronto para copiar e colar na IA de imagem.</p>
+    <ol>
+      <li>Copie o prompt principal e gere a folha: 12 fotos do mesmo veículo numa imagem só, como no exemplo.</li>
+      <li>Na mesma conversa, com a folha anexada, toque em um ângulo para copiar o prompt dele. Gerado sozinho, ele sai grande e nítido.</li>
+      <li>Mande na conversa com o Claude os arquivos originais, sem print, dizendo qual é o veículo.</li>
+    </ol>
+  </div>
+  <figure class="folha"><div id="exemplo" role="img" aria-label="Exemplo de folha: o mesmo quadriciclo visto de 12 ângulos, em fundo cinza-claro"></div><figcaption>Exemplo com um modelo 3D genérico: um veículo só, 12 ângulos, fundo liso e luz igual.</figcaption></figure>
+</div></header>
+
+<section class="band lista" id="lista"><div>
+  <div><h2>Motos de rua para motocross</h2><p>As cinco que estavam em espera.</p><ul id="l-moto"></ul></div>
+  <div><h2>Quadriciclos</h2><p>Oito escolhidos na pesquisa, do esportivo de pista aos 4x4 mais fortes.</p><ul id="l-quad"></ul></div>
+  <fieldset><legend>Idioma dos prompts</legend><div class="seg"><label><input type="radio" name="lang" id="lang-pt" value="pt" checked>Português</label><label><input type="radio" name="lang" id="lang-en" value="en">Inglês</label></div></fieldset>
+  <p>Use uma IA que aceite imagem anexada, como ChatGPT ou Gemini. Se ela não entender bem português, troque para inglês.</p>
+</div></section>
+
+<main id="veiculos"></main>
+
+<section class="band fim"><div>
+  <div><h2>Se a imagem sair errada</h2><dl>
+    <div><dt>Vieram menos de 12 fotos</dt><dd>Fique com a folha se as peças estiverem certas e gere os ângulos que faltaram um por um.</dd></div>
+    <div><dt>O lado esquerdo é o direito espelhado</dt><dd>Peça de novo com esta frase: “mostre o outro lado do veículo, sem espelhar”. Escapamento, corrente e freio mudam de um lado para o outro.</dd></div>
+    <div><dt>Mudou uma peça ou a cor</dt><dd>Anexe a folha outra vez e repita o prompt daquele ângulo.</dd></div>
+    <div><dt>Cortou a roda ou o guidão</dt><dd>Responda na mesma conversa: “afaste a câmera, veículo inteiro no quadro”.</dd></div>
+  </dl></div>
+  <div><h2>De onde vieram as fichas</h2><ul id="fontes"></ul><p style="margin-top:14px">Números lidos em resultados de busca, em dezembro de 2026. Potência que a marca não divulga ficou de fora.</p><button class="liso" id="limpa" type="button">Limpar as marcas de copiado</button></div>
+</div></section>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+{
+const RUA = {
+  pt: 'Moto de rua transformada em moto de motocross: pneus com cravos altos, rodas raiadas (aro 21 na frente e 18 atrás), garfo invertido de curso longo, balança traseira comprida, bem alta do chão, para-lama dianteiro alto e afastado da roda, guidão largo com protetores de mão, protetor de cárter de alumínio, escapamento alto saindo para trás, banco reto e comprido, rabeta curta. Sem retrovisores, setas e placa.',
+  en: 'Street bike converted into a motocross bike: tall-knob off-road tyres, spoked wheels (21-inch front, 18-inch rear), long-travel upside-down fork, long swingarm, very high ground clearance, high front fender set well above the wheel, wide handlebar with handguards, aluminium skid plate, high exhaust exiting at the rear, long flat seat, short tail. No mirrors, turn signals or licence plate.'
+};
+/* Tudo o que a página mostra sai destas listas. Para mudar um veículo ou acrescentar outro, basta mexer aqui.
+   t: moto ou quad · n: nome no prompt · d: descrição · c: cor · p: o que aparece na visão do piloto, quando não é o tanque */
+const VEICULOS = [
+  { id: 'z900', t: 'moto', nome: 'Kawasaki Z900', ficha: '948 cm³, 4 cilindros, 124 cv, 212 kg', curto: '124 cv', porque: 'Naked de 4 cilindros, fácil de reconhecer pelo quadro verde à mostra.',
+    n: { pt: 'Kawasaki Z900 transformada em moto de motocross', en: 'Kawasaki Z900 converted into a motocross bike' }, c: { pt: 'preto, com o quadro de treliça verde', en: 'black, with a green trellis frame' },
+    d: { pt: RUA.pt + ' Da Z900 original ficam o farol triplo de LED (duas lentes em cima e uma embaixo), o tanque largo com abas pontudas, o quadro de treliça de tubos de aço à mostra, o motor de 4 cilindros em linha com quatro tubos de escape descendo na frente e a lanterna angulosa.', en: RUA.en + ' Kept from the original Z900: the triple LED headlight (two lenses on top, one below), the wide tank with pointed shrouds, the exposed steel trellis frame, the inline-four engine with four exhaust headers running down the front, and the angular tail light.' } },
+  { id: 'panigale-v4', t: 'moto', nome: 'Ducati Panigale V4', ficha: '1.103 cm³, V4, 216 cv, 191 kg', curto: '216 cv', porque: 'Superesportiva. Perde a parte de baixo da carenagem e mostra o motor.',
+    n: { pt: 'Ducati Panigale V4 transformada em moto de motocross', en: 'Ducati Panigale V4 converted into a motocross bike' }, c: { pt: 'vermelho, com detalhes pretos', en: 'red, with black details' },
+    d: { pt: RUA.pt + ' Da Panigale V4 original ficam a frente baixa e afiada, com dois faróis de LED estreitos e a tomada de ar no centro, as asinhas laterais, o tanque esculpido, a balança traseira de dois braços vazada e o motor V4, agora à mostra, sem a parte de baixo da carenagem.', en: RUA.en + ' Kept from the original Panigale V4: the low sharp front end with two narrow LED headlights and a central air intake, the side winglets, the sculpted tank, the hollow double-sided swingarm and the V4 engine, now exposed because the lower fairing is removed.' } },
+  { id: 's1000rr', t: 'moto', nome: 'BMW S 1000 RR', ficha: '999 cm³, 4 cilindros, 210 cv', curto: '210 cv', porque: 'Superesportiva. Mantém a frente original e fica com o motor à mostra.',
+    n: { pt: 'BMW S 1000 RR transformada em moto de motocross', en: 'BMW S 1000 RR converted into a motocross bike' }, c: { pt: 'branco, com faixas azul-clara, azul-escura e vermelha', en: 'white, with light blue, dark blue and red stripes' },
+    d: { pt: RUA.pt + ' Da S 1000 RR original ficam a frente com dois faróis de LED simétricos e a entrada de ar no centro, as asinhas laterais, a parte de cima da carenagem, o tanque e o motor de 4 cilindros em linha, agora à mostra, sem a parte de baixo da carenagem.', en: RUA.en + ' Kept from the original S 1000 RR: the front end with two symmetrical LED headlights and a central air intake, the side winglets, the upper fairing, the tank and the inline-four engine, now exposed because the lower fairing is removed.' } },
+  { id: 'sportster-883', t: 'moto', nome: 'Harley-Davidson Sportster 883', ficha: '883 cm³, V2 refrigerado a ar, 256 kg', curto: '883 cm³', porque: 'Custom pesada, com motor V2 e dois escapamentos altos do lado direito.',
+    n: { pt: 'Harley-Davidson Sportster 883 (Iron 883) transformada em moto de motocross', en: 'Harley-Davidson Sportster 883 (Iron 883) converted into a motocross bike' }, c: { pt: 'todo preto', en: 'all black' },
+    d: { pt: RUA.pt + ' Da Sportster 883 original ficam o motor V2 a 45 graus, refrigerado a ar, com aletas nos cilindros, o tanque pequeno em forma de amendoim, o farol redondo único e o filtro de ar redondo do lado direito. São dois escapamentos altos, um sobre o outro, do lado direito, com protetor de calor. Do lado esquerdo fica a tampa comprida da primária.', en: RUA.en + ' Kept from the original Sportster 883: the air-cooled 45-degree V-twin engine with finned cylinders, the small peanut tank, the single round headlight and the round air cleaner on the right side. Two high exhaust pipes, one above the other, on the right side, with a heat shield. The long primary cover is on the left side.' } },
+  { id: 'nmax-160', t: 'moto', nome: 'Yamaha NMAX 160', ficha: '155 cm³, automática, 15,1 cv, 131 kg', curto: '15,1 cv', porque: 'A única automática entre as motos: é só acelerar e frear.',
+    n: { pt: 'Yamaha NMAX 160 transformada em scooter de motocross', en: 'Yamaha NMAX 160 converted into a motocross scooter' }, c: { pt: 'azul metálico, com detalhes pretos', en: 'metallic blue, with black details' },
+    d: { pt: 'Scooter de rua transformado em scooter de motocross: pneus com cravos altos, rodas raiadas (aro 17 na frente e 14 atrás), suspensão de curso longo, bem alto do chão, para-lama dianteiro alto, guidão largo de motocross com protetores de mão, protetor de motor de alumínio, escapamento alto do lado direito. Sem retrovisores, setas e placa. Da NMAX original ficam o escudo frontal com farol de LED, o túnel central, o assoalho para os pés, o banco em dois níveis e a tampa comprida do câmbio automático do lado esquerdo.', en: 'Street scooter converted into a motocross scooter: tall-knob off-road tyres, spoked wheels (17-inch front, 14-inch rear), long-travel suspension, very high ground clearance, high front fender, wide motocross handlebar with handguards, aluminium engine guard, high exhaust on the right side. No mirrors, turn signals or licence plate. Kept from the original NMAX: the front apron with LED headlight, the centre tunnel, the footboards, the two-level seat and the long automatic transmission cover on the left side.' },
+    p: { pt: ', o escudo frontal e o túnel central', en: ', the front apron and the centre tunnel' } },
+  { id: 'yfz450r', t: 'quad', nome: 'Yamaha YFZ450R', ficha: '449 cm³, 1 cilindro, 184 kg', curto: '449 cm³', porque: 'Feito para pista de motocross. É o que mais combina com as pistas do jogo.',
+    n: { pt: 'quadriciclo Yamaha YFZ450R', en: 'Yamaha YFZ450R sport quad (ATV)' }, c: { pt: 'azul, com detalhes brancos e pretos', en: 'blue, with white and black details' },
+    d: { pt: 'Quadriciclo esportivo de pista de motocross, original de fábrica, baixo e largo. Motor de 1 cilindro de 449 cm³, bico pontudo com dois faróis estreitos, para-lamas curtos e afiados, quadro de alumínio à mostra, braços dianteiros longos, amortecedores com reservatório, balança traseira com amortecedor central e eixo rígido, estribos com proteção para os pés, sem bagageiros. Pneus de cravos curtos, mais finos na frente e largos atrás. Medidas: 1,80 m de comprimento, 1,24 m de largura e 1,06 m de altura.', en: 'Stock sport quad built for motocross tracks, low and wide. 449 cc single-cylinder engine, pointed nose with two narrow headlights, short sharp fenders, exposed aluminium frame, long front A-arms, reservoir shocks, rear swingarm with a single central shock and a solid axle, footrests with foot guards, no racks. Short-knob tyres, narrower at the front and wide at the rear. Size: 1.80 m long, 1.24 m wide, 1.06 m high.' } },
+  { id: 'raptor-700r', t: 'quad', nome: 'Yamaha Raptor 700R', ficha: '686 cm³, 1 cilindro, 191 kg', curto: '686 cm³', porque: 'O esportivo grande da Yamaha. No jogo, combina com dunas e deserto.',
+    n: { pt: 'quadriciclo Yamaha Raptor 700R', en: 'Yamaha Raptor 700R sport quad (ATV)' }, c: { pt: 'branco e vermelho, com banco preto', en: 'white and red, with a black seat' },
+    d: { pt: 'Quadriciclo esportivo grande, original de fábrica. Motor de 1 cilindro de 686 cm³, bico alto em forma de bico de ave com dois faróis, para-lamas largos e pontudos, quadro de tubos, braços dianteiros longos, amortecedores com reservatório, balança traseira com amortecedor central e eixo rígido, escapamento alto saindo embaixo da rabeta, lanterna de LED, rodas de alumínio, estribos com proteção para os pés, sem bagageiros. Medidas: 1,84 m de comprimento, 1,16 m de largura e 1,12 m de altura.', en: 'Large stock sport quad. 686 cc single-cylinder engine, tall beak-shaped nose with two headlights, wide pointed fenders, tubular frame, long front A-arms, reservoir shocks, rear swingarm with a single central shock and a solid axle, high exhaust exiting under the tail, LED tail light, aluminium wheels, footrests with foot guards, no racks. Size: 1.84 m long, 1.16 m wide, 1.12 m high.' } },
+  { id: 'banshee-350', t: 'quad', nome: 'Yamaha Banshee 350', ficha: '347 cm³, 2 cilindros, 2 tempos, cerca de 34 cv', curto: '2 tempos', porque: 'Clássico de duas câmaras de expansão. Será o único som de 2 tempos do jogo.',
+    n: { pt: 'quadriciclo Yamaha Banshee 350', en: 'Yamaha Banshee 350 sport quad (ATV)' }, c: { pt: 'amarelo, com faixas pretas e banco preto', en: 'yellow, with black stripes and a black seat' },
+    d: { pt: 'Quadriciclo esportivo clássico de 2006, original de fábrica. Motor 2 tempos de 2 cilindros lado a lado, 347 cm³, refrigerado a água, com duas câmaras de expansão bojudas, uma de cada lado, terminando em silenciadores finos embaixo da rabeta. Dois carburadores, quadro de tubos de aço à mostra, dois faróis pequenos, para-lamas finos e arredondados, para-choque dianteiro de tubo, partida no pedal, balança traseira com eixo rígido, estribos simples, sem bagageiros.', en: 'Classic 2006 stock sport quad. 347 cc liquid-cooled two-stroke parallel-twin engine with two bulging expansion chambers, one on each side, ending in slim silencers under the tail. Twin carburettors, exposed steel tube frame, two small headlights, thin rounded fenders, tubular front bumper, kick starter, rear swingarm with a solid axle, simple footrests, no racks.' } },
+  { id: 'renegade-1000r', t: 'quad', nome: 'Can-Am Renegade X xc 1000R', ficha: '976 cm³, V2, 91 cv, 4x4, 361 kg', curto: '91 cv', porque: 'Um dos potentes: V2 com tração nas quatro rodas e corpo de esportivo.',
+    n: { pt: 'quadriciclo Can-Am Renegade X xc 1000R', en: 'Can-Am Renegade X xc 1000R sport 4x4 quad (ATV)' }, c: { pt: 'cinza, com detalhes pretos', en: 'grey, with black details' },
+    d: { pt: 'Quadriciclo 4x4 esportivo de alta potência, original de fábrica. Motor V2 de 976 cm³, faróis de LED em pares, frente curta e agressiva, para-lamas largos, protetores de mão envolventes, para-choque dianteiro de tubo, chapas de proteção embaixo, suspensão independente nas quatro rodas, amortecedores com reservatório, rodas de alumínio de 12 polegadas com anel externo aparafusado, pneus de 25 polegadas com cravos médios, sem bagageiros. Medidas: 2,18 m de comprimento, 1,22 m de largura e 1,24 m de altura.', en: 'High-power stock sport 4x4 quad. 976 cc V-twin engine, paired LED headlights, short aggressive nose, wide fenders, wrap-around handguards, tubular front bumper, underbody skid plates, independent suspension on all four wheels, reservoir shocks, 12-inch aluminium beadlock wheels with a bolted outer ring, 25-inch medium-knob tyres, no racks. Size: 2.18 m long, 1.22 m wide, 1.24 m high.' } },
+  { id: 'outlander-xmr', t: 'quad', nome: 'Can-Am Outlander X mr 1000R', ficha: '999 cm³, V2, 101 cv, 4x4, 474 kg', curto: '101 cv', porque: 'O mais potente dos quadriciclos e o mais preparado para lama e água.',
+    n: { pt: 'quadriciclo Can-Am Outlander X mr 1000R', en: 'Can-Am Outlander X mr 1000R mud quad (ATV)' }, c: { pt: 'verde acetinado, com detalhes pretos', en: 'satin green, with black details' },
+    d: { pt: 'Quadriciclo 4x4 preparado para lama funda, original de fábrica, bem alto do chão. Motor V2 de 999 cm³, radiador no alto da dianteira, no lugar do bagageiro, tomadas de ar elevadas (snorkel) perto do guidão, escapamento elevado, guincho na frente, para-choques na frente e atrás, bagageiro pequeno atrás, braços de suspensão em arco, cinta de apoio no guidão, rodas de alumínio de 14 polegadas e pneus de lama de 30 polegadas com cravos muito altos. Medidas: 2,43 m de comprimento, 1,26 m de largura e 1,38 m de altura.', en: 'Stock 4x4 quad built for deep mud, very high ground clearance. 999 cc V-twin engine, radiator mounted high at the front in place of the rack, raised air intakes (snorkel) near the handlebar, raised exhaust, front winch, front and rear bumpers, small rear rack, arched suspension arms, grab strap on the handlebar, 14-inch aluminium wheels and 30-inch mud tyres with very tall lugs. Size: 2.43 m long, 1.26 m wide, 1.38 m high.' } },
+  { id: 'scrambler-1000', t: 'quad', nome: 'Polaris Scrambler XP 1000 S', ficha: '2 cilindros, 89 cv, 4x4, 411 kg', curto: '89 cv', porque: 'O mais largo da lista, com 1,40 m.',
+    n: { pt: 'quadriciclo Polaris Scrambler XP 1000 S', en: 'Polaris Scrambler XP 1000 S sport 4x4 quad (ATV)' }, c: { pt: 'verde fosco, com detalhes pretos', en: 'matte green, with black details' },
+    d: { pt: 'Quadriciclo 4x4 esportivo muito largo, original de fábrica. Motor de 2 cilindros em linha, braços de suspensão longos em arco, amortecedores com reservatório, linhas angulosas, faróis de LED e uma barra de LED na frente, para-choque dianteiro, suspensão independente nas quatro rodas, rodas de alumínio de 12 polegadas e pneus de 27 polegadas com cravos médios. Medidas: 2,10 m de comprimento, 1,40 m de largura e 1,26 m de altura.', en: 'Very wide stock sport 4x4 quad. Parallel-twin engine, long arched suspension arms, reservoir shocks, angular bodywork, LED headlights and an LED light bar at the front, front bumper, independent suspension on all four wheels, 12-inch aluminium wheels and 27-inch medium-knob tyres. Size: 2.10 m long, 1.40 m wide, 1.26 m high.' } },
+  { id: 'cforce-1000', t: 'quad', nome: 'CFMOTO CForce 1000', ficha: '963 cm³, V2, cerca de 84 cv, 4x4', curto: 'cerca de 84 cv', porque: 'Potente e com anúncio de venda no Brasil. Leva bagageiro e guincho.',
+    n: { pt: 'quadriciclo CFMOTO CForce 1000', en: 'CFMOTO CForce 1000 4x4 quad (ATV)' }, c: { pt: 'azul-royal, com detalhes pretos', en: 'royal blue, with black details' },
+    d: { pt: 'Quadriciclo 4x4 grande para trilha e trabalho, original de fábrica. Motor V2 de 963 cm³, faróis e lanternas de LED, para-choques de aço na frente e atrás, guincho na frente, bagageiros na frente e atrás, protetores de mão, para-lamas com abas largas, painel digital colorido, amortecedores com reservatório, suspensão independente nas quatro rodas, rodas de alumínio e pneus de cravos médios.', en: 'Large stock 4x4 quad for trails and work. 963 cc V-twin engine, LED headlights and tail lights, steel bumpers front and rear, front winch, front and rear racks, handguards, fenders with wide flares, colour digital display, reservoir shocks, independent suspension on all four wheels, aluminium wheels and medium-knob tyres.' } },
+  { id: 'fourtrax-420', t: 'quad', nome: 'Honda FourTrax TRX 420', ficha: '420 cm³, 1 cilindro, 26,9 cv, 4x2 e 4x4, 267 kg', curto: '26,9 cv', porque: 'O de trabalho da Honda, feito em Manaus, com cinco marchas e ré.',
+    n: { pt: 'quadriciclo Honda FourTrax TRX 420', en: 'Honda FourTrax TRX 420 utility quad (ATV)' }, c: { pt: 'vermelho, com detalhes pretos', en: 'red, with black details' },
+    d: { pt: 'Quadriciclo de trabalho, original de fábrica. Motor de 1 cilindro de 420 cm³, para-lamas arredondados, bagageiros de tubo na frente e atrás, dois faróis, para-choque dianteiro de tubo, estribos largos, câmbio de pedal, rodas de aço, pneus de 24 polegadas com cravos médios, mais finos na frente. Medidas: 2,10 m de comprimento, 1,21 m de largura e 1,17 m de altura.', en: 'Stock utility quad. 420 cc single-cylinder engine, rounded fenders, tubular front and rear racks, two headlights, tubular front bumper, wide footwells, foot-operated gearshift, steel wheels, 24-inch medium-knob tyres, narrower at the front. Size: 2.10 m long, 1.21 m wide, 1.17 m high.' } }
+];
+
+/* na mesma ordem das fotos da folha · um: entre as seis mais importantes · l: lente · reta: vista de frente ou de trás · solto: sem apoio no chão · parte: não mostra o veículo inteiro */
+const HOR = { pt: 'Imagem horizontal 3:2.', en: 'Horizontal 3:2 image.' }, VERT = { pt: 'Imagem vertical 2:3.', en: 'Vertical 2:3 image.' }, QUA = { pt: 'Imagem quadrada.', en: 'Square image.' };
+const LONGA = { pt: 'lente longa de 200 mm, sem distorção', en: '200 mm long lens, no distortion' }, MEDIA = { pt: 'lente de 85 mm', en: '85 mm lens' }, ABERTA = { pt: 'lente de 24 mm', en: '24 mm lens' }, PERTO = { pt: 'lente de 100 mm', en: '100 mm lens' };
+const ANGULOS = [
+  { id: 'direito', um: 1, nome: 'Lado direito', l: LONGA, pt: 'lado direito exato. Câmera a 90 graus do veículo, na altura dos eixos das rodas, frente apontando para a direita da imagem.', en: 'exact right side. Camera at 90 degrees to the vehicle, at wheel-axle height, front pointing to the right of the image.' },
+  { id: 'esquerdo', um: 1, nome: 'Lado esquerdo', l: LONGA, pt: 'lado esquerdo exato. Câmera a 90 graus do veículo, na altura dos eixos das rodas, frente apontando para a esquerda da imagem. É o outro lado do veículo, e não o lado direito espelhado.', en: 'exact left side. Camera at 90 degrees to the vehicle, at wheel-axle height, front pointing to the left of the image. This is the other side of the vehicle, not a mirrored right side.' },
+  { id: 'frente', um: 1, nome: 'Frente', l: LONGA, reta: 1, pt: 'frente exata. Câmera centralizada na frente do veículo, a meia altura, sem inclinação. Os dois lados aparecem por igual.', en: 'exact front. Camera centred in front of the vehicle, at mid height, not tilted. Both sides equally visible.' },
+  { id: 'traseira', um: 1, nome: 'Traseira', l: LONGA, reta: 1, pt: 'traseira exata. Câmera centralizada atrás do veículo, a meia altura, sem inclinação. Lanterna, escapamento e pneus de trás bem visíveis.', en: 'exact rear. Camera centred behind the vehicle, at mid height, not tilted. Tail light, exhaust and rear tyres clearly visible.' },
+  { id: 'diagonal-frente-direita', nome: 'Frente direita', l: MEDIA, pt: 'três quartos da frente, lado direito. Câmera a 45 graus, um pouco acima do veículo. A frente vem na direção da câmera e aponta para a direita da imagem.', en: 'front three-quarter view, right side. Camera at 45 degrees, slightly above the vehicle. The front comes towards the camera and points to the right of the image.' },
+  { id: 'diagonal-frente-esquerda', nome: 'Frente esquerda', l: MEDIA, pt: 'três quartos da frente, lado esquerdo. Câmera a 45 graus, um pouco acima do veículo. A frente vem na direção da câmera e aponta para a esquerda da imagem.', en: 'front three-quarter view, left side. Camera at 45 degrees, slightly above the vehicle. The front comes towards the camera and points to the left of the image.' },
+  { id: 'diagonal-tras-direita', nome: 'Traseira direita', l: MEDIA, pt: 'três quartos da traseira, lado direito. Câmera a 45 graus, um pouco acima do veículo. A traseira fica perto da câmera, e a frente aponta para a direita da imagem, mais longe.', en: 'rear three-quarter view, right side. Camera at 45 degrees, slightly above the vehicle. The rear is close to the camera and the front points to the right of the image, farther away.' },
+  { id: 'diagonal-tras-esquerda', nome: 'Traseira esquerda', l: MEDIA, pt: 'três quartos da traseira, lado esquerdo. Câmera a 45 graus, um pouco acima do veículo. A traseira fica perto da câmera, e a frente aponta para a esquerda da imagem, mais longe.', en: 'rear three-quarter view, left side. Camera at 45 degrees, slightly above the vehicle. The rear is close to the camera and the front points to the left of the image, farther away.' },
+  { id: 'cima', um: 1, nome: 'De cima', l: LONGA, pt: 'vista de cima. Câmera a 90 graus, bem acima do veículo, olhando direto para baixo. Frente apontando para a direita da imagem.', en: 'top view. Camera at 90 degrees, high above the vehicle, looking straight down. Front pointing to the right of the image.' },
+  { id: 'baixo', nome: 'De baixo', l: LONGA, solto: 1, pt: 'vista de baixo. Veículo suspenso no ar e câmera a 90 graus embaixo dele, olhando direto para cima. Frente apontando para a direita da imagem. Mostre a proteção do motor, o escapamento, a suspensão e os pneus.', en: 'bottom view. Vehicle suspended in the air, camera at 90 degrees underneath it, looking straight up. Front pointing to the right of the image. Show the engine guard, exhaust, suspension and tyres.' },
+  { id: 'piloto', um: 1, nome: 'Visão do piloto', l: ABERTA, parte: { pt: 'Guidão inteiro no quadro, de ponta a ponta.', en: 'Full handlebar in frame, from grip to grip.' }, pt: 'visão de quem pilota. Câmera na altura dos olhos de quem está sentado, olhando para a frente e um pouco para baixo. Mostre as manoplas, os manetes, os cabos, o painel{p}. Sem mãos e sem braços.', en: 'rider’s view. Camera at the eye level of a seated rider, looking forward and slightly down. Show the grips, the levers, the cables, the dashboard{p}. No hands and no arms.' },
+  { id: 'motor', nome: 'Motor de perto', l: PERTO, parte: { pt: 'O motor ocupa quase toda a imagem.', en: 'The engine fills most of the image.' }, pt: 'motor de perto, lado direito. Câmera a 90 graus. Mostre parafusos, mangueiras, tubos de escape e a parte do quadro em volta.', en: 'close-up of the engine, right side. Camera at 90 degrees. Show bolts, hoses, exhaust pipes and the part of the frame around it.' }
+];
+
+const NAO = { pt: 'piloto, texto, números, logotipos, marca d’água, barro, sombra dura, peças cortadas, lados espelhados', en: 'rider, text, numbers, logos, watermark, mud, hard shadows, cropped parts, mirrored sides' };
+const EMPE = { moto: { pt: 'em pé sozinho, na vertical, sem cavalete', en: 'standing upright on its own, no stand' }, quad: { pt: 'apoiado nas quatro rodas', en: 'resting on its four wheels' } };
+const LUGAR = { moto: { pt: ' e o tanque', en: ' and the tank' }, quad: { pt: ', o tanque, o acelerador de polegar do lado direito e os para-lamas da frente', en: ', the tank, the thumb throttle on the right and the front fenders' } };
+const DET = { moto: { pt: ['roda da frente, com freio e garfo', 'roda de trás, com balança e transmissão'], en: ['front wheel, with brake and fork', 'rear wheel, with swingarm and final drive'] }, quad: { pt: ['roda da frente, com braços da suspensão e amortecedor', 'roda de trás, com eixo e suspensão'], en: ['front wheel, with suspension arms and shock', 'rear wheel, with axle and suspension'] } };
+
+const folha = (v, L, cor) => L === 'pt' ? `Crie uma folha de referência fotorrealista, para modelagem 3D: ${v.n.pt}, em 12 fotos do MESMO veículo, numa única imagem.
+
+VEÍCULO: ${v.d.pt}
+COR: ${cor}.
+
+AS 12 FOTOS, em 4 colunas e 3 linhas, com espaço livre entre elas e sem molduras, nesta ordem:
+1. Lado direito exato, frente apontando para a direita.
+2. Lado esquerdo exato, frente apontando para a esquerda.
+3. Frente exata.
+4. Traseira exata.
+5. Três quartos da frente, lado direito.
+6. Três quartos da frente, lado esquerdo.
+7. Três quartos da traseira, lado direito.
+8. Três quartos da traseira, lado esquerdo.
+9. De cima, câmera a 90 graus, frente para a direita.
+10. De baixo, câmera a 90 graus, frente para a direita.
+11. Visão de quem pilota: guidão inteiro, o painel${(v.p ?? LUGAR.moto).pt}, sem mãos.
+12. Motor de perto, lado direito.
+
+IGUAL NAS 12: mesmo veículo, mesmas peças, mesma cor e mesma escala, guidão reto, ${EMPE[v.t].pt}. Veículo inteiro em cada foto, menos na 11 e na 12.
+
+FOTO: estúdio, fundo cinza-claro liso, luz suave e igual dos dois lados, lente longa sem distorção, tudo em foco, materiais reais, veículo limpo. Imagem horizontal, na maior resolução possível.
+
+NÃO COLOCAR: ${NAO.pt}.` : `Create a photorealistic reference sheet for 3D modelling: ${v.n.en}, shown in 12 photos of the SAME vehicle, in a single image.
+
+VEHICLE: ${v.d.en}
+COLOUR: ${cor}.
+
+THE 12 PHOTOS, in 4 columns and 3 rows, with empty space between them and no frames, in this order:
+1. Exact right side, front pointing right.
+2. Exact left side, front pointing left.
+3. Exact front.
+4. Exact rear.
+5. Front three-quarter, right side.
+6. Front three-quarter, left side.
+7. Rear three-quarter, right side.
+8. Rear three-quarter, left side.
+9. From above, camera at 90 degrees, front pointing right.
+10. From below, camera at 90 degrees, front pointing right.
+11. Rider’s view: full handlebar, the dashboard${(v.p ?? LUGAR.moto).en}, no hands.
+12. Close-up of the engine, right side.
+
+IDENTICAL IN ALL 12: same vehicle, same parts, same colour and same scale, handlebar straight, ${EMPE[v.t].en}. Whole vehicle in every photo except 11 and 12.
+
+PHOTO: studio, plain light grey background, soft even light on both sides, long lens with no distortion, everything in focus, real materials, clean vehicle. Horizontal image, highest resolution available.
+
+DO NOT INCLUDE: ${NAO.en}.`;
+
+const avulso = (v, a, L, cor) => {
+  const q = a.reta ? (v.t === 'moto' ? VERT : QUA) : HOR, ang = a[L].replace('{p}', (v.p ?? LUGAR[v.t])[L]), pe = a.solto ? '' : EMPE[v.t][L];
+  return L === 'pt' ? `Foto de estúdio fotorrealista de um único veículo: ${v.n.pt}.
+
+REFERÊNCIA: use a imagem que anexei. É exatamente este veículo: mantenha as mesmas peças, cores, proporções e materiais e mude só a posição da câmera. Quero uma foto só, sem grade nem colagem.
+
+ÂNGULO: ${ang}
+
+VEÍCULO: ${v.d.pt}
+COR: ${cor}.
+
+ENQUADRAMENTO: ${q.pt} ${a.parte ? a.parte.pt : `Veículo inteiro e grande no quadro, com margem pequena, guidão reto${pe && ', ' + pe}.`}
+
+FOTO: fundo cinza-claro liso, luz suave e igual dos dois lados, ${a.l.pt}, tudo em foco, materiais reais, veículo limpo, maior resolução possível.
+
+NÃO COLOCAR: ${a.parte ? NAO.pt.replace(', peças cortadas', '') : NAO.pt}.` : `Photorealistic studio photo of a single vehicle: ${v.n.en}.
+
+REFERENCE: use the image I attached. It is exactly this vehicle: keep the same parts, colours, proportions and materials and change only the camera position. I want one photo only, no grid and no collage.
+
+ANGLE: ${ang}
+
+VEHICLE: ${v.d.en}
+COLOUR: ${cor}.
+
+FRAMING: ${q.en} ${a.parte ? a.parte.en : `Whole vehicle, large in the frame, small margin, handlebar straight${pe && ', ' + pe}.`}
+
+PHOTO: plain light grey background, soft even light on both sides, ${a.l.en}, everything in focus, real materials, clean vehicle, highest resolution available.
+
+DO NOT INCLUDE: ${a.parte ? NAO.en.replace(', cropped parts', '') : NAO.en}.`;
+};
+
+const detalhes = (v, L, cor) => L === 'pt' ? `Folha de detalhes fotorrealista de um único veículo: ${v.n.pt}. São 6 fotos de perto numa única imagem, em 3 colunas e 2 linhas.
+
+REFERÊNCIA: use a imagem que anexei. É exatamente este veículo: mantenha as mesmas peças, cores, proporções e materiais.
+
+AS 6 FOTOS, nesta ordem:
+1. Motor, lado direito.
+2. Motor, lado esquerdo.
+3. ${DET[v.t].pt[0].replace(/^r/, 'R')}.
+4. ${DET[v.t].pt[1].replace(/^r/, 'R')}.
+5. Painel e comandos do guidão, vistos por quem pilota, sem mãos.
+6. Farol, visto de frente.
+
+VEÍCULO: ${v.d.pt}
+COR: ${cor}.
+
+FOTO: estúdio, fundo cinza-claro liso, luz suave e igual dos dois lados, ${PERTO.pt}, tudo em foco, parafusos, cabos e texturas nítidos, veículo limpo. Imagem horizontal, na maior resolução possível.
+
+NÃO COLOCAR: ${NAO.pt.replace(', peças cortadas', '')}.` : `Photorealistic detail sheet of a single vehicle: ${v.n.en}. 6 close-up photos in a single image, in 3 columns and 2 rows.
+
+REFERENCE: use the image I attached. It is exactly this vehicle: keep the same parts, colours, proportions and materials.
+
+THE 6 PHOTOS, in this order:
+1. Engine, right side.
+2. Engine, left side.
+3. ${DET[v.t].en[0].replace(/^f/, 'F')}.
+4. ${DET[v.t].en[1].replace(/^r/, 'R')}.
+5. Dashboard and handlebar controls, seen by the rider, no hands.
+6. Headlight, seen from the front.
+
+VEHICLE: ${v.d.en}
+COLOUR: ${cor}.
+
+PHOTO: studio, plain light grey background, soft even light on both sides, ${PERTO.en}, everything in focus, sharp bolts, cables and textures, clean vehicle. Horizontal image, highest resolution available.
+
+DO NOT INCLUDE: ${NAO.en.replace(', cropped parts', '')}.`;
+
+/* ---------- estado ---------- */
+const $ = id => document.getElementById(id), CHAVE = 'prompts-veiculos';
+let E = { lang: 'pt', cor: {}, feito: {}, aberto: {} };
+const guarda = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ lang: E.lang, cor: E.cor, feito: E.feito })); } catch { /* navegação privada */ } };
+const corDe = v => (E.cor[v.id] ?? '').trim() || v.c[E.lang];
+const prompt = (v, q) => q === 'folha' ? folha(v, E.lang, corDe(v)) : q === 'detalhes' ? detalhes(v, E.lang, corDe(v)) : avulso(v, ANGULOS.find(a => a.id === q), E.lang, corDe(v));
+
+/* ---------- tela ---------- */
+const OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const cel = (t, i) => `<i class="f ${t}" style="background-position:${i % 4 / 3 * 100}% ${(i / 4 | 0) * 50}%"></i>`;
+$('exemplo').innerHTML = ANGULOS.map((_, i) => cel('quad', i)).join('');
+for (const t of ['moto', 'quad']) $('l-' + t).innerHTML = VEICULOS.filter(v => v.t === t).map(v => `<li><a href="#${v.id}">${v.nome}<small data-l="${v.id}"></small></a></li>`).join('');
+const GRUPO = { moto: ['Motos de rua para motocross', 'Cada prompt já pede a moto modificada: suspensão alta, pneu de cravo e proteção, sem perder a cara da original. As miniaturas mostram só a posição da câmera.'], quad: ['Quadriciclos', 'Saem originais de fábrica, sem modificação. As miniaturas mostram só a posição da câmera.'] };
+$('veiculos').innerHTML = VEICULOS.map((v, i) => `${VEICULOS[i - 1]?.t === v.t ? '' : `<div class="band grupo"><h2>${GRUPO[v.t][0]}</h2><p>${GRUPO[v.t][1]}</p></div>`}
+<section class="band v" id="${v.id}"><div>
+  <div>
+    <h3>${v.nome}</h3><p class="ficha">${v.ficha}</p><p class="porque">${v.porque}</p>
+    <div class="cor"><label for="cor-${v.id}">Cor</label><input id="cor-${v.id}" data-v="${v.id}" autocomplete="off" maxlength="120"><button class="liso" type="button" data-volta="${v.id}" hidden>Voltar à cor inicial</button></div>
+    <div class="texto" id="t-${v.id}"><pre></pre><button class="liso" type="button" data-abre="${v.id}" aria-expanded="false">Ver o prompt inteiro</button></div>
+    <button class="copia" type="button" data-copia="${v.id}">Copiar prompt com os 12 ângulos</button>
+  </div>
+  <div class="lado">
+    <h4>Depois, um ângulo por vez</h4><p>Toque para copiar. Se for fazer poucas, comece pelas seis com <i role="img" aria-label="ponto vermelho"></i>.</p>
+    <div class="angs">${ANGULOS.map((a, k) => `<button type="button" class="ang${a.um ? ' um' : ''}" data-v="${v.id}" data-a="${a.id}">${cel(v.t, k)}${OK}<b>${a.nome}</b></button>`).join('')}</div>
+    <button class="perto" type="button" data-v="${v.id}" data-a="detalhes">${OK}Seis detalhes de perto</button>
+    <div class="texto" id="a-${v.id}" hidden><pre></pre><button class="liso" type="button" data-abre="a-${v.id}" aria-expanded="false">Ver o prompt inteiro</button></div>
+    <a class="volta" href="#lista">Voltar à lista</a>
+  </div>
+</div></section>`).join('');
+$('fontes').innerHTML = [
+  ['Z900', 'https://www.motoo.com.br/kawasaki-z900-2026-oficial-lancamento-brasil-preco/', 'motoo.com.br'], ['Panigale V4', 'https://www.ducati.com/us/en/bikes/panigale/panigale-v4-2027/insights', 'ducati.com'],
+  ['S 1000 RR', 'https://www.press.bmwgroup.com/global/article/detail/T0445681EN/bmw-motorrad-presents-the-new-bmw-m-1000-rr-bmw-s-1000-rr-bmw-m-1000-r-and-bmw-s-1000-r', 'press.bmwgroup.com'], ['Sportster 883', 'https://h-dmediakit.com/assets/documents/motorcycles/specs/models/us/iron-883.pdf', 'h-dmediakit.com'],
+  ['NMAX 160', 'https://motonline.com.br/noticia/o-que-mudou-na-nmax-160-para-2026/', 'motonline.com.br'], ['YFZ450R', 'https://yamahamotorsports.com/models/26-yfz450r/specs', 'yamahamotorsports.com'], ['Raptor 700R', 'https://yamahamotorsports.com/models/26-raptor-700-r/specs', 'yamahamotorsports.com'],
+  ['Banshee 350', 'https://en.wikipedia.org/wiki/Yamaha_Banshee_350', 'wikipedia.org'], ['Renegade X xc', 'https://can-am.brp.com/content/dam/global/en/can-am-off-road/my26/spec-sheets/na/atv/en/ORV-ATV-MY26-SPEC-REN-Xxc-1000R-ENNA-HR.pdf', 'can-am.brp.com'],
+  ['Outlander X mr', 'https://can-am.brp.com/content/dam/global/en/can-am-off-road/my26/spec-sheets/na/atv/en/ORV-ATV-MY26-SPEC-OUT-Xmr-850-1000R-ENNA-HR.pdf', 'can-am.brp.com'], ['Scrambler XP 1000 S', 'https://www.polaris.com/en-us/off-road/sportsman/2026/models/scrambler-xp-1000-s/scrambler-xp-1000-s-matte-cascades-green-specs/', 'polaris.com'],
+  ['CForce 1000', 'https://medias.cfmoto.ca/download/1241/cforce/19170/cforce_1000_touring_2026_en.pdf?lang=en', 'cfmoto.ca'], ['FourTrax TRX 420', 'https://www.motoragora.com.br/honda-trx-420-fourtrax-2024/', 'motoragora.com.br']
+].map(([n, u, s]) => `<li>${n}: <a href="${u}">${s}</a></li>`).join('');
+
+const pintaV = v => {
+  const c = $('cor-' + v.id); if (document.activeElement !== c) c.value = E.cor[v.id] ?? v.c[E.lang];
+  $(v.id).querySelector('[data-volta]').hidden = E.cor[v.id] === undefined;
+  $('t-' + v.id).querySelector('pre').textContent = prompt(v, 'folha');
+  const a = E.aberto[v.id], p = $('a-' + v.id); p.hidden = !a; if (a) p.querySelector('pre').textContent = prompt(v, a);
+  const n = Object.keys(E.feito).filter(k => k.startsWith(v.id + '/')).length; document.querySelector(`[data-l="${v.id}"]`).textContent = n ? `${n} de 14 copiados` : v.curto;
+  for (const b of $(v.id).querySelectorAll('[data-a]')) { const f = !!E.feito[v.id + '/' + b.dataset.a]; b.classList.toggle('feito', f); b.setAttribute('aria-pressed', a === b.dataset.a); b.title = f ? 'Já copiado' : ''; }
+};
+const pinta = () => { for (const l of ['pt', 'en']) $('lang-' + l).checked = E.lang === l; VEICULOS.forEach(pintaV); };
+
+let relogio = 0;
+const avisa = t => { $('aviso').textContent = t; $('aviso').classList.add('on'); clearTimeout(relogio); relogio = setTimeout(() => $('aviso').classList.remove('on'), 2600); };
+const abre = (cx, sim) => { cx.classList.toggle('aberto', sim); const b = cx.querySelector('[data-abre]'); b.setAttribute('aria-expanded', sim); b.textContent = sim ? 'Mostrar menos' : 'Ver o prompt inteiro'; };
+/* se o navegador recusar a cópia, o texto fica aberto e selecionado para copiar à mão */
+const copia = async (texto, cx, dito) => {
+  try { await navigator.clipboard.writeText(texto); avisa(dito); return true; } catch {
+    abre(cx, true); const r = document.createRange(); r.selectNodeContents(cx.querySelector('pre')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cx.scrollIntoView({ block: 'nearest' }); avisa('O navegador não deixou copiar. O texto está selecionado: use Copiar.'); return false; }
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.abre) { const cx = b.parentElement; abre(cx, !cx.classList.contains('aberto')); }
+  else if (d.volta) { delete E.cor[d.volta]; const v = VEICULOS.find(x => x.id === d.volta); $('cor-' + v.id).value = v.c[E.lang]; pintaV(v); guarda(); }
+  else if (d.copia) { const v = VEICULOS.find(x => x.id === d.copia); if (await copia(prompt(v, 'folha'), $('t-' + v.id), `Copiado: ${v.nome}, folha com 12 ângulos`)) { E.feito[v.id + '/folha'] = 1; pintaV(v); guarda(); } }
+  else if (d.a) { const v = VEICULOS.find(x => x.id === d.v), nome = d.a === 'detalhes' ? 'detalhes de perto' : ANGULOS.find(a => a.id === d.a).nome.toLowerCase(); E.aberto[v.id] = d.a; pintaV(v); if (await copia(prompt(v, d.a), $('a-' + v.id), `Copiado: ${v.nome}, ${nome}`)) { E.feito[v.id + '/' + d.a] = 1; pintaV(v); guarda(); } }
+  else if (b.id === 'limpa') { E.feito = {}; pinta(); guarda(); avisa('Marcas apagadas'); }
+});
+document.addEventListener('input', e => {
+  const t = e.target; if (t.name === 'lang') { E.lang = t.value; pinta(); guarda(); return; }
+  if (t.dataset.v) { const v = VEICULOS.find(x => x.id === t.dataset.v); if (t.value.trim() && t.value.trim() !== v.c[E.lang]) E.cor[v.id] = t.value; else delete E.cor[v.id]; pintaV(v); guarda(); }
+});
+document.addEventListener('focusout', e => { if (e.target.id?.startsWith('cor-')) { const v = VEICULOS.find(x => x.id === e.target.dataset.v); if (!e.target.value.trim()) e.target.value = v.c[E.lang]; } });
+
+const comeca = d => {
+  let s = null; try { s = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* sem memória */ }
+  for (const o of [s, d]) if (o && typeof o === 'object') E = { lang: o.lang === 'en' ? 'en' : 'pt', cor: { ...o.cor }, feito: { ...o.feito }, aberto: { ...o.aberto } };
+  for (const k in E.aberto) if (E.aberto[k] !== 'detalhes' && !ANGULOS.some(a => a.id === E.aberto[k])) delete E.aberto[k];
+  pinta();
+};
+const quente = window.claude?.hot; quente?.snapshot?.(() => E);
+quente?.ready ? quente.ready(comeca) : comeca(quente?.data);
+}
+</script>
+</body>
+</html>

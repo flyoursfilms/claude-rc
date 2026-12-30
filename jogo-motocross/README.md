@@ -1,6 +1,6 @@
 # Terra Solta Motocross
 
-Jogo de motocross 3D para navegador (computador e celular), feito em three.js, sem instalar nada. São 20 motos, 11 pistas, dia e noite, visão de dentro do capacete, rivais, som próprio para cada motor e quatro níveis de imagem.
+Jogo de motocross 3D para navegador (computador e celular), feito em three.js, sem instalar nada. São 23 motos, 4 quadriciclos, 11 pistas, dia e noite, visão de dentro do capacete, rivais, som próprio para cada motor e quatro níveis de imagem.
 
 ## Como abrir
 
@@ -76,8 +76,26 @@ As motos de rua entram modificadas para a terra: suspensão mais longa, roda dia
 | Yamaha MT-07 | Naked adaptada | 689 cc, 2 cil. | 73,4 | 67 | 180 kg | 26 cm |
 | Yamaha MT-09 | Naked adaptada | 890 cc, 3 cil. | 119 | 93 | 190 kg | 27 cm |
 | Honda Pop 110i | Urbana adaptada | 110 cc, 1 cil. | 8,4 | 9,3 | 90 kg | 17 cm |
+| Harley-Davidson Sportster 883 | Custom adaptada | 883 cc, 2 cil. | 50 | 72,9 | 256 kg | 23 cm |
+| Ducati Panigale V4 | Esportiva adaptada | 1103 cc, 4 cil. | 216 | 121 | 191 kg | 25 cm |
+| Yamaha NMAX 160 | Scooter adaptada | 155 cc, 1 cil. | 15,1 | 13,7 | 129 kg | 15 cm |
 
-**Em espera, para a próxima geração de imagens no Lovable:** Kawasaki Z900, Ducati Panigale V4, BMW S 1000 RR, Harley-Davidson Sportster 883, Yamaha NMAX 160. A lista fica em `EM_ESPERA`, em `src/motos.js`, e aparece no fim da fila de motos na garagem. Para liberar uma delas: gere a imagem de perfil, escreva a ficha e o `visual` em `MOTOS` e refaça `motos/cartela.webp`.
+A Panigale e a CB 1000R têm controle eletrônico de tração (`teto`, em `src/motos.js`), que desliga quando a ajuda está desligada.
+
+## Quadriciclos
+
+| Quadriciclo | Tração | Motor | cv | Nm | Peso |
+|---|---|---|---|---|---|
+| Honda FourTrax 420 | 4x4 | 420 cc, 1 cil. | 26,9 | 33,3 | 266 kg |
+| Polaris Scrambler XP 1000 S | 4x4 | 952 cc, 2 cil. | 90 | 97 (estimado) | 428 kg |
+| Can-Am Outlander X mr 1000R | 4x4 | 999 cc, 2 cil. | 102 | 93,5 | 474 kg |
+| Yamaha Banshee 350 | traseira | 347 cc, 2 cil. 2 tempos | 36 | 31 | 188 kg |
+
+O fabricante não informa o torque do Scrambler: o número é estimativa.
+
+A física deles (`src/quadri.js`) tem quatro rodas com contato próprio: o corpo pende para fora na curva, as rodas de dentro levantam e ele capota de lado se passar do limite. As trilhas mais estreitas que 2,6 m abrem para 2,6 m só quando o veículo escolhido é um quadriciclo, com recorde separado; para as motos continuam iguais.
+
+**Em espera, até chegar a folha de 12 ângulos de cada um:** Kawasaki Z900, BMW S 1000 RR, Yamaha YFZ450R, Yamaha Raptor 700R, Can-Am Renegade X xc 1000R, CFMOTO CForce 1000. A lista fica em `EM_ESPERA`, em `src/motos.js`, e aparece no fim da fila de motos na garagem. Para liberar uma delas: gere a folha de ângulos, escreva a ficha e o `visual` em `MOTOS` e refaça `motos/cartela.webp`.
 
 ## Imagem
 
@@ -132,5 +150,7 @@ O Lovable gerou 20 imagens de perfil, uma por moto, antes de acabarem os crédit
 ## Fontes das fichas
 
 Tornado: [Motonline](https://motonline.com.br/guia-de-motos/honda/xr-300l-tornado-flex), [La Moto](https://lamoto.com.ar/motos/honda-xr300l-tornado/). XRE e Lander: [Motonline](https://motonline.com.br/noticia/comparativo-honda-xre-300-e-yamaha-lander-250/). Ibex 450: [Motorcycle.com](https://www.motorcycle.com/specs/cfmoto/on-off-road/2026/ibex/450/detail.html). Africa Twin: [Honda](https://powersports.honda.com/motorcycle/adventure/africa-twin/2024/features), [Bennetts](https://www.bennetts.co.uk/bikesocial/reviews/bikes/honda/crf1100l-africa-twin-2024-review). R 1250 GS: [Ultimate Specs](https://www.ultimatespecs.com/motorcycles-specs/bmw/bmw-r-1250-gs-2023). Ténéré 700 e DesertX: [1000PS](https://www.1000ps.com/en-gb/comparison/241959/yamaha-tenere-700-2019-vs-ducati-desertx-2022). CRF 450R: [Honda](https://powersports.honda.com/motorcycle/motocross/crf450r/2025/crf450r). Himalayan: [ZigWheels](https://www.zigwheels.com/bike-comparison/royal-enfield-himalayan-vs-triumph-2027-tiger-1200). Tiger 900: [BikeJunction](https://bikes.tractorjunction.com/en/compare-bikes/triumph-tiger-900-2024-vs-royal-enfield-himalayan-450). CG e Bros: [Motonline](https://motonline.com.br/guia-de-motos/honda/cg-160-titan). Biz: [Garagem 360](https://garagem360.com.br/honda-biz-125-es-2025). Pop: [Motonline](https://motonline.com.br/guia-de-motos/honda/pop-110i-es). MT-03 e MT-07: [Yamaha](https://cdn2.yamaha-motor.eu/prod/product-assets/2022/MT320/Factsheets/2022-MT320_pt-PT.pdf), [Yamaha](https://cdn2.yamaha-motor.eu/prod/product-assets/2020/MT07/Factsheets/2020-MT07_pt-PT.pdf). CB 1000R: [SoyMotero](https://soymotero.net/motos/honda/cb1000r-2020/).
+
+Sportster 883: [webBikeWorld](https://www.webbikeworld.com/harley-davidson-iron-883/), [Harley-Davidson](https://www.h-dmediakit.com/assets/documents/my21-spec/7q2RV2pyM7a7bDmM/iron-883.pdf). Panigale V4: [Motofichas](https://www.motofichas.com/marcas/ducati/panigale-v4), [Motor Show](https://motorshow.com.br/ducati-panigale-v4-2025). NMAX 160: [Motoo](https://www.motoo.com.br/yamaha-nmax-160-2025-oficial-lancamento-preco-fotos/), [Moto Agora](https://www.motoragora.com.br/nmax-160-2025/). FourTrax 420: [Moto Agora](https://www.motoragora.com.br/honda-trx-420-fourtrax-2023/), [Garagem360](https://garagem360.com.br/honda-quadriciclo-trx-420-potencia-tracao-e-desempenho-para-qualquer-terreno/). Scrambler XP 1000 S: [Polaris](https://www.polaris.com/en-us/off-road/sportsman/2026/models/scrambler-xp-1000-s/scrambler-xp-1000-s-matte-cascades-green-specs/). Outlander X mr: [Can-Am](https://can-am.brp.com/off-road/gb/en/models/all-terrain-vehicles/outlander.html), [1000PS](https://www.1000ps.com/en-gb/model/8999/can-am-outlander-x-mr-1000r). Banshee 350: [Wikipedia](https://en.wikipedia.org/wiki/Yamaha_Banshee_350), [Off-Roading Pro](https://offroadingpro.com/yamaha-banshee-350/).
 
 Vieram de conhecimento geral, sem fonte conferida: KTM 450 SX-F, MT-09, entre-eixos de Tiger, Africa Twin e CB 1000R, e torque de R 1250 GS, CB 1000R e Africa Twin.

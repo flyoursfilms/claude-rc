@@ -44,10 +44,10 @@ export class Malha {
     const nu = this.seg(n, 6), nv = this.seg(m || (est.length - 1) * 4, est.length - 1); this.grade(nu, nv, f, { fu: true, auto: true }); const p = e => { const q = c(e); return [q[0], (q[1] + q[2]) / 2, q[6]]; }, anel = v => Array.from({ length: nu + 1 }, (_, i) => f(i / nu, v)), d = sg(est[est.length - 1][0] - est[0][0]) || 1; if (tampa[0]) this.leque(anel(0), p(0), [-d, 0, 0]); if (tampa[1]) this.leque(anel(1), p(1), [d, 0, 0]); return this;
   }
   /* chapa por pontos de controle: linhas de [x, y, z]. A superfície passa por todos eles. cu e cv = colunas e linhas que viram vinco; duro = facetas planas */
-  pele(g, { n = 4, m = 4, cu = [], cv = [], duro = false, osso = null } = {}) {
+  pele(g, { n = 4, m = 4, cu = [], cv = [], duro = false, meio = false, osso = null } = {}) {
     const L = g.length - 1, K = g[0].length - 1, faixas = (c, N) => { const q = duro ? Array.from({ length: N + 1 }, (_, i) => i) : [0, ...c, N]; return q.slice(1).map((b, i) => [q[i], b]); };
     for (const [j0, j1] of faixas(cv, L)) for (const [i0, i1] of faixas(cu, K)) {
-      const ex = (a, b) => a.map((v, c) => 2 * v - b[c]), col = (i, j) => { const r = g[j]; return i < i0 ? ex(r[i0], r[i0 + 1]) : i > i1 ? ex(r[i1], r[i1 - 1]) : r[i]; }, P = (i, j) => j < j0 ? ex(col(i, j0), col(i, j0 + 1)) : j > j1 ? ex(col(i, j1), col(i, j1 - 1)) : col(i, j);
+      const ex = (a, b) => a.map((v, c) => 2 * v - b[c]), col = (i, j) => { const r = g[j]; return i < i0 ? (meio ? [r[i0 + 1][0], r[i0 + 1][1], -r[i0 + 1][2]] : ex(r[i0], r[i0 + 1])) : i > i1 ? ex(r[i1], r[i1 - 1]) : r[i]; }, P = (i, j) => j < j0 ? ex(col(i, j0), col(i, j0 + 1)) : j > j1 ? ex(col(i, j1), col(i, j1 - 1)) : col(i, j);
       const f = (u, v) => { const a = i0 + u * (i1 - i0), b = j0 + v * (j1 - j0), i = Math.min(i1 - 1, a | 0), j = Math.min(j1 - 1, b | 0), s = a - i, t = b - j, l = k => { const A = P(i - 1, k), B = P(i, k), C = P(i + 1, k), D = P(i + 2, k); return B.map((_, c) => cr(A[c], B[c], C[c], D[c], s)); }, A = l(j - 1), B = l(j), C = l(j + 1), D = l(j + 2); return B.map((_, c) => cr(A[c], B[c], C[c], D[c], t)); };
       this.grade(this.seg((i1 - i0) * n, i1 - i0), this.seg((j1 - j0) * m, j1 - j0), f, { osso }); } return this;
   }

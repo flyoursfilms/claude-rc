@@ -1,6 +1,6 @@
 # Terra Solta Motocross
 
-Jogo de motocross 3D para navegador (computador e celular), feito em three.js, sem instalar nada. São 20 motos, 5 pistas, rivais, som próprio para cada motor e quatro níveis de imagem.
+Jogo de motocross 3D para navegador (computador e celular), feito em three.js, sem instalar nada. São 20 motos, 11 pistas, dia e noite, visão de dentro do capacete, rivais, som próprio para cada motor e quatro níveis de imagem.
 
 ## Como abrir
 
@@ -21,9 +21,31 @@ cd jogo-motocross && python3 -m http.server 8000
 | Câmera, olhar para trás, voltar à pista | C, V, R | botão da câmera | Y, LB, B |
 | Pausa e som | Esc e M | botão de pausa | Start |
 
-"Ajuda ligada" segura a empinada, alinha o pouso, acompanha a pista quando o guidão está solto e freia um pouco na entrada da curva. "Desligada" deixa quase tudo por conta do piloto.
+"Ajuda ligada" segura a empinada, alinha o pouso, acompanha a pista quando o guidão está solto e freia um pouco na entrada da curva. Na trilha estreita, um toque curto desloca a moto dentro do caminho e as motos fortes entregam menos potência. Na lama e na pedra molhada ela solta a mão: ali o controle é do piloto. "Desligada" deixa quase tudo por conta do piloto.
 
-Pistas: Barro Vermelho (fim de tarde), Arena Noturna (estádio), Dunas e Lagoas, Mata Atlântica (chuva) e Pedreira. Provas: corrida com 7 rivais (5 no nível Leve), relógio e treino livre.
+Provas: corrida com 7 rivais (5 no nível Leve, 4 nas trilhas), relógio e treino livre.
+
+## Pistas
+
+Todas têm a opção de noite em "Hora", com farol na moto, lanterna, luar e recorde separado. A Arena já é noturna.
+
+| Pista | Volta | O que tem |
+|---|---|---|
+| Barro Vermelho | 2 voltas | fim de tarde, terra batida e mesas generosas |
+| Arena Noturna | 4 voltas | supercross no estádio |
+| Dunas e Lagoas | 2 voltas | areia funda, coqueiros e um vau de 24 m |
+| Mata Atlântica | 2 voltas | chuva, lama e poças |
+| Pedreira | 2 voltas | rocha, pó e os maiores saltos |
+| Trilha do Pinhal | 1,5 km | floresta de pinheiros em volta toda, raízes, troncos e subida de 35% |
+| Encosta da Serra | 1,4 km | trilha de um palmo no morro: barranco de um lado, vale do outro |
+| Cachoeira da Laje | 1,4 km | queda de 14 m, duas travessias sobre pedra molhada |
+| Rio do Barro | 1,8 km | dois trechos dentro do rio, um deles com 130 m, e oito poças de lama |
+| Subida do Monte | 1,5 km | noventa metros de subida, rampa de 41% e descida de 47% |
+| Deserto do Pó | 2 voltas | reta longa, saltos e poeira que esconde quem vem atrás |
+
+**Pedra molhada:** até uns 20 km/h a moto passa; acima disso a traseira escapa. **Lama:** até uns 25 km/h passa e perde embalo; a 35 escapa; acima disso costuma jogar a moto para fora da trilha. Quem chega rápido demais recebe um aviso na tela.
+
+**Primeira pessoa (tecla C):** braços, luvas, guidão, manetes, cabos e painel que funciona. Cada moto tem o painel do seu tipo: cristal líquido, tela colorida, redondo ou de ponteiro.
 
 ## Motos
 
@@ -66,9 +88,12 @@ As motos de rua entram modificadas para a terra: suspensão mais longa, roda dia
 | Oclusão de ambiente | `imagem.js` | calculada na tela, com filtro que respeita as bordas |
 | Céu HDRI | `ceu/`, `ceu.js` | fotos de céu em alta faixa de luz, que iluminam e refletem na cena |
 | Sombra suave | `motor.js` | sol com duas cascatas e filtro |
-| Reflexo planar | `motor.js`, `efeitos.js`, `garagem.js` | lagoas, poças e piso da garagem |
+| Reflexo planar | `motor.js`, `efeitos.js`, `garagem.js` | lagoas, rio, poças e piso da garagem; no espelho as árvores usam a malha simples |
+| Água | `agua.js` | correnteza que segue o rio, queda que se solta da pedra, esteira e leque de água que cresce com a velocidade |
+| Faróis | `farol.js` | facho com sombra, brilho no molhado e luz no ar |
+| Cabine | `cabine.js`, `painel.js`, `luva.js` | mãos, guidão e painel da primeira pessoa |
 | Dispersão e luz volumétrica | `imagem.js` | névoa com direção do sol e feixes marchados pela sombra |
-| Partículas | `efeitos.js`, `palco.js` | poeira, torrões, respingos, chuva e marcas de pneu; o sulco também afunda o chão |
+| Partículas | `efeitos.js`, `palco.js` | poeira, torrões, respingos, lama, névoa da queda, chuva e marcas de pneu; o sulco também afunda o chão |
 | Desfoque de movimento | `imagem.js` | pela velocidade de cada ponto; as motos têm desfoque próprio |
 | Correção de cor | `imagem.js`, `visuais.js` | sombras, meios e altas ajustados por pista |
 
@@ -87,7 +112,7 @@ O jogo foi testado em navegador sem placa de vídeo, que confere imagem, regras,
 ## Créditos e licenças
 
 - [three.js](https://threejs.org) (MIT) e [ez-tree](https://github.com/dgreenheck/ez-tree) (MIT), licenças em `lib/`.
-- Céus e solos da [Poly Haven](https://polyhaven.com) (CC0): Autumn Field, Kloofendal 48d Partly Cloudy, Kloppenheim 06, Overcast Soil e Qwantani Moon Noon, nas versões "puresky".
+- Céus e solos da [Poly Haven](https://polyhaven.com) (CC0): Autumn Field, Kloofendal 48d Partly Cloudy, Kloppenheim 06, Overcast Soil, Qwantani Moon Noon, Sunflowers e Belfast Sunset, nas versões "puresky", mais Syferfontein 18d Clear.
 - Letra Barlow Condensed (OFL), licença em `fontes/`.
 - As marcas citadas pertencem aos seus donos. O jogo não é oficial nem tem ligação com os fabricantes, e não usa os logotipos deles. Os anunciantes das placas são inventados.
 

@@ -42,3 +42,7 @@ entrega-*/referencia-*.png
 
 # Quadros dos clipes de IA enviados pelo usuário
 **/video/clipes/
+
+# E-book (produto à venda): PDF, texto e montagem, não publicar
+entrega-ebook/
+*.pdf

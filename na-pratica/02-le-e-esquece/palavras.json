@@ -1,0 +1,890 @@
+[
+ {
+  "text": "Tu",
+  "start": 0.0,
+  "end": 0.22,
+  "seg": 0
+ },
+ {
+  "text": "lê",
+  "start": 0.22,
+  "end": 0.36,
+  "seg": 0
+ },
+ {
+  "text": "a",
+  "start": 0.36,
+  "end": 0.5,
+  "seg": 0
+ },
+ {
+  "text": "Bíblia",
+  "start": 0.5,
+  "end": 0.92,
+  "seg": 0
+ },
+ {
+  "text": "e",
+  "start": 0.92,
+  "end": 1.22,
+  "seg": 0
+ },
+ {
+  "text": "esquece.",
+  "start": 1.22,
+  "end": 1.88,
+  "seg": 0
+ },
+ {
+  "text": "Duvida?",
+  "start": 2.22,
+  "end": 2.74,
+  "seg": 1
+ },
+ {
+  "text": "Qual",
+  "start": 3.14,
+  "end": 3.36,
+  "seg": 2
+ },
+ {
+  "text": "foi",
+  "start": 3.36,
+  "end": 3.56,
+  "seg": 2
+ },
+ {
+  "text": "o",
+  "start": 3.56,
+  "end": 3.68,
+  "seg": 2
+ },
+ {
+  "text": "último",
+  "start": 3.68,
+  "end": 3.92,
+  "seg": 2
+ },
+ {
+  "text": "versículo",
+  "start": 3.92,
+  "end": 4.52,
+  "seg": 2
+ },
+ {
+  "text": "que",
+  "start": 4.52,
+  "end": 4.7,
+  "seg": 2
+ },
+ {
+  "text": "tu",
+  "start": 4.7,
+  "end": 4.86,
+  "seg": 2
+ },
+ {
+  "text": "leu?",
+  "start": 4.86,
+  "end": 5.08,
+  "seg": 2
+ },
+ {
+  "text": "Tiago",
+  "start": 5.86,
+  "end": 6.38,
+  "seg": 3
+ },
+ {
+  "text": "falou",
+  "start": 6.38,
+  "end": 6.64,
+  "seg": 3
+ },
+ {
+  "text": "disso.",
+  "start": 6.64,
+  "end": 7.1,
+  "seg": 3
+ },
+ {
+  "text": "Quem",
+  "start": 7.58,
+  "end": 7.68,
+  "seg": 4
+ },
+ {
+  "text": "ouve",
+  "start": 7.68,
+  "end": 7.92,
+  "seg": 4
+ },
+ {
+  "text": "a",
+  "start": 7.92,
+  "end": 8.02,
+  "seg": 4
+ },
+ {
+  "text": "palavra",
+  "start": 8.02,
+  "end": 8.38,
+  "seg": 4
+ },
+ {
+  "text": "e",
+  "start": 8.38,
+  "end": 8.6,
+  "seg": 4
+ },
+ {
+  "text": "não",
+  "start": 8.6,
+  "end": 8.64,
+  "seg": 4
+ },
+ {
+  "text": "pratica",
+  "start": 8.64,
+  "end": 9.26,
+  "seg": 4
+ },
+ {
+  "text": "é",
+  "start": 9.26,
+  "end": 9.42,
+  "seg": 4
+ },
+ {
+  "text": "como",
+  "start": 9.42,
+  "end": 9.62,
+  "seg": 4
+ },
+ {
+  "text": "quem",
+  "start": 9.62,
+  "end": 9.78,
+  "seg": 4
+ },
+ {
+  "text": "se",
+  "start": 9.78,
+  "end": 9.96,
+  "seg": 4
+ },
+ {
+  "text": "olha",
+  "start": 9.96,
+  "end": 10.14,
+  "seg": 4
+ },
+ {
+  "text": "no",
+  "start": 10.14,
+  "end": 10.28,
+  "seg": 4
+ },
+ {
+  "text": "espelho",
+  "start": 10.28,
+  "end": 10.82,
+  "seg": 4
+ },
+ {
+  "text": "e",
+  "start": 10.82,
+  "end": 11.14,
+  "seg": 4
+ },
+ {
+  "text": "vai",
+  "start": 11.14,
+  "end": 11.38,
+  "seg": 4
+ },
+ {
+  "text": "-se",
+  "start": 11.38,
+  "end": 11.66,
+  "seg": 4
+ },
+ {
+  "text": "e",
+  "start": 11.66,
+  "end": 11.96,
+  "seg": 4
+ },
+ {
+  "text": "logo",
+  "start": 11.96,
+  "end": 12.18,
+  "seg": 4
+ },
+ {
+  "text": "se",
+  "start": 12.18,
+  "end": 12.38,
+  "seg": 4
+ },
+ {
+  "text": "esquece",
+  "start": 12.38,
+  "end": 12.76,
+  "seg": 5
+ },
+ {
+  "text": "de",
+  "start": 12.76,
+  "end": 12.9,
+  "seg": 5
+ },
+ {
+  "text": "como",
+  "start": 12.9,
+  "end": 13.1,
+  "seg": 5
+ },
+ {
+  "text": "era.",
+  "start": 13.1,
+  "end": 13.36,
+  "seg": 5
+ },
+ {
+  "text": "Então",
+  "start": 13.78,
+  "end": 14.0,
+  "seg": 6
+ },
+ {
+  "text": "faz",
+  "start": 14.0,
+  "end": 14.18,
+  "seg": 6
+ },
+ {
+  "text": "assim.",
+  "start": 14.18,
+  "end": 14.54,
+  "seg": 6
+ },
+ {
+  "text": "Três",
+  "start": 14.86,
+  "end": 15.0,
+  "seg": 7
+ },
+ {
+  "text": "passos.",
+  "start": 15.0,
+  "end": 15.56,
+  "seg": 7
+ },
+ {
+  "text": "Primeiro.",
+  "start": 15.72,
+  "end": 16.16,
+  "seg": 8
+ },
+ {
+  "text": "Lê",
+  "start": 16.5,
+  "end": 16.64,
+  "seg": 9
+ },
+ {
+  "text": "menos.",
+  "start": 16.64,
+  "end": 17.0,
+  "seg": 9
+ },
+ {
+  "text": "Um",
+  "start": 17.38,
+  "end": 17.56,
+  "seg": 10
+ },
+ {
+  "text": "trecho",
+  "start": 17.56,
+  "end": 17.88,
+  "seg": 10
+ },
+ {
+  "text": "só,",
+  "start": 17.88,
+  "end": 18.18,
+  "seg": 10
+ },
+ {
+  "text": "duas",
+  "start": 18.32,
+  "end": 18.58,
+  "seg": 10
+ },
+ {
+  "text": "vezes",
+  "start": 18.58,
+  "end": 19.04,
+  "seg": 10
+ },
+ {
+  "text": "em",
+  "start": 19.04,
+  "end": 19.38,
+  "seg": 10
+ },
+ {
+  "text": "voz",
+  "start": 19.38,
+  "end": 19.54,
+  "seg": 10
+ },
+ {
+  "text": "alta.",
+  "start": 19.54,
+  "end": 19.9,
+  "seg": 10
+ },
+ {
+  "text": "Segundo.",
+  "start": 20.22,
+  "end": 20.64,
+  "seg": 11
+ },
+ {
+  "text": "Fecha",
+  "start": 21.0,
+  "end": 21.24,
+  "seg": 12
+ },
+ {
+  "text": "a",
+  "start": 21.24,
+  "end": 21.42,
+  "seg": 12
+ },
+ {
+  "text": "Bíblia",
+  "start": 21.42,
+  "end": 21.74,
+  "seg": 12
+ },
+ {
+  "text": "e",
+  "start": 21.74,
+  "end": 21.88,
+  "seg": 12
+ },
+ {
+  "text": "conta",
+  "start": 21.88,
+  "end": 22.26,
+  "seg": 12
+ },
+ {
+  "text": "com",
+  "start": 22.26,
+  "end": 22.42,
+  "seg": 12
+ },
+ {
+  "text": "as",
+  "start": 22.42,
+  "end": 22.6,
+  "seg": 12
+ },
+ {
+  "text": "tuas",
+  "start": 22.6,
+  "end": 22.88,
+  "seg": 12
+ },
+ {
+  "text": "palavras,",
+  "start": 22.88,
+  "end": 23.3,
+  "seg": 12
+ },
+ {
+  "text": "pra",
+  "start": 23.58,
+  "end": 23.76,
+  "seg": 12
+ },
+ {
+  "text": "tua",
+  "start": 23.76,
+  "end": 23.9,
+  "seg": 12
+ },
+ {
+  "text": "mãe,",
+  "start": 23.9,
+  "end": 24.26,
+  "seg": 12
+ },
+ {
+  "text": "pra",
+  "start": 24.48,
+  "end": 24.58,
+  "seg": 12
+ },
+ {
+  "text": "um",
+  "start": 24.58,
+  "end": 24.7,
+  "seg": 12
+ },
+ {
+  "text": "amigo,",
+  "start": 24.7,
+  "end": 25.12,
+  "seg": 12
+ },
+ {
+  "text": "num",
+  "start": 25.36,
+  "end": 25.48,
+  "seg": 12
+ },
+ {
+  "text": "áudio.",
+  "start": 25.48,
+  "end": 25.86,
+  "seg": 12
+ },
+ {
+  "text": "Travou?",
+  "start": 26.14,
+  "end": 26.5,
+  "seg": 13
+ },
+ {
+  "text": "Abre",
+  "start": 26.8,
+  "end": 27.18,
+  "seg": 14
+ },
+ {
+  "text": "e",
+  "start": 27.18,
+  "end": 27.44,
+  "seg": 14
+ },
+ {
+  "text": "lê",
+  "start": 27.44,
+  "end": 27.66,
+  "seg": 14
+ },
+ {
+  "text": "de",
+  "start": 27.66,
+  "end": 27.78,
+  "seg": 14
+ },
+ {
+  "text": "novo.",
+  "start": 27.78,
+  "end": 28.06,
+  "seg": 14
+ },
+ {
+  "text": "Terceiro.",
+  "start": 28.4,
+  "end": 28.92,
+  "seg": 15
+ },
+ {
+  "text": "Pratica",
+  "start": 28.92,
+  "end": 29.54,
+  "seg": 16
+ },
+ {
+  "text": "hoje.",
+  "start": 29.54,
+  "end": 30.0,
+  "seg": 16
+ },
+ {
+  "text": "Leu",
+  "start": 30.28,
+  "end": 30.5,
+  "seg": 17
+ },
+ {
+  "text": "sobre",
+  "start": 30.5,
+  "end": 30.68,
+  "seg": 17
+ },
+ {
+  "text": "perdão?",
+  "start": 30.68,
+  "end": 31.14,
+  "seg": 17
+ },
+ {
+  "text": "Manda",
+  "start": 31.42,
+  "end": 31.62,
+  "seg": 18
+ },
+ {
+  "text": "a",
+  "start": 31.62,
+  "end": 31.7,
+  "seg": 18
+ },
+ {
+  "text": "mensagem.",
+  "start": 31.7,
+  "end": 32.18,
+  "seg": 18
+ },
+ {
+  "text": "Leu",
+  "start": 32.38,
+  "end": 32.64,
+  "seg": 19
+ },
+ {
+  "text": "sobre",
+  "start": 32.64,
+  "end": 32.82,
+  "seg": 19
+ },
+ {
+  "text": "pão?",
+  "start": 32.82,
+  "end": 33.16,
+  "seg": 19
+ },
+ {
+  "text": "Reparte",
+  "start": 33.5,
+  "end": 34.06,
+  "seg": 20
+ },
+ {
+  "text": "o",
+  "start": 34.06,
+  "end": 34.52,
+  "seg": 20
+ },
+ {
+  "text": "que",
+  "start": 34.52,
+  "end": 34.68,
+  "seg": 20
+ },
+ {
+  "text": "tu",
+  "start": 34.68,
+  "end": 34.84,
+  "seg": 20
+ },
+ {
+  "text": "vive,",
+  "start": 34.84,
+  "end": 35.3,
+  "seg": 20
+ },
+ {
+  "text": "fica.",
+  "start": 35.58,
+  "end": 36.14,
+  "seg": 20
+ },
+ {
+  "text": "Tá",
+  "start": 36.68,
+  "end": 36.72,
+  "seg": 21
+ },
+ {
+  "text": "no",
+  "start": 36.72,
+  "end": 36.84,
+  "seg": 21
+ },
+ {
+  "text": "salmo",
+  "start": 36.84,
+  "end": 37.16,
+  "seg": 21
+ },
+ {
+  "text": "119.",
+  "start": 37.16,
+  "end": 38.1,
+  "seg": 21
+ },
+ {
+  "text": "Escondi",
+  "start": 38.58,
+  "end": 39.0,
+  "seg": 22
+ },
+ {
+  "text": "a",
+  "start": 39.0,
+  "end": 39.06,
+  "seg": 22
+ },
+ {
+  "text": "tua",
+  "start": 39.06,
+  "end": 39.36,
+  "seg": 22
+ },
+ {
+  "text": "palavra",
+  "start": 39.36,
+  "end": 39.96,
+  "seg": 22
+ },
+ {
+  "text": "no",
+  "start": 39.96,
+  "end": 40.18,
+  "seg": 22
+ },
+ {
+  "text": "meu",
+  "start": 40.18,
+  "end": 40.38,
+  "seg": 22
+ },
+ {
+  "text": "coração.",
+  "start": 40.38,
+  "end": 40.9,
+  "seg": 22
+ },
+ {
+  "text": "No",
+  "start": 41.48,
+  "end": 41.56,
+  "seg": 23
+ },
+ {
+  "text": "coração.",
+  "start": 41.56,
+  "end": 42.04,
+  "seg": 23
+ },
+ {
+  "text": "Não",
+  "start": 42.58,
+  "end": 42.84,
+  "seg": 24
+ },
+ {
+  "text": "no",
+  "start": 42.84,
+  "end": 42.96,
+  "seg": 24
+ },
+ {
+  "text": "marcador",
+  "start": 42.96,
+  "end": 43.4,
+  "seg": 24
+ },
+ {
+  "text": "de",
+  "start": 43.4,
+  "end": 43.56,
+  "seg": 24
+ },
+ {
+  "text": "página.",
+  "start": 43.56,
+  "end": 43.9,
+  "seg": 24
+ },
+ {
+  "text": "No",
+  "start": 44.26,
+  "end": 44.4,
+  "seg": 25
+ },
+ {
+  "text": "meu",
+  "start": 44.4,
+  "end": 44.54,
+  "seg": 25
+ },
+ {
+  "text": "guia",
+  "start": 44.54,
+  "end": 44.88,
+  "seg": 25
+ },
+ {
+  "text": "tem",
+  "start": 44.88,
+  "end": 45.02,
+  "seg": 25
+ },
+ {
+  "text": "um",
+  "start": 45.02,
+  "end": 45.12,
+  "seg": 25
+ },
+ {
+  "text": "exercício",
+  "start": 45.12,
+  "end": 45.66,
+  "seg": 25
+ },
+ {
+  "text": "pra",
+  "start": 45.66,
+  "end": 45.84,
+  "seg": 25
+ },
+ {
+  "text": "isso.",
+  "start": 45.84,
+  "end": 46.12,
+  "seg": 25
+ },
+ {
+  "text": "Um",
+  "start": 46.36,
+  "end": 46.5,
+  "seg": 26
+ },
+ {
+  "text": "versículo",
+  "start": 46.5,
+  "end": 46.96,
+  "seg": 26
+ },
+ {
+  "text": "só,",
+  "start": 46.96,
+  "end": 47.3,
+  "seg": 26
+ },
+ {
+  "text": "o",
+  "start": 47.52,
+  "end": 47.62,
+  "seg": 26
+ },
+ {
+  "text": "dia",
+  "start": 47.62,
+  "end": 47.9,
+  "seg": 26
+ },
+ {
+  "text": "inteiro.",
+  "start": 47.9,
+  "end": 48.24,
+  "seg": 26
+ },
+ {
+  "text": "O",
+  "start": 48.62,
+  "end": 48.7,
+  "seg": 27
+ },
+ {
+  "text": "link",
+  "start": 48.7,
+  "end": 48.84,
+  "seg": 27
+ },
+ {
+  "text": "tá",
+  "start": 48.84,
+  "end": 49.02,
+  "seg": 27
+ },
+ {
+  "text": "na",
+  "start": 49.02,
+  "end": 49.12,
+  "seg": 27
+ },
+ {
+  "text": "bio.",
+  "start": 49.12,
+  "end": 49.34,
+  "seg": 27
+ },
+ {
+  "text": "Salva",
+  "start": 49.62,
+  "end": 49.94,
+  "seg": 28
+ },
+ {
+  "text": "esse",
+  "start": 49.94,
+  "end": 50.06,
+  "seg": 28
+ },
+ {
+  "text": "vídeo.",
+  "start": 50.06,
+  "end": 50.4,
+  "seg": 28
+ },
+ {
+  "text": "E",
+  "start": 50.7,
+  "end": 50.78,
+  "seg": 29
+ },
+ {
+  "text": "me",
+  "start": 50.78,
+  "end": 50.9,
+  "seg": 29
+ },
+ {
+  "text": "diz,",
+  "start": 50.9,
+  "end": 51.14,
+  "seg": 29
+ },
+ {
+  "text": "qual",
+  "start": 51.48,
+  "end": 51.62,
+  "seg": 29
+ },
+ {
+  "text": "versículo",
+  "start": 51.62,
+  "end": 52.24,
+  "seg": 29
+ },
+ {
+  "text": "tu",
+  "start": 52.24,
+  "end": 52.44,
+  "seg": 29
+ },
+ {
+  "text": "nunca",
+  "start": 52.44,
+  "end": 52.8,
+  "seg": 29
+ },
+ {
+  "text": "esqueceu?",
+  "start": 52.8,
+  "end": 53.32,
+  "seg": 29
+ }
+]

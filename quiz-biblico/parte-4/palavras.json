@@ -1,0 +1,762 @@
+[
+ {
+  "text": "Prova",
+  "start": 0.0,
+  "end": 0.34
+ },
+ {
+  "text": "da",
+  "start": 0.34,
+  "end": 0.46
+ },
+ {
+  "text": "Bíblia,",
+  "start": 0.46,
+  "end": 0.92
+ },
+ {
+  "text": "parte",
+  "start": 1.18,
+  "end": 1.36
+ },
+ {
+  "text": "quatro.",
+  "start": 1.36,
+  "end": 1.88
+ },
+ {
+  "text": "A",
+  "start": 2.32,
+  "end": 2.52
+ },
+ {
+  "text": "última",
+  "start": 2.52,
+  "end": 2.96
+ },
+ {
+  "text": "derruba",
+  "start": 2.96,
+  "end": 3.52
+ },
+ {
+  "text": "até",
+  "start": 3.52,
+  "end": 3.88
+ },
+ {
+  "text": "quem",
+  "start": 3.88,
+  "end": 4.08
+ },
+ {
+  "text": "monta",
+  "start": 4.08,
+  "end": 4.36
+ },
+ {
+  "text": "presépio.",
+  "start": 4.36,
+  "end": 5.04
+ },
+ {
+  "text": "Valendo.",
+  "start": 5.2,
+  "end": 5.78
+ },
+ {
+  "text": "Nível",
+  "start": 6.08,
+  "end": 6.4
+ },
+ {
+  "text": "fácil.",
+  "start": 6.4,
+  "end": 6.98
+ },
+ {
+  "text": "Primeira:",
+  "start": 7.4,
+  "end": 7.84
+ },
+ {
+  "text": "quem",
+  "start": 8.26,
+  "end": 8.42
+ },
+ {
+  "text": "foi",
+  "start": 8.42,
+  "end": 8.7
+ },
+ {
+  "text": "a",
+  "start": 8.7,
+  "end": 8.82
+ },
+ {
+  "text": "primeira",
+  "start": 8.82,
+  "end": 9.16
+ },
+ {
+  "text": "mulher?",
+  "start": 9.16,
+  "end": 9.54
+ },
+ {
+  "text": "Eva.",
+  "start": 10.08,
+  "end": 10.4
+ },
+ {
+  "text": "Segunda:",
+  "start": 10.94,
+  "end": 11.36
+ },
+ {
+  "text": "quem",
+  "start": 11.9,
+  "end": 11.98
+ },
+ {
+  "text": "olhou",
+  "start": 11.98,
+  "end": 12.26
+ },
+ {
+  "text": "pra",
+  "start": 12.26,
+  "end": 12.44
+ },
+ {
+  "text": "trás",
+  "start": 12.44,
+  "end": 12.84
+ },
+ {
+  "text": "e",
+  "start": 12.84,
+  "end": 13.16
+ },
+ {
+  "text": "virou",
+  "start": 13.16,
+  "end": 13.38
+ },
+ {
+  "text": "estátua",
+  "start": 13.38,
+  "end": 13.9
+ },
+ {
+  "text": "de",
+  "start": 13.9,
+  "end": 14.04
+ },
+ {
+  "text": "sal?",
+  "start": 14.04,
+  "end": 14.3
+ },
+ {
+  "text": "A",
+  "start": 14.78,
+  "end": 14.86
+ },
+ {
+  "text": "mulher",
+  "start": 14.86,
+  "end": 15.1
+ },
+ {
+  "text": "de",
+  "start": 15.1,
+  "end": 15.32
+ },
+ {
+  "text": "Ló.",
+  "start": 15.32,
+  "end": 15.5
+ },
+ {
+  "text": "Terceira:",
+  "start": 15.98,
+  "end": 16.5
+ },
+ {
+  "text": "que",
+  "start": 16.92,
+  "end": 17.04
+ },
+ {
+  "text": "anjo",
+  "start": 17.04,
+  "end": 17.4
+ },
+ {
+  "text": "falou",
+  "start": 17.4,
+  "end": 17.72
+ },
+ {
+  "text": "com",
+  "start": 17.72,
+  "end": 17.92
+ },
+ {
+  "text": "Maria?",
+  "start": 17.92,
+  "end": 18.18
+ },
+ {
+  "text": "Gabriel.",
+  "start": 18.78,
+  "end": 19.04
+ },
+ {
+  "text": "Nível",
+  "start": 19.76,
+  "end": 20.06
+ },
+ {
+  "text": "intermediário.",
+  "start": 20.06,
+  "end": 21.04
+ },
+ {
+  "text": "Quarta:",
+  "start": 21.46,
+  "end": 21.76
+ },
+ {
+  "text": "que",
+  "start": 22.28,
+  "end": 22.38
+ },
+ {
+  "text": "rainha",
+  "start": 22.38,
+  "end": 22.92
+ },
+ {
+  "text": "arriscou",
+  "start": 22.92,
+  "end": 23.44
+ },
+ {
+  "text": "a",
+  "start": 23.44,
+  "end": 23.56
+ },
+ {
+  "text": "vida",
+  "start": 23.56,
+  "end": 23.88
+ },
+ {
+  "text": "pra",
+  "start": 23.88,
+  "end": 24.1
+ },
+ {
+  "text": "salvar",
+  "start": 24.1,
+  "end": 24.42
+ },
+ {
+  "text": "o",
+  "start": 24.42,
+  "end": 24.62
+ },
+ {
+  "text": "povo?",
+  "start": 24.62,
+  "end": 24.84
+ },
+ {
+  "text": "Ester.",
+  "start": 25.38,
+  "end": 25.74
+ },
+ {
+  "text": "Quinta:",
+  "start": 26.3,
+  "end": 26.6
+ },
+ {
+  "text": "quem",
+  "start": 27.14,
+  "end": 27.24
+ },
+ {
+  "text": "escondeu",
+  "start": 27.24,
+  "end": 27.82
+ },
+ {
+  "text": "os",
+  "start": 27.82,
+  "end": 27.92
+ },
+ {
+  "text": "espias",
+  "start": 27.92,
+  "end": 28.36
+ },
+ {
+  "text": "em",
+  "start": 28.36,
+  "end": 28.56
+ },
+ {
+  "text": "Jericó?",
+  "start": 28.56,
+  "end": 29.04
+ },
+ {
+  "text": "Raabe.",
+  "start": 29.04,
+  "end": 30.06
+ },
+ {
+  "text": "Sexta:",
+  "start": 30.34,
+  "end": 30.94
+ },
+ {
+  "text": "quantos",
+  "start": 31.26,
+  "end": 31.64
+ },
+ {
+  "text": "irmãos",
+  "start": 31.64,
+  "end": 32.06
+ },
+ {
+  "text": "José",
+  "start": 32.06,
+  "end": 32.4
+ },
+ {
+  "text": "tinha?",
+  "start": 32.4,
+  "end": 32.82
+ },
+ {
+  "text": "Onze.",
+  "start": 33.26,
+  "end": 33.66
+ },
+ {
+  "text": "Como",
+  "start": 34.0,
+  "end": 34.22
+ },
+ {
+  "text": "tu",
+  "start": 34.22,
+  "end": 34.36
+ },
+ {
+  "text": "tá",
+  "start": 34.36,
+  "end": 34.52
+ },
+ {
+  "text": "indo?",
+  "start": 34.52,
+  "end": 34.78
+ },
+ {
+  "text": "Comenta",
+  "start": 35.12,
+  "end": 35.44
+ },
+ {
+  "text": "aí.",
+  "start": 35.44,
+  "end": 35.66
+ },
+ {
+  "text": "Sétima:",
+  "start": 36.16,
+  "end": 36.52
+ },
+ {
+  "text": "quem",
+  "start": 36.94,
+  "end": 37.0
+ },
+ {
+  "text": "ajudou",
+  "start": 37.0,
+  "end": 37.52
+ },
+ {
+  "text": "a",
+  "start": 37.52,
+  "end": 37.66
+ },
+ {
+  "text": "carregar",
+  "start": 37.66,
+  "end": 38.02
+ },
+ {
+  "text": "a",
+  "start": 38.02,
+  "end": 38.2
+ },
+ {
+  "text": "cruz",
+  "start": 38.2,
+  "end": 38.54
+ },
+ {
+  "text": "de",
+  "start": 38.54,
+  "end": 38.64
+ },
+ {
+  "text": "Jesus?",
+  "start": 38.64,
+  "end": 38.96
+ },
+ {
+  "text": "Simão.",
+  "start": 39.48,
+  "end": 39.9
+ },
+ {
+  "text": "Nível",
+  "start": 40.32,
+  "end": 40.68
+ },
+ {
+  "text": "difícil.",
+  "start": 40.68,
+  "end": 41.32
+ },
+ {
+  "text": "Oitava:",
+  "start": 41.68,
+  "end": 42.16
+ },
+ {
+  "text": "quem",
+  "start": 42.6,
+  "end": 42.7
+ },
+ {
+  "text": "dormiu",
+  "start": 42.7,
+  "end": 43.12
+ },
+ {
+  "text": "na",
+  "start": 43.12,
+  "end": 43.26
+ },
+ {
+  "text": "pregação",
+  "start": 43.26,
+  "end": 43.9
+ },
+ {
+  "text": "e",
+  "start": 43.9,
+  "end": 44.1
+ },
+ {
+  "text": "caiu",
+  "start": 44.1,
+  "end": 44.46
+ },
+ {
+  "text": "da",
+  "start": 44.46,
+  "end": 44.58
+ },
+ {
+  "text": "janela?",
+  "start": 44.58,
+  "end": 45.02
+ },
+ {
+  "text": "Êutico.",
+  "start": 45.42,
+  "end": 45.9
+ },
+ {
+  "text": "Nona:",
+  "start": 46.4,
+  "end": 46.64
+ },
+ {
+  "text": "que",
+  "start": 47.06,
+  "end": 47.16
+ },
+ {
+  "text": "profeta",
+  "start": 47.16,
+  "end": 47.72
+ },
+ {
+  "text": "fez",
+  "start": 47.72,
+  "end": 47.96
+ },
+ {
+  "text": "um",
+  "start": 47.96,
+  "end": 48.14
+ },
+ {
+  "text": "machado",
+  "start": 48.14,
+  "end": 48.58
+ },
+ {
+  "text": "flutuar?",
+  "start": 48.58,
+  "end": 49.1
+ },
+ {
+  "text": "Eliseu.",
+  "start": 49.56,
+  "end": 50.12
+ },
+ {
+  "text": "A",
+  "start": 50.44,
+  "end": 50.6
+ },
+ {
+  "text": "última",
+  "start": 50.6,
+  "end": 50.98
+ },
+ {
+  "text": "derruba",
+  "start": 50.98,
+  "end": 51.42
+ },
+ {
+  "text": "muita",
+  "start": 51.42,
+  "end": 51.86
+ },
+ {
+  "text": "gente:",
+  "start": 51.86,
+  "end": 52.28
+ },
+ {
+  "text": "quantos",
+  "start": 52.78,
+  "end": 53.22
+ },
+ {
+  "text": "magos",
+  "start": 53.22,
+  "end": 53.66
+ },
+ {
+  "text": "visitaram",
+  "start": 53.66,
+  "end": 54.3
+ },
+ {
+  "text": "Jesus?",
+  "start": 54.3,
+  "end": 54.6
+ },
+ {
+  "text": "A",
+  "start": 55.12,
+  "end": 55.32
+ },
+ {
+  "text": "Bíblia",
+  "start": 55.32,
+  "end": 55.58
+ },
+ {
+  "text": "não",
+  "start": 55.58,
+  "end": 55.72
+ },
+ {
+  "text": "diz.",
+  "start": 55.72,
+  "end": 55.96
+ },
+ {
+  "text": "Três",
+  "start": 56.34,
+  "end": 56.76
+ },
+ {
+  "text": "eram",
+  "start": 56.76,
+  "end": 57.02
+ },
+ {
+  "text": "os",
+  "start": 57.02,
+  "end": 57.16
+ },
+ {
+  "text": "presentes.",
+  "start": 57.16,
+  "end": 57.76
+ },
+ {
+  "text": "Quantas",
+  "start": 57.76,
+  "end": 58.38
+ },
+ {
+  "text": "tu",
+  "start": 58.38,
+  "end": 58.5
+ },
+ {
+  "text": "acertou?",
+  "start": 58.5,
+  "end": 58.94
+ },
+ {
+  "text": "Manda",
+  "start": 59.28,
+  "end": 59.56
+ },
+ {
+  "text": "pra",
+  "start": 59.56,
+  "end": 59.72
+ },
+ {
+  "text": "quem",
+  "start": 59.72,
+  "end": 59.9
+ },
+ {
+  "text": "já",
+  "start": 59.9,
+  "end": 60.0
+ },
+ {
+  "text": "dormiu",
+  "start": 60.0,
+  "end": 60.34
+ },
+ {
+  "text": "no",
+  "start": 60.34,
+  "end": 60.42
+ },
+ {
+  "text": "culto.",
+  "start": 60.42,
+  "end": 61.08
+ },
+ {
+  "text": "E",
+  "start": 61.08,
+  "end": 61.28
+ },
+ {
+  "text": "se",
+  "start": 61.28,
+  "end": 61.38
+ },
+ {
+  "text": "quer",
+  "start": 61.38,
+  "end": 61.58
+ },
+ {
+  "text": "viver",
+  "start": 61.58,
+  "end": 61.82
+ },
+ {
+  "text": "o",
+  "start": 61.82,
+  "end": 61.98
+ },
+ {
+  "text": "que",
+  "start": 61.98,
+  "end": 62.1
+ },
+ {
+  "text": "lê,",
+  "start": 62.1,
+  "end": 62.38
+ },
+ {
+  "text": "tem",
+  "start": 62.56,
+  "end": 62.7
+ },
+ {
+  "text": "um",
+  "start": 62.7,
+  "end": 62.84
+ },
+ {
+  "text": "guia",
+  "start": 62.84,
+  "end": 63.08
+ },
+ {
+  "text": "na",
+  "start": 63.08,
+  "end": 63.16
+ },
+ {
+  "text": "bio.",
+  "start": 63.16,
+  "end": 63.4
+ },
+ {
+  "text": "Vai",
+  "start": 63.68,
+  "end": 63.88
+ },
+ {
+  "text": "lá",
+  "start": 63.88,
+  "end": 64.06
+ },
+ {
+  "text": "se",
+  "start": 64.06,
+  "end": 64.22
+ },
+ {
+  "text": "fizer",
+  "start": 64.22,
+  "end": 64.48
+ },
+ {
+  "text": "sentido",
+  "start": 64.48,
+  "end": 64.78
+ },
+ {
+  "text": "pra",
+  "start": 64.78,
+  "end": 65.02
+ },
+ {
+  "text": "ti.",
+  "start": 65.02,
+  "end": 65.24
+ }
+]

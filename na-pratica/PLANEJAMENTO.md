@@ -1,0 +1,23 @@
+# Foco da página: dois formatos
+
+1. **Mesa em 3D** (nome proposto: "Fé na Mesa", aguardando aprovação; o episódio 1 saiu como "Na Prática").
+2. **Prova da Bíblia** (quiz em níveis, `quiz-biblico/`).
+
+## Fórmula da mesa
+Gancho que incomoda → o versículo no pergaminho → três passos, cada um com um objeto → o guia → os três passos na tela para salvar + uma pergunta. De 60 a 70 s.
+Assinatura: mesa de madeira vista de cima, jogo americano oliva, vela, fichas 1-2-3. Muda só o objeto principal.
+
+## O guia (e-book) na mesa (proposta)
+O livro, com a capa original, fica fechado no canto da mesa desde o começo. Depois do passo 3 ele vem para o centro, abre e mostra o exercício real daquele tema. A pessoa leva uma amostra e sabe o que vai encontrar. Sem preço, sem urgência, sem promessa.
+
+## Episódios
+| Nº | Tema | Objeto na mesa | Base | O guia traz |
+|---|---|---|---|---|
+| 1 | O jejum (pronto) | prato que quebra | Is 58, Mt 6:16-18 | cap. 4, Jejum Espiritual |
+| 2 | Você lê e esquece. Faz assim | espelho e Bíblia | Tg 1:23-24, Sl 119:11 | cap. 2, Meditação Bíblica |
+| 3 | Como orar quando faltam palavras | cadeira vazia | Mt 6:6-13 | cap. 1, Oração de Entrega |
+| 4 | Como vencer a tentação | pão e pedras | Mt 4:1-11 | cap. 4, Diário de Batalha |
+| 5 | Como fazer um devocional | café e relógio | Mc 1:35, Sl 1:2 | plano, semana 2 |
+| 6 | Pensamento ruim que não sai | água suja e água limpa | Rm 12:2 | cap. 2, Limpeza da Mente |
+| 7 | Como vestir a armadura de Deus | as peças, uma a uma | Ef 6:10-18 | cap. 6, Oração de Revestimento |
+| 8 | Como perdoar quem não pediu perdão | conta rasgada | Mt 18:21-35 | cap. 5, Lista de Frutos (paz, mansidão) |

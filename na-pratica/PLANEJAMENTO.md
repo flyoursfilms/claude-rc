@@ -28,3 +28,4 @@ Para renderizar em outro ambiente: `capa-guia.jpg` (página 1 do e-book), `audio
 
 ## Especial de 1º de janeiro: "O ano muda. E você?" (`especial-2027/`)
 Filho pródigo (Lc 15:17-20, ACF): a data não mudou a vida dele, a decisão mudou. Ideia de imagem: a folha de 2026 cai, a de 2027 aparece e a mesa continua igual, até a pessoa decidir levantar. Guia: plano de 4 semanas. Narração gravada (53 s).
+Vídeo pronto em `especial-2027/video/`. Peças novas em `src/pecas.js`, para reaproveitar: calendário com folhas que se soltam (`calendario`), bonecos de madeira (`gente`: tu, amiga, filho, pai), vale com estrada e casa, cama, relógio, balança, porco, moedas, lista de promessas, confete e "2027" em 3D. No espelho: chapéu de festa e cara de sono. O guia abre no Plano de Continuidade (4 semanas). Música: 03-tempestade, a partir de 6 s.

@@ -28,6 +28,15 @@ cd jogo-motocross && python3 -m http.server 8000
 
 Provas: corrida com 7 rivais (5 no nível Leve, 4 nas trilhas), relógio e treino livre.
 
+## Carreira, loja e manobras
+
+- **Manobras** (`src/truques.js`, poses em `src/poses.js`): no ar o botão Impulso vira **Manobra** e o Empinar vira **Radical**; a direção escolhe qual. No teclado, Espaço e F com as setas, ou 1 a 9 e 0. Só vale se fechar antes do pouso e sem cair. Juntar manobras no mesmo salto multiplica, repetir vale menos. Os valores em pontos são escolha deste jogo.
+- **Pontuação final da prova**: pontos do lugar (1º 1.000, 2º 800, 3º 600, resto 0) mais as manobras.
+- **Ranking** (`src/carreira.js`): com rivais médios, +25, +22 e +20 para o pódio; do 4º em diante não pontua e perde de 4 a 12. Fáceis valem metade, difíceis valem mais.
+- **Fases**: seis, abertas por estrelas (até três por pista), com motos divididas por potência. Cada moto tem preço em moedas do próprio jogo. Não há pagamento real.
+- **Loja e cofre** (`src/oficina.js`, `src/itens.js`): 74 peças entre capacetes, óculos, roupas, luvas, botas, objetos, pintura, aros e bancos. Só aparência. A pintura do veículo fica em `src/pinta.js`.
+- O progresso fica salvo no navegador do aparelho.
+
 ## Pistas
 
 Todas têm a opção de noite em "Hora", com farol na moto, lanterna, luar e recorde separado. A Arena já é noturna.

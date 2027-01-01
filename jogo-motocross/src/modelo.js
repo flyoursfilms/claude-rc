@@ -2,19 +2,25 @@
 import * as T from '../lib/three.js';
 import { montarMoto, pintura } from './moto3d.js';
 import { montarQuadri } from './quad3d.js';
-import { montarPiloto, esqueleto, REPOUSO, OP } from './piloto3d.js';
+import { montarPiloto, chaveTraje, esqueleto, REPOUSO, OP } from './piloto3d.js';
+import { POSES } from './poses.js';
+import { chaveDe } from './pinta.js';
 import { materialMoto, gravaOsso } from './material3d.js';
 import { limitar, mistura, passoSuave, suave, TAU } from './util.js';
 
 export const DETALHES = [1, .5, .24]; // nível de cada malha: perto, médio, longe
 const cache = new Map(), folhas = new Map(), Y = new T.Vector3(0, 1, 0), Xe = new T.Vector3(1, 0, 0), Ze = new T.Vector3(0, 0, 1);
-export function geoMoto(r, l) { const k = r.id + l; if (!cache.has(k)) cache.set(k, (r.quadri ? montarQuadri : montarMoto)(r, DETALHES[l])); return cache.get(k); }
+export function geoMoto(r, l) { const k = chaveDe(r) + '/' + l; if (!cache.has(k)) cache.set(k, (r.quadri ? montarQuadri : montarMoto)(r, DETALHES[l])); return cache.get(k); }
 /* junta os níveis de detalhe num buffer só: a tela, a sombra e o reflexo desenham cada um a sua faixa */
 function juntar(nome, gs) {
   const chave = 'junto:' + nome; if (cache.has(chave)) return cache.get(chave); const g = new T.BufferGeometry(), N = gs.reduce((a, x) => a + x.attributes.position.count, 0), I = new Uint32Array(gs.reduce((a, x) => a + x.index.count, 0)); for (const n in gs[0].attributes) { const k = gs[0].attributes[n].itemSize, a = new Float32Array(N * k); let o = 0; for (const x of gs) { a.set(x.attributes[n].array, o); o += x.attributes[n].array.length; } g.setAttribute(n, new T.BufferAttribute(a, k)); }
   let o = 0, b = 0; const faixas = []; for (const x of gs) { const ix = x.index.array; for (let j = 0; j < ix.length; j++) I[o + j] = ix[j] + b; faixas.push([o, ix.length]); o += ix.length; b += x.attributes.position.count; } g.setIndex(new T.BufferAttribute(I, 1)); g.userData.faixas = faixas; cache.set(chave, g); return g;
 }
-export function folhaMoto(r, W = 1024) { const k = r.id; let f = folhas.get(k); if (!f || f.W < W) { f?.t.dispose(); folhas.set(k, f = { t: pintura(r, W), W }); } return f.t; }
+/* guarda só os últimos feitios de roupa: cada um é uma malha grande */
+function limpaTrajes(atual) { const L = [...cache.keys()].filter(k => k.startsWith('junto:piloto') && k.includes('-') && k !== 'junto:' + atual); while (L.length > 5) { const k = L.shift(); cache.get(k).dispose(); cache.delete(k); } }
+/* pinturas experimentadas na loja: ficam só as últimas */
+function limpaVeiculos(atual) { const vistas = [...new Set([...folhas.keys()].filter(k => k.includes(':')))].filter(k => k !== atual); while (vistas.length > 4) { const k = vistas.shift(); folhas.get(k).t.dispose(); folhas.delete(k); for (const c of [...cache.keys()]) if (c.startsWith(k + '/') || c.startsWith('junto:' + k + '/')) { (cache.get(c).geo ?? cache.get(c)).dispose?.(); cache.delete(c); } } }
+export function folhaMoto(r, W = 1024) { const k = chaveDe(r); let f = folhas.get(k); if (!f || f.W < W) { f?.t.dispose(); folhas.set(k, f = { t: pintura(r, W), W }); } return f.t; }
 
 export const UNIFORMES = [ // cores do piloto: camisa, detalhe, calça, luva, bota, preto, capacete, lente
   [0xd31f1f, 0xf4f1e8, 0x17181c, 0xe6e2d8, 0xe9e7e0, 0x121316, 0xf1efe8, 0xd9702a], [0x1546b5, 0xf5c518, 0x101a38, 0x15171c, 0x18191d, 0x111215, 0x1546b5, 0x3d7bd8], [0xf0ede4, 0x1d9a5b, 0x2a2d33, 0x1d9a5b, 0xe8e6df, 0x121316, 0x1b1d21, 0x35b37a], [0xf47b14, 0x15161a, 0x15161a, 0xf47b14, 0x1b1c20, 0x111215, 0xf47b14, 0xd8dde2], [0x1b1c21, 0xe03a7a, 0x26282e, 0xe03a7a, 0xe9e7e0, 0x101114, 0x1b1c21, 0xc43fb0], [0xf2c617, 0x14161b, 0x14161b, 0xf2c617, 0x1a1b1f, 0x101114, 0xf2c617, 0x26303c], [0x17a2b8, 0xf1efe8, 0xf1efe8, 0x17181c, 0x18191d, 0x121316, 0xf1efe8, 0x2f86c9], [0x7a1fa2, 0xf0ede4, 0x1b1c21, 0x17181c, 0xe9e7e0, 0x121316, 0x7a1fa2, 0xe0a63a], [0x3b4149, 0xe8551c, 0x3b4149, 0xe8551c, 0x1a1b1f, 0x101114, 0x3b4149, 0xe8551c], [0xb61d2b, 0x14161b, 0xb9bdc1, 0x14161b, 0x14161b, 0x101114, 0xb9bdc1, 0x20242a],
@@ -27,8 +33,15 @@ export class Modelo {
     this.moto = [malha(this.mm, this.esf)]; this.pil = [malha(this.mp, this.esfP)]; this.pil[0].geometry = juntar('piloto' + lods, lods.map(l => montarPiloto(DETALHES[l]).geo));
     this.C = new T.Matrix4(); this.Fr = new T.Matrix4(); this.antes = new T.Matrix4(); this.ossos = [...Array(24)].map(() => new T.Matrix4()); this.giroD = this.giroT = this.corre = 0; this.e = { sobe: 0, px: 0, q: 0, vq: 0, dir: 0, rol: 0, perna: 0, lado: 1, olha: 0, guia: 0, pivo: 0, para: 0, vyA: 0, cab: 0, pf: 0 }; this.sujo = 0; this.lod = 0; this.trocar(ficha); this.vestir(uniforme, numero); this.par = { agora: new T.Matrix4(), antes: new T.Matrix4() };
   }
-  trocar(ficha) { this.ficha = ficha; const g = this.lods.map(l => geoMoto(ficha, l)); this.moto[0].geometry = juntar(ficha.id + this.lods, g.map(x => x.geo)); this.g = g[0]; this.md = g[0].m; this.mm.u.uFolha.value = folhaMoto(ficha, this.jogador ? 2048 : 1024); this.inv = montarPiloto(DETALHES[this.lods[0]]).inv; this.esf.radius = this.esfP.radius = ficha.quadri ? 2.1 : 1.7; if (ficha.quadri) { this.ossosQ ??= [...Array(12)].map(() => new T.Matrix4()); this.giros = [0, 0, 0, 0]; } this.passoCorrente = 48 / (TAU * 2); return this; }
-  vestir(u, numero) { const c = UNIFORMES[u % UNIFORMES.length]; c.forEach((h, i) => this.mp.u.uCores.value[i].set(h)); const d = String(numero).split('').map(Number), n = d.length === 1 ? [-1, d[0], -1] : d.length === 2 ? [d[0], d[1], -1] : d; for (const k of [this.mm, this.mp]) k.u.uNum.value.set(...n); const cl = new T.Color(c[0]), l = cl.r * .3 + cl.g * .6 + cl.b * .1; this.mp.u.uCorNum.value.set(l > .22 ? 0x101114 : 0xf4f2ea); const placa = this.ficha.visual.cor.placa ?? 0xf4f3ee; this.mm.u.uCorNum.value.set(new T.Color(placa).g > .3 ? 0x101114 : 0xf4f2ea); this.numero = numero; }
+  trocar(ficha) { this.ficha = ficha; const g = this.lods.map(l => geoMoto(ficha, l)); this.moto[0].geometry = juntar(chaveDe(ficha) + '/' + this.lods, g.map(x => x.geo)); this.g = g[0]; this.md = g[0].m; this.mm.u.uFolha.value = folhaMoto(ficha, this.jogador ? 2048 : 1024); this.inv = montarPiloto(DETALHES[this.lods[0]]).inv; this.esf.radius = ficha.quadri ? 2.1 : 1.7; this.esfP.radius = 2.7; /* nas manobras as pernas vão longe */ if (ficha.quadri) { this.ossosQ ??= [...Array(12)].map(() => new T.Matrix4()); this.giros = [0, 0, 0, 0]; } this.passoCorrente = 48 / (TAU * 2); if (this.jogador) limpaVeiculos(chaveDe(ficha)); return this; }
+  /* roupa da loja: as formas pedem outra malha; cores e estampas só mudam números do material */
+  trajar(t) {
+    const u = t.usa, o = t.objetos, f = { casco: u.capacete.forma, roupa: u.camisa.forma, bota: u.botas.forma, alto: u.botas.alto ?? 0, objetos: o.map(i => i.forma) }, k = 'piloto' + this.lods + chaveTraje(f); if (this.feitio !== k) { this.feitio = k; this.pil[0].geometry = juntar(k, this.lods.map(l => montarPiloto(DETALHES[l], f).geo)); limpaTrajes(k); }
+    const C = this.mp.u.uCores.value, poe = (i, h) => C[i].set(h); poe(0, u.camisa.cor1); poe(1, u.camisa.cor2); poe(2, u.calca.cor1); poe(3, u.luvas.cor1); poe(4, u.botas.cor1); poe(5, 0x121316); poe(6, u.capacete.cor1); poe(7, u.oculos.cor1); poe(8, u.capacete.cor2); poe(9, u.calca.cor2); poe(10, u.botas.cor2); poe(11, u.luvas.cor2); for (const i of o) { const b = { costas: 12, pescoco: 14, peito: 16, topo: 18 }[i.vaga]; poe(b, i.cor1); poe(b + 1, i.cor2); }
+    this.mp.u.uEstampa.value.set(u.capacete.estampa ?? 0, u.camisa.estampa ?? 0, u.capacete.metal ? 1 : 0, u.camisa.couro ? 1 : 0); this.numerar(t.numero, u.camisa.cor1);
+  }
+  vestir(u, numero) { const c = UNIFORMES[u % UNIFORMES.length]; c.forEach((h, i) => this.mp.u.uCores.value[i].set(h)); for (let i = 8; i < 12; i++) this.mp.u.uCores.value[i].set(c[1]); this.numerar(numero, c[0]); }
+  numerar(numero, camisa) { const d = String(numero).split('').map(Number), n = d.length === 1 ? [-1, d[0], -1] : d.length === 2 ? [d[0], d[1], -1] : d; for (const k of [this.mm, this.mp]) k.u.uNum.value.set(...n); const cl = new T.Color(camisa), l = cl.r * .3 + cl.g * .6 + cl.b * .1; this.mp.u.uCorNum.value.set(l > .22 ? 0x101114 : 0xf4f2ea); const placa = this.ficha.visual.cor.placa ?? 0xf4f3ee; this.mm.u.uCorNum.value.set(new T.Color(placa).g > .3 ? 0x101114 : 0xf4f2ea); this.numero = numero; }
   sujeira(v, cor, molhado = 0) { this.sujo = v; for (const k of [this.mm, this.mp]) { k.u.uSujo.value = v; if (cor) k.u.uCorLama.value.copy(cor); k.u.uMolhado.value = molhado; } }
 
   /* m = Moto da física. Calcula todos os ossos deste quadro */
@@ -64,8 +77,13 @@ export class Modelo {
     const quer = !Q && !m.p.cvt && !m.noAr && curva > .5 && v < 17 && v > 2.5 && e.sobe < .5 ? 1 : 0; if (quer && e.perna < .05) e.lado = m.rol > 0 ? 1 : -1; e.perna = suave(e.perna, quer, 6, dt); const fora = l => { const k = e.lado === l ? e.perna : 0, par = l < 0 ? e.para : 0, w = pe[2] - .005; let x = pe[0], y = pe[1], z = w; if (k > .001) { x = mistura(x, pe[0] + .47, k); y = mistura(y, .3 + .12 * Math.sin(k * Math.PI), k); z = mistura(z, .46, k); } if (par > .001) { x = mistura(x, pe[0] + .06, par); y = mistura(y, .02, par); z = mistura(z, .33, par); } return [x, y, z * l]; };
     /* mãos acompanham o guidão */
     const E = this.md.eixo, ax = this.md.ax, cg = Math.cos(e.guia), sg = Math.sin(e.guia), mao = l => { const R = this._r ??= new T.Vector3(), a = this._x ??= new T.Vector3(); a.set(ax[0], ax[1], 0); R.set(pu[0] - E[0], pu[1] - E[1], pu[2] * l).applyAxisAngle(a, e.guia); return [R.x + E[0], R.y + E[1], R.z]; };
-    const lev = m.arf, hz = [1, -.1 - lev * .75, e.olha * .9], cr = -e.rol * .55, J = esqueleto({ pelve: [px, py, pz], maoE: mao(-1), maoD: mao(1), peE: fora(-1), peD: fora(1), alcance: mistura(.5, .43, S), torceZ: -e.rol * .32 * (1 - S * .3), ombros: e.guia * .5, torce: -e.rol * .3, olha: hz, topo: [0, 1, cr], cotovelo: mistura(-.3, .42, S), joelho: .22 + .3 * (1 - S), ponta: -.06 - lev * .15, corcunda: S });
+    /* manobra: mistura a pose dela com a posição de pilotagem */
+    const tr = m.truque, kq = tr?.pose ? passoSuave(tr.k, 0, 1) : 0, gira = m.gira ? 1 : 0; e.gira = suave(e.gira ?? 0, gira, 10, dt); const lev = e.lev = suave(e.lev ?? 0, gira ? (m.gira.eixo === 'arf' ? -.5 * m.gira.s : 0) : m.arf, gira ? 9 : 30, dt), hz = [1, -.1 - lev * .75, e.olha * .9], cr = -e.rol * .55, alvo = { pelve: [px, py, pz], maoE: mao(-1), maoD: mao(1), peE: fora(-1), peD: fora(1), topo: [0, 1, cr], olha: hz }; if (kq > .001) this.pose(alvo, tr, kq, pu, s, pe); else e.pdx = e.pdy = 0; e.soE = alvo.livreE ?? 0; e.soD = alvo.livreD ?? 0; const J = esqueleto({ ...alvo, alcance: mistura(.5, .43, S), torceZ: -e.rol * .32 * (1 - S * .3), ombros: e.guia * .5, torce: -e.rol * .3, cotovelo: mistura(-.3, .42, S), joelho: .22 + .3 * (1 - S), ponta: -.06 - lev * .15, corcunda: S });
     this.J = J; for (let i = 6; i < 22; i++) O[i].copy(this.C).multiply(J.ossos[i]).multiply(this.inv[i]);
+  }
+  pose(a, tr, k, pu, s, pe) { const antes = a.pelve;
+    const p = POSES[tr.pose](pu, s, pe, passoSuave(tr.evol ?? 0, 0, 1)), vai = (x, y, t = k) => x.map((v, i) => mistura(v, y[i], t)), arco = Math.sin(k * Math.PI), sobe = (q, l) => { q[1] += (p.arco ?? 0) * arco; q[2] += (p.abre ?? 0) * arco * l; return q; }; a.pelve = vai(a.pelve, p.pelve); a.peE = sobe(vai(a.peE, p.peE), -1); a.peD = sobe(vai(a.peD, p.peD), 1);
+    if (p.maoE) { a.livreE = k * (p.kE ?? 1); a.maoE = vai(a.maoE, p.maoE); } if (p.maoD) { a.livreD = k * (p.kD ?? 1); a.maoD = vai(a.maoD, p.maoD, k * (p.kD ?? 1)); } a.olha = vai(a.olha, p.olha); if (p.topo) a.topo = vai(a.topo, p.topo); a.k = k; a.dirP = p.dir; a.poloJ = p.poloJ; a.poloC = p.poloC; a.cabeca = p.cabeca; a.pePlano = p.normal; this.e.pdx = a.pelve[0] - antes[0]; this.e.pdy = a.pelve[1] - antes[1];
   }
   /* boneco caído: ossos vêm direto dos pontos simulados, já no mundo */
   boneco(b) { for (let i = 6; i < 22; i++) this.ossos[i].copy(b[i]).multiply(this.inv[i]); }

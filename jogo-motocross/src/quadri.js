@@ -83,7 +83,7 @@ export class Quadriciclo extends Moto {
     if (frenteBaixa && this.wa < 0) tA -= this.wa * p.I * 16 * Math.min(1, this.assistencia * 1.4) * Math.min(1, frenteBaixa * 5); if (chao) tA -= corpo * 82 * G * .27 * passoSuave(N, 0, p.m * G); else this.noVoo(dt, corpo);
     if (!this.noAr) { tA -= this.wa * 30; tR -= this.wl * 26; }
 
-    this.vx += fx / p.m * dt; this.vy += fy / p.m * dt; this.vz += fz / p.m * dt; this.wa = limitar(this.wa + tA / p.I * dt, -7, 7); this.wl = limitar(this.wl + tR / q.Ix * dt, -8, 8); if (this.assistencia >= 1 && this.wa > 0 && (this.alvoE !== null || T.chao)) this.wa = Math.min(this.wa, Math.max(.15, ((this.alvoE ?? sobeT + .5) + .25 - this.arf) * 9));
+    this.vx += fx / p.m * dt; this.vy += fy / p.m * dt; this.vz += fz / p.m * dt; this.wa = limitar(this.wa + tA / p.I * dt, this.gira ? -9 : -7, this.gira ? 9 : 7); this.wl = limitar(this.wl + tR / q.Ix * dt, -8, 8); if (this.assistencia >= 1 && this.wa > 0 && (this.alvoE !== null || T.chao)) this.wa = Math.min(this.wa, Math.max(.15, ((this.alvoE ?? sobeT + .5) + .25 - this.arf) * 9));
     this.x += this.vx * dt; this.y += this.vy * dt; this.z += this.vz * dt; this.arf += this.wa * dt; this.rumo += this.wr * dt; this.rol += this.wl * dt;
     const fundo = Math.max(D.chao ? D.dentro : 0, T.chao ? T.dentro : 0); if (fundo > .02) { const R = (D.chao ? D.dentro : 0) > (T.chao ? T.dentro : 0) ? D : T, vn = this.vx * R.nx + this.vy * R.ny + this.vz * R.nz; if (vn < 0) { this.vx -= vn * R.nx * .5; this.vy -= vn * R.ny * .5; this.vz -= vn * R.nz * .5; } this.y += (fundo - .02) * .35; }
     this.voou(chao, dt);

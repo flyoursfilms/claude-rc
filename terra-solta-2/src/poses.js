@@ -1,0 +1,21 @@
+/* Poses das manobras, em coordenadas da moto (x frente, y cima, z direita). G = punho, S = banco, P = pedaleira: servem para qualquer veículo.
+   Mão nula = fica no guidão. arco = o quanto o pé sobe no caminho, para passar por cima do banco ou do guidão. */
+const pernas = (pv, dx, dy, z, cruza = 0) => ({ peE: [pv[0] + dx, pv[1] + dy, -z + cruza * 2 * z], peD: [pv[0] + dx, pv[1] + dy, z - cruza * 2 * z] });
+const BAIXO = [-.2, -1, .15], FRENTE = [1, .25, .32], COT = [-.35, .4, 1.15];
+export const POSES = {
+  semMaos: (G, S, P) => { const pv = [P[0] - .2, P[1] + .74, 0]; return { pelve: pv, dir: [-.02, 1, 0], maoE: [pv[0] + .1, pv[1] + .66, -.74], maoD: [pv[0] + .1, pv[1] + .66, .74], peE: [P[0], P[1], -P[2]], peD: P, olha: [1, .12, 0], poloJ: [1, .2, .1], poloC: [-.6, -.5, .2], normal: 1 }; },
+  canCan: (G, S, P) => ({ pelve: [S[0] + .02, S[1] + .2, -.1], dir: [.12, 1, .12], peE: [P[0], P[1], -P[2]], peD: [P[0] + .42, S[1] - .02, -.62], olha: [1, 0, -.15], poloJ: [.6, .8, .2], arco: .34 }),
+  nacNac: (G, S, P) => ({ pelve: [S[0] - .02, S[1] + .24, -.2], dir: [.42, .9, .16], peE: [P[0], P[1], -P[2]], peD: [S[0] - .52, S[1] - .1, -.6], olha: [1, .05, -.3], poloJ: [.1, -.6, -.4], arco: .42 }),
+  nineOClock: (G, S, P, e) => ({ pelve: [S[0] - .02, S[1] + .2, -.36], dir: [.5, .86, .3], peE: [S[0] - .3, S[1] - .12, -1.06], peD: [S[0] - .22, S[1] + .02, -1.04], maoD: e > 0 ? [G[0] - .2, G[1] + .62 * e + .1, .52] : null, kD: e, olha: [1, .1, -.2], poloJ: [.9, .3, 0], arco: .36 }),
+  heelclicker: (G, S, P) => ({ pelve: [G[0] - .5, G[1] + .02, 0], dir: [.02, 1, 0], peE: [G[0] + .2, G[1] + .12, -.045], peD: [G[0] + .2, G[1] + .12, .045], olha: [1, -.15, 0], poloJ: [.1, .5, 1.6], arco: .1, abre: .42 }),
+  barHop: (G, S, P, e) => ({ pelve: [G[0] - .4, G[1] - .04, 0], dir: [-.06, 1, 0], peE: [G[0] + .4, G[1] + .2 + .14 * e, -.1 - .5 * e], peD: [G[0] + .4, G[1] + .2 + .14 * e, .1 + .5 * e], olha: [1, -.05, 0], poloJ: [.2, 1, .1], arco: .16 }),
+  superman: (G, S, P, e) => { const pv = [G[0] - .98, G[1] + .3, 0]; return { pelve: pv, dir: [1, .06, 0], ...pernas(pv, -.84, .08, .1, e * .8), olha: [1, .1, 0], poloJ: BAIXO, auto: 1 }; },
+  seatGrab: (G, S) => { const s = [G[0] - .4, G[1] + .24], pv = [s[0] - .46, s[1] + .2, 0]; return { pelve: pv, dir: [.92, -.4, 0], maoE: [S[0] - .02, S[1] + .03, -.15], kE: .25, ...pernas(pv, -.72, .42, .09), olha: [1, .05, 0], poloJ: BAIXO, auto: 1 }; },
+  hartAttack: (G, S) => { const s = [G[0] - .4, G[1] + .3], pv = [s[0] - .14, s[1] + .48, 0]; return { pelve: pv, dir: [.28, -.96, 0], maoE: [S[0] - .02, S[1] + .03, -.15], kE: .25, ...pernas(pv, -.06, .84, .08), olha: [1, -.1, 0], poloJ: [-1, -.1, .1], auto: 1, cabeca: .5 }; },
+  holyGrab: (G, S) => { const pv = [G[0] - .98, G[1] + .42, 0]; return { pelve: pv, dir: [1, .1, 0], maoE: [G[0] + .05, G[1] + .56, -.52], maoD: [G[0] + .05, G[1] + .56, .52], ...pernas(pv, -.84, .1, .14), olha: [1, .12, 0], poloJ: BAIXO, auto: 1 }; },
+  kissOfDeath: (G, S) => { const s = [G[0] - .02, G[1] + .44], pv = [s[0] - .2, s[1] + .46, 0]; return { pelve: pv, dir: [.4, -.92, 0], ...pernas(pv, -.3, .79, .09), olha: [1, -.55, 0], poloJ: [-1, -.2, .1], auto: 1, cabeca: .9 }; },
+  lazyBoy: (G, S, P) => { const pv = [S[0] - .02, S[1] + .14, 0]; return { pelve: pv, dir: [-.95, .3, 0], maoE: [pv[0] - .62, pv[1] + .3, -.66], maoD: [pv[0] - .62, pv[1] + .3, .66], peE: [G[0] + .1, G[1] - .2, -.17], peD: [G[0] + .1, G[1] - .2, .17], olha: [.35, 1, 0], topo: [-1, .3, 0], poloJ: [.2, 1, .1], cabeca: 1, arco: .1, poloC: [-.1, -.6, .2] }; },
+  cordova: (G, S, P) => ({ pelve: [G[0] - .3, G[1] + .06, 0], dir: [-.34, .94, 0], peE: [G[0] + .02, G[1] - .2, -.2], peD: [G[0] + .02, G[1] - .2, .2], olha: [-.62, .78, 0], topo: [-.78, -.62, 0], poloJ: [.9, .7, .5], cabeca: .9, arco: .05 }),
+  cliffhanger: (G, S, P) => { const pv = [G[0] - .22, G[1] + .74, 0]; return { pelve: pv, dir: [-.1, 1, 0], maoE: [pv[0] - .02, pv[1] + 1, -.34], maoD: [pv[0] - .02, pv[1] + 1, .34], peE: [G[0] - .03, G[1] - .07, -.2], peD: [G[0] - .03, G[1] - .07, .2], olha: [1, .25, 0], poloJ: [1, .3, .15], poloC: [-.3, -.4, .9], arco: .05 }; },
+  emPe: (G, S, P) => { const pv = [S[0] - .1, S[1] + .74, 0]; return { pelve: pv, dir: [.62, .78, 0], peE: [S[0] - .1, S[1] + .1, -.1], peD: [S[0] - .06, S[1] + .1, .1], olha: [1, -.1, 0], poloJ: [1, .2, .3], arco: .1 }; },
+};

@@ -51,6 +51,9 @@ Todas têm a opção de noite em "Hora", com farol na moto, lanterna, luar e rec
 
 | Pista | Volta | O que tem |
 |---|---|---|
+| Vale das Sequoias | 2 voltas | troncos de quase 50 m, areia clara, sol rasteiro e sulcos fundos |
+| Vale Florido | 2 voltas | campo de flores no fim da tarde e os maiores saltos |
+| Noite de Natal | 2 voltas | neve, aurora, pinheiros enfeitados, gnomos e quebra-nozes |
 | Barro Vermelho | 2 voltas | fim de tarde, terra batida e mesas generosas |
 | Arena Noturna | 4 voltas | supercross no estádio |
 | Dunas e Lagoas | 2 voltas | areia funda, coqueiros e um vau de 24 m |
@@ -160,6 +163,8 @@ O jogo foi testado em navegador sem placa de vídeo, que confere imagem, regras,
 
 - [three.js](https://threejs.org) (MIT) e [ez-tree](https://github.com/dgreenheck/ez-tree) (MIT), licenças em `lib/`.
 - Céus e solos da [Poly Haven](https://polyhaven.com) (CC0): Autumn Field, Kloofendal 48d Partly Cloudy, Kloppenheim 06, Overcast Soil, Qwantani Moon Noon, Sunflowers e Belfast Sunset, nas versões "puresky", mais Syferfontein 18d Clear.
+- Folha de flores (`texturas/flores.webp`) gerada por IA no vidIQ para este jogo. Fotos do menu e da abertura: capturas do próprio jogo.
+- Sons de interface (`src/sons.js`): biblioteca SoundWeaver (MIT).
 - Letra Barlow Condensed (OFL), licença em `fontes/`.
 - As marcas citadas pertencem aos seus donos. O jogo não é oficial nem tem ligação com os fabricantes, e não usa os logotipos deles. Os anunciantes das placas são inventados.
 

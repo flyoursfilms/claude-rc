@@ -14,9 +14,9 @@ export const VISUAIS = {
       { e: 'margarida', n: 1500, margem: 1.2, beira: 26, junto: 1.5, agrupa: .6 }, { e: 'papoula', n: 1100, margem: 1.3, beira: 26, junto: 1.5, agrupa: .7 }, { e: 'lupino', n: 1000, margem: 1.6, beira: 26, junto: 1.4, agrupa: .8 }, { e: 'branca', n: 1000, margem: 1.2, beira: 24, junto: 1.5, agrupa: .6 }, { e: 'cosmo', n: 500, margem: 1.6, beira: 24, junto: 1.4, agrupa: .8 }, { e: 'botao', n: 900, margem: .9, beira: 20, junto: 1.7 }, { e: 'espiga', n: 900, margem: 1.1, beira: 24, junto: 1.4, agrupa: .3 }], capim: { altura: .42, raiz: [.055, .085, .015], ponta: [.27, .4, .07], seca: [.5, .4, .13], qSeca: .38, dens: 1.35 }, pedras: { n: 110, k: .7, tom: [.95, .9, .8] },
   },
   natal: {
-    ceu: { foto: 'lilas', azimute: 250, altura: 17, sol: 2.9, cor: [1, .72, .7], ceu: .44, tinta: [.84, .78, 1.06], estrelas: .8, aurora: 1, ambiente: 6.4, rebate: [.24, .24, .3] }, fundo: 1, po: .75, sulco: 1, neve: 1,
-    camadas: ['snow_02', 'snow_02', 'snow_02', 'snow_02', 'rock_pitted_mossy'], escala: [.26, .36, .42, .3, .2], tom: [[1.9, 1.95, 2.05], [1.55, 1.62, 1.8], [2, 2.05, 2.15], [1.8, 1.85, 1.95], [.5, .84, 1.6]],
-    nevoa: { cor: [.3, .28, .46], dens: .0046, piso: 0, alt: 30, g: .7, sol: 1 }, expo: 1.12, cor: { sat: 1.06, contraste: 1.1, sombra: [.002, .002, .016], alta: [1.03, .99, 1.02] }, brilho: .17, montanhas: 1.3, verdeLonge: 0, mataLonge: 0, corMata: [.3, .33, .45],
+    ceu: { foto: 'lilas', azimute: 250, altura: 17, sol: 3, cor: [1, .84, .72], ceu: .44, tinta: [.66, .96, 1.04], estrelas: .8, aurora: 1, ambiente: 6.4, rebate: [.22, .26, .3] }, fundo: 1, po: .75, sulco: 1, neve: 1,
+    camadas: ['snow_02', 'snow_02', 'snow_02', 'snow_02', 'rock_pitted_mossy'], escala: [.26, .36, .42, .3, .2], tom: [[1.9, 1.95, 2.05], [1.55, 1.62, 1.8], [2, 2.05, 2.15], [1.8, 1.85, 1.95], [.62, .84, 1.16]],
+    nevoa: { cor: [.25, .33, .47], dens: .0046, piso: 0, alt: 30, g: .7, sol: 1 }, expo: 1.12, cor: { sat: 1.06, contraste: 1.1, sombra: [.001, .004, .012], alta: [1.02, 1.01, 1] }, brilho: .17, montanhas: 1.3, verdeLonge: 0, mataLonge: 0, corMata: [.3, .33, .45],
     flora: [{ e: 'abeto', n: 260, margem: 4.6, beira: 30, junto: 1.15, inclina: .8 }, { e: 'abeto2', n: 190, margem: 3.9, beira: 26, junto: 1.2, inclina: .8 }, { e: 'abeto', n: 620, margem: 13, inclina: .9, escala: 1.15 }, { e: 'abeto2', n: 220, margem: 11, inclina: .9 }], pedras: { n: 90, k: .8, tom: [.8, .85, 1] },
   },
   barro: {

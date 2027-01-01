@@ -126,3 +126,5 @@ body.limpa #placa, body.limpa #tempos, body.limpa #mapa, body.limpa #veloc { vis
 @media (max-width: 1000px) and (min-height: 480px) { #cartaz { aspect-ratio: auto; height: 84px } #prova #pistaNome { font-size: 28px; display: block } #lugar { display: none } }
 @media (max-height: 479px) { #cartaz { display: none } #pistas button, #pistas button i { width: 68px } #pistas button i { height: 38px } #pistas button { font-size: 14.5px } #pistas { touch-action: pan-x } h1 b { font-size: 1.15em } #contagem { font-size: 110px } #pos { font-size: 62px } #tempos { left: calc(var(--m) + 96px) } }
 @media (prefers-reduced-motion: reduce) { #carga::before { animation: none } }
+@media (max-width: 1000px) and (min-height: 480px) { #cartaz { height: 52px } #prova #pistaNome { font-size: 25px } #cartaz div { bottom: 2px } #novidade { top: 8px } #pistas button, #pistas button i { width: 74px } #pistas button i { height: 40px } #sobre { display: none } }
+@media (orientation: portrait) { #carga::before { background-position: 63% 50% } }

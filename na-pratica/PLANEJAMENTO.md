@@ -25,3 +25,6 @@ O livro, com a capa original, fica fechado no canto da mesa desde o começo. Dep
 ## Peças prontas do episódio 2 (`02-le-e-esquece/video/src/mesa.js`)
 Bíblia que abre e fecha com texto real (Tiago 1 e Salmo 119, ACF) e palavras que se soltam da página; marca-texto; espelho com reflexo, névoa e "?"; celular com conversa, áudio e mensagem; caixa de coração com rolinho; guia com a capa original que abre no exercício do capítulo 2.
 Para renderizar em outro ambiente: `capa-guia.jpg` (página 1 do e-book), `audio/narracao.mp3` e `banco-musicas/02-jardim.m4a` ficam fora do repositório. Música usada: 02-jardim, a partir de 8 s.
+
+## Especial de 1º de janeiro: "O ano muda. E você?" (`especial-2027/`)
+Filho pródigo (Lc 15:17-20, ACF): a data não mudou a vida dele, a decisão mudou. Ideia de imagem: a folha de 2026 cai, a de 2027 aparece e a mesa continua igual, até a pessoa decidir levantar. Guia: plano de 4 semanas. Narração gravada (53 s).

@@ -127,7 +127,16 @@ A física deles (`src/quadri.js`) tem quatro rodas com contato próprio: o corpo
 | Desfoque de movimento | `imagem.js` | pela velocidade de cada ponto; as motos têm desfoque próprio |
 | Correção de cor | `imagem.js`, `visuais.js` | sombras, meios e altas ajustados por pista |
 
-Dez deles têm chave em Ajustes, para comparar com e sem: oclusão de ambiente, luz volumétrica, desfoque, brilho, correção de cor, lama e pingos na lente, reflexo, corte fora da vista, corte atrás dos morros e detalhe por distância. "Mostrar contagens" exibe quanto está sendo desenhado. O jogo mede os quadros e baixa a resolução ou o nível sozinho quando o aparelho não acompanha.
+Dez deles têm chave em Ajustes, para comparar com e sem: oclusão de ambiente, luz volumétrica, desfoque, brilho, correção de cor, lama e pingos na lente, reflexo, corte fora da vista, corte atrás dos morros e detalhe por distância. "Mostrar contagens" exibe quanto está sendo desenhado.
+
+### Sem engasgos no celular
+
+- **Tudo pronto antes da largada.** Atrás da tela de carregamento o jogo compila os materiais, desenha a cena duas vezes com tudo visível (`motor.aquecer`) e mede alguns quadros da vista real (`motor.ensaiar`) para já começar na nitidez que o aparelho aguenta.
+- **Nitidez em cinco degraus, sem recriar nada.** Os alvos de desenho ficam no tamanho cheio e só muda a parte usada (`motor.escala`). Um degrau que falhou duas vezes não é tentado de novo na mesma pista.
+- **Menos memória por ponto** nos níveis Leve e Médio: cor em R11G11B10 no lugar de 16 bits por canal, quando o aparelho permite.
+- **Menos dados por quadro.** Plantas, pedras, chão e faróis enviam só os itens visíveis (`envia` em `util.js`).
+- **Menos lixo para o navegador recolher.** Física, piloto, flora e cenário reaproveitam listas e vetores.
+- **Painel da primeira pessoa** menor e 8 vezes por segundo no Leve e no Médio; grama e relevo da sombra mais leves.
 
 ## Som
 

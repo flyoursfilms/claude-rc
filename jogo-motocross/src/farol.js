@@ -1,7 +1,7 @@
 /* Faróis à noite. Quem é iluminado por material comum (chão, árvores, motos) recebe a luz de verdade; poeira, água, chuva e névoa, que
    têm conta própria, leem os mesmos faróis por estes vetores: posição + força, direção + abertura do facho. */
 import * as T from '../lib/three.js';
-import { giroCurto, limitar, passoSuave, suave } from './util.js';
+import { envia, giroCurto, limitar, passoSuave, suave } from './util.js';
 
 export const FAROL = { uFarP: { value: [...Array(4)].map(() => new T.Vector4(0, -1e4, 0, 0)) }, uFarD: { value: [...Array(4)].map(() => new T.Vector4(1, 0, 0, .9)) }, uFarC: { value: new T.Color(0, 0, 0) } };
 export const GLSL_FAROL = /* glsl */`
@@ -34,7 +34,7 @@ class Clarao {
   }
   zera() { this.n = 0; }
   mais(x, y, z, tam, r, g, b, risco) { if (this.n >= MAX) return; const i = this.n++ * 4; this.p.array.set([x, y, z, tam], i); this.c.array.set([r, g, b, risco], i); }
-  envia() { this.geo.instanceCount = this.n; this.malha.visible = this.n > 0; this.p.needsUpdate = this.c.needsUpdate = true; }
+  envia() { this.geo.instanceCount = this.n; this.malha.visible = this.n > 0; envia(this.p, this.n); envia(this.c, this.n); }
 }
 
 export class Farois {

@@ -2,7 +2,7 @@
 import * as T from '../lib/three.js';
 import { montarMoto, pintura } from './moto3d.js';
 import { montarQuadri } from './quad3d.js';
-import { montarPiloto, chaveTraje, esqueleto, REPOUSO, OP } from './piloto3d.js';
+import { montarPiloto, chaveTraje, esqueleto, piscina, REPOUSO, OP } from './piloto3d.js';
 import { POSES } from './poses.js';
 import { chaveDe } from './pinta.js';
 import { materialMoto, gravaOsso } from './material3d.js';
@@ -78,7 +78,7 @@ export class Modelo {
     /* mãos acompanham o guidão */
     const E = this.md.eixo, ax = this.md.ax, cg = Math.cos(e.guia), sg = Math.sin(e.guia), mao = l => { const R = this._r ??= new T.Vector3(), a = this._x ??= new T.Vector3(); a.set(ax[0], ax[1], 0); R.set(pu[0] - E[0], pu[1] - E[1], pu[2] * l).applyAxisAngle(a, e.guia); return [R.x + E[0], R.y + E[1], R.z]; };
     /* manobra: mistura a pose dela com a posição de pilotagem */
-    const tr = m.truque, kq = tr?.pose ? passoSuave(tr.k, 0, 1) : 0, gira = m.gira ? 1 : 0; e.gira = suave(e.gira ?? 0, gira, 10, dt); const lev = e.lev = suave(e.lev ?? 0, gira ? (m.gira.eixo === 'arf' ? -.5 * m.gira.s : 0) : m.arf, gira ? 9 : 30, dt), hz = [1, -.1 - lev * .75, e.olha * .9], cr = -e.rol * .55, alvo = { pelve: [px, py, pz], maoE: mao(-1), maoD: mao(1), peE: fora(-1), peD: fora(1), topo: [0, 1, cr], olha: hz }; if (kq > .001) this.pose(alvo, tr, kq, pu, s, pe); else e.pdx = e.pdy = 0; e.soE = alvo.livreE ?? 0; e.soD = alvo.livreD ?? 0; const J = esqueleto({ ...alvo, alcance: mistura(.5, .43, S), torceZ: -e.rol * .32 * (1 - S * .3), ombros: e.guia * .5, torce: -e.rol * .3, cotovelo: mistura(-.3, .42, S), joelho: .22 + .3 * (1 - S), ponta: -.06 - lev * .15, corcunda: S });
+    const tr = m.truque, kq = tr?.pose ? passoSuave(tr.k, 0, 1) : 0, gira = m.gira ? 1 : 0; e.gira = suave(e.gira ?? 0, gira, 10, dt); const lev = e.lev = suave(e.lev ?? 0, gira ? (m.gira.eixo === 'arf' ? -.5 * m.gira.s : 0) : m.arf, gira ? 9 : 30, dt), hz = [1, -.1 - lev * .75, e.olha * .9], cr = -e.rol * .55, alvo = { pelve: [px, py, pz], maoE: mao(-1), maoD: mao(1), peE: fora(-1), peD: fora(1), topo: [0, 1, cr], olha: hz }; if (kq > .001) this.pose(alvo, tr, kq, pu, s, pe); else e.pdx = e.pdy = 0; e.soE = alvo.livreE ?? 0; e.soD = alvo.livreD ?? 0; const J = esqueleto({ ...alvo, alcance: mistura(.5, .43, S), torceZ: -e.rol * .32 * (1 - S * .3), ombros: e.guia * .5, torce: -e.rol * .3, cotovelo: mistura(-.3, .42, S), joelho: .22 + .3 * (1 - S), ponta: -.06 - lev * .15, corcunda: S }, this.pisc ??= piscina());
     this.J = J; for (let i = 6; i < 22; i++) O[i].copy(this.C).multiply(J.ossos[i]).multiply(this.inv[i]);
   }
   pose(a, tr, k, pu, s, pe) { const antes = a.pelve;

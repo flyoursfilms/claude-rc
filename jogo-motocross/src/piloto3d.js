@@ -6,14 +6,19 @@ import { Malha, TIPO, trilho } from './malha.js';
 import { TAU, limitar, mistura } from './util.js';
 
 export const OP = { pelve: 6, tronco: 7, peito: 8, cabeca: 9, coxaE: 10, canelaE: 11, boteE: 12, coxaD: 13, canelaD: 14, boteD: 15, bracoE: 16, anteE: 17, maoE: 18, bracoD: 19, anteD: 20, maoD: 21 };
-const V = T.Vector3, v3 = (a, b, c) => new V(a, b, c), COXA = .435, CANELA = .43, BRACO = .295, ANTE = .275, TRONCO = .5;
+/* piscina: o esqueleto de cada piloto é refeito a cada quadro; os mesmos vetores e matrizes são usados de novo em vez de virarem lixo de memória.
+   Fora de esqueleto(a, piscina), pega() devolve um vetor novo, como sempre */
+let usa = null; class V extends T.Vector3 { clone() { return pega().copy(this); } } const pega = () => usa ? usa.v[usa.i++] ??= new V() : new V(), matriz = () => usa ? usa.m[usa.j++] ??= new T.Matrix4() : new T.Matrix4();
+export const piscina = () => ({ v: [], m: [], i: 0, j: 0 });
+const v3 = (a, b, c) => pega().set(a, b, c), COXA = .435, CANELA = .43, BRACO = .295, ANTE = .275, TRONCO = .5;
 
 /* junta do meio de um membro com dois ossos */
 function dobra(A, B, l1, l2, polo) { const d = B.clone().sub(A); let L = d.length(); const max = (l1 + l2) * .995; if (L > max) { B = A.clone().addScaledVector(d, max / L); L = max; } d.normalize(); const a = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)), p = polo.clone().addScaledVector(d, -polo.dot(d)).normalize(); return [A.clone().addScaledVector(d, a).addScaledVector(p, h), B]; }
-const quadro = (o, x, y) => { const X = x.clone().normalize(), Z = X.clone().cross(y).normalize(), Y = Z.clone().cross(X); return new T.Matrix4().makeBasis(X, Y, Z).setPosition(o); };
+const quadro = (o, x, y) => { const X = x.clone().normalize(), Z = X.clone().cross(y).normalize(), Y = Z.clone().cross(X); return matriz().makeBasis(X, Y, Z).setPosition(o); };
 
 /* monta o esqueleto a partir de onde estão a bacia, as mãos e os pés (coordenadas da moto) */
-export function esqueleto(a) {
+export function esqueleto(a, p = null) { if (!p) return monta(a); p.i = p.j = 0; usa = p; try { return monta(a); } finally { usa = null; } }
+function monta(a) {
   const P = v3(...a.pelve), mE = v3(...a.maoE), mD = v3(...a.maoD), mm = mE.clone().add(mD).multiplyScalar(.5), giro = a.torceZ ?? 0; /* o tronco acha a inclinação que deixa os braços dobrados na medida certa */
   const alcance = a.alcance ?? .47, dx = mm.x - P.x, dy = mm.y - P.y, D = Math.hypot(dx, dy), k = limitar((TRONCO ** 2 + D * D - alcance ** 2) / (2 * TRONCO * D), -1, 1), ang = Math.atan2(dy, dx) + Math.acos(k) + (a.curva ?? 0), kp = a.k ?? 0, dir = v3(Math.cos(ang), Math.sin(ang), Math.sin(giro) * .9).normalize(); if (kp) dir.lerp(v3(...a.dirP).normalize(), kp).normalize(); const S = P.clone().addScaledVector(dir, TRONCO), frente = v3(dir.y, -dir.x, 0).normalize(), C = P.clone().addScaledVector(dir, TRONCO * .46).addScaledVector(frente, -.035 - .03 * (a.corcunda ?? 0)); // costas arredondadas
   const lado = v3(0, 0, 1).applyAxisAngle(v3(0, 1, 0), a.ombros ?? 0).applyAxisAngle(v3(1, 0, 0), -(a.torce ?? 0)), J = { P, C, S, dir, frente, lado, ossos: {} }, O = J.ossos;

@@ -34,6 +34,11 @@ export function ondulacao(semente = 1) {
   };
 }
 
+/* manda para a placa de vídeo só o começo da lista que está em uso (n itens), não a lista inteira */
+export const envia = (a, n) => { if (!n) return; a.clearUpdateRanges(); a.addUpdateRange(0, n * a.itemSize); a.needsUpdate = true; };
+/* distância sem gerar lixo de memória: o Math.hypot do navegador é lento e cria listas a cada chamada */
+export const dist2 = (x, y) => Math.sqrt(x * x + y * y), dist3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
+
 /* localStorage pode faltar ou dar erro (aba privada, página embutida): o jogo segue sem salvar. */
 export const memoria = {
   ler(chave, padrao) { try { return JSON.parse(localStorage['motox-' + chave]) ?? padrao; } catch { return padrao; } },

@@ -128,3 +128,4 @@ body.limpa #placa, body.limpa #tempos, body.limpa #mapa, body.limpa #veloc { vis
 @media (prefers-reduced-motion: reduce) { #carga::before { animation: none } }
 @media (max-width: 1000px) and (min-height: 480px) { #cartaz { height: 52px } #prova #pistaNome { font-size: 25px } #cartaz div { bottom: 2px } #novidade { top: 8px } #pistas button, #pistas button i { width: 74px } #pistas button i { height: 40px } #sobre { display: none } }
 @media (orientation: portrait) { #carga::before { background-position: 63% 50% } }
+h1 em, .marca em { font: 600 15px/1 inherit; font-style: normal; font-size: 15px; vertical-align: super; background: var(--ambar); color: var(--tinta); padding: 1px 6px 2px; border-radius: 4px; margin-left: 8px }

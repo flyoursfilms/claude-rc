@@ -3,7 +3,7 @@
 import { MOTOS, motoPorId } from './motos.js';
 import { PISTAS, pistaPorId } from './pistas.js';
 import { ITENS, itemPorId, PADRAO } from './itens.js';
-import { limitar, memoria } from './util.js';
+import { DEV, limitar, memoria } from './util.js';
 
 /* veículos entram na fase pela potência; cada fase abre duas pistas (a última, uma) */
 export const FASES = [
@@ -38,11 +38,13 @@ export function conferir(g) {
   for (const n in e.rivais) e.rivais[n] = Math.round(num(obj(g.rivais)[n], 0, 99999, e.rivais[n])); for (const k in obj(g.manobras)) { const v = num(g.manobras[k], 0, 1e7, 0); if (v && /^[a-zA-Z]{2,24}$/.test(k)) e.manobras[k] = v; } e.fasesVistas = Math.round(num(g.fasesVistas, 1, FASES.length, 1)); return e;
 }
 
+/* desenvolvedor: fases, motos, pistas e peças todas abertas, com moedas cheias a cada abertura; prêmio e ranking seguem valendo */
+const abrirTudo = e => { e.moedas = 9999999; e.motos = [GRATIS, ...MOTOS.map(m => m.id).filter(id => id !== GRATIS)]; e.itens = [...new Set([...e.itens, ...ITENS.map(i => i.id)])]; for (const p of PISTAS) e.estrelas[p.id] = 7; e.fasesVistas = FASES.length; return e; };
+
 export class Carreira {
-  constructor() { this.e = conferir(memoria.ler('carreira', null)); this.aoMudar = null; this.livre = !!memoria.ler('tudoLivre', 0); }
+  constructor() { this.e = conferir(memoria.ler('carreira', null)); if (DEV) abrirTudo(this.e); this.aoMudar = null; this.livre = false; }
   guarda() { this.e.rev++; memoria.gravar('carreira', this.e); this.aoMudar?.(this.e); }
-  zerar() { const r = this.e.rev; this.e = novo(); this.e.rev = r; this.guarda(); }
-  deixarLivre(v) { this.livre = !!v; memoria.gravar('tudoLivre', v ? 1 : 0); }
+  zerar() { const r = this.e.rev; this.e = DEV ? abrirTudo(novo()) : novo(); this.e.rev = r; this.guarda(); }
   get totalEstrelas() { let n = 0; for (const k in this.e.estrelas) for (let b = 0; b < 3; b++) n += this.e.estrelas[k] >> b & 1; return n; }
   get fase() { let i = 0; const n = this.totalEstrelas; while (i < FASES.length - 1 && n >= FASES[i + 1].estrelas) i++; return i; }
   faseAberta(i) { return this.livre || i <= this.fase; }

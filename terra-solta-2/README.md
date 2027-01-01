@@ -18,6 +18,10 @@ Sirva a pasta por HTTP e abra `index.html` (os módulos não carregam por `file:
 cd terra-solta-2 && python3 -m http.server 8000
 ```
 
+## Duas versões
+
+`index.html` é a pública. `python3 faz-dev.py` cria `dev/index.html`, a do desenvolvedor: todas as fases, motos, pistas e peças abertas, moedas cheias e progresso guardado à parte. Na página do desenvolvedor esse arquivo entra como `index.html`; todo o resto é igual.
+
 ## Como jogar
 
 | | Teclado | Celular | Controle |

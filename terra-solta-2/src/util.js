@@ -39,9 +39,11 @@ export const envia = (a, n) => { if (!n) return; a.clearUpdateRanges(); a.addUpd
 /* distância sem gerar lixo de memória: o Math.hypot do navegador é lento e cria listas a cada chamada */
 export const dist2 = (x, y) => Math.sqrt(x * x + y * y), dist3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
 
+/* versão do desenvolvedor: só muda o index.html (data-dev). Tudo liberado e progresso guardado à parte. */
+export const DEV = !!globalThis.document?.documentElement?.hasAttribute('data-dev'); const CAIXA = DEV ? 'terra2dev-' : 'terra2-';
 /* localStorage pode faltar ou dar erro (aba privada, página embutida): o jogo segue sem salvar. */
 export const memoria = {
-  ler(chave, padrao) { try { return JSON.parse(localStorage['terra2-' + chave]) ?? padrao; } catch { return padrao; } },
-  gravar(chave, valor) { try { localStorage['terra2-' + chave] = JSON.stringify(valor); } catch { /* sem salvar */ } },
+  ler(chave, padrao) { try { return JSON.parse(localStorage[CAIXA + chave]) ?? padrao; } catch { return padrao; } },
+  gravar(chave, valor) { try { localStorage[CAIXA + chave] = JSON.stringify(valor); } catch { /* sem salvar */ } },
 };
 export const tempoTexto = t => t == null || !isFinite(t) ? '--:--,---' : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')},${String(Math.floor(t * 1000 % 1000)).padStart(3, '0')}`;
